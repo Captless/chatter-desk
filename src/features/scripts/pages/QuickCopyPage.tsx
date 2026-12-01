@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
-import { Link } from "react-router-dom";
-import { ArrowLeft, Check, Copy, Star } from "lucide-react";
+import { Check, Copy, Star } from "lucide-react";
 import { copyText } from "../../../lib/clipboard";
 import { userMessage } from "../../../lib/errors";
 import { deriveLabel } from "../../../lib/text";
@@ -73,14 +72,10 @@ export function QuickCopyPage() {
   }
 
   return (
-    <main className={styles.page}>
+    <div className={styles.page}>
       <header className={styles.header}>
         <div className={styles.headerTop}>
           <h1 className={styles.title}>Quick Copy</h1>
-          <Link to="/scripts" className={styles.back}>
-            <ArrowLeft size={13} aria-hidden />
-            Full app
-          </Link>
         </div>
         <p className={styles.hint}>
           Type to find a message. Press <kbd>Enter</kbd> to copy the first result, then paste
@@ -115,7 +110,7 @@ export function QuickCopyPage() {
         <p className={styles.status}>Loading scripts…</p>
       ) : library.items.length === 0 ? (
         <p className={styles.status}>
-          {query ? "No scripts match that search." : "No scripts yet. Add one in the full app."}
+          {query ? "No scripts match that search." : "No scripts yet. Add one in Scripts."}
         </p>
       ) : (
         <ul className={styles.list}>
@@ -143,6 +138,6 @@ export function QuickCopyPage() {
           ))}
         </ul>
       )}
-    </main>
+    </div>
   );
 }

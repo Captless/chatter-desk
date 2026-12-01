@@ -14,6 +14,7 @@ import { useFanDirectory } from "../hooks/useFanDirectory";
 import { FanDetail } from "../components/FanDetail";
 import { FanEditorDialog } from "../components/FanEditorDialog";
 import { FanList } from "../components/FanList";
+import { afterCreatePath } from "../../../app/navigation";
 import styles from "./FansPage.module.css";
 
 export function FansPage() {
@@ -167,8 +168,8 @@ export function FansPage() {
         <FanEditorDialog
           fan={editorTarget.fan}
           onClose={() => setEditorTarget(null)}
-          onSaved={(createdId) => {
-            navigate({ pathname: `/fans/${createdId}`, search: location.search });
+          onSaved={() => {
+            navigate(afterCreatePath("fans"), { replace: true });
           }}
         />
       )}

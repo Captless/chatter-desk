@@ -7,9 +7,15 @@ type ScriptListProps = {
   items: ScriptListItem[];
   isLoading: boolean;
   emptyState: ReactNode;
+  highlightId?: string | null;
 };
 
-export function ScriptList({ items, isLoading, emptyState }: ScriptListProps) {
+export function ScriptList({
+  items,
+  isLoading,
+  emptyState,
+  highlightId = null,
+}: ScriptListProps) {
   if (isLoading) {
     return (
       <div className={styles.skeletons} aria-hidden>
@@ -35,6 +41,7 @@ export function ScriptList({ items, isLoading, emptyState }: ScriptListProps) {
           script={item.script}
           category={item.category}
           showCategory
+          highlighted={highlightId === item.script.id}
         />
       ))}
     </ul>

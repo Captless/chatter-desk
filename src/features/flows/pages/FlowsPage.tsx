@@ -9,6 +9,7 @@ import { EmptyState } from "../../../components/ui/EmptyState";
 import { SplitWorkspace } from "../../../components/layout/SplitWorkspace";
 import { PageHeader } from "../../../components/layout/PageHeader";
 import { cx } from "../../../lib/cx";
+import { afterCreatePath } from "../../../app/navigation";
 import { useFlowList } from "../hooks/useFlows";
 import { FlowDetail } from "../components/FlowDetail";
 import { FlowEditorDialog } from "../components/FlowEditorDialog";
@@ -134,8 +135,8 @@ export function FlowsPage() {
         <FlowEditorDialog
           flow={editorTarget.flow}
           onClose={() => setEditorTarget(null)}
-          onSaved={(createdId) => {
-            navigate({ pathname: `/flows/${createdId}` });
+          onSaved={() => {
+            navigate(afterCreatePath("flows"), { replace: true });
           }}
         />
       )}

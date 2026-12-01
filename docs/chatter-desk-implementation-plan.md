@@ -42,7 +42,8 @@ chatter bot.
 
 ### Explicitly out of scope for the initial version
 
-- PWA installation or service-worker work.
+- PWA installation or service-worker work (added later as a separate
+  follow-up; see README).
 - Backend, accounts, remote database, cloud sync, or telemetry.
 - Backup/restore screens or backup settings.
 - Automatic messaging, browser automation, scraping, or unapproved
@@ -803,8 +804,8 @@ Gate: - All acceptance criteria in Section 11 pass. - `typecheck`,
 or history-integrity defect remains. - Final report clearly lists
 implemented scope, checks run, and any limitations.
 
-Do not begin PWA implementation after Phase 6 unless explicitly
-requested as a separate task.
+PWA implementation was explicitly requested later as a separate task
+and is documented in the README; this plan remains the pre-PWA baseline.
 
 ---
 
@@ -886,8 +887,9 @@ for a new, empty folder.
     plan.
 5.  If a real technical conflict requires deviating from the plan,
     choose the smallest sound solution and explain the deviation.
-6.  Do not add unrequested features, backend services, PWA support,
-    backups, AI response generation, integrations, or dependencies.
+6.  Do not add unrequested features, backend services, backups, AI
+    response generation, integrations, or dependencies. PWA support was
+    added later by explicit request.
 7.  Do not create huge files, one-off styling conventions, duplicated
     data logic, unnecessary abstractions, or root-level clutter.
 8.  Keep the UI minimalist, desktop-first, consistent, and focused on

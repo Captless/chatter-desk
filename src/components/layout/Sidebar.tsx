@@ -1,4 +1,11 @@
-import { ClipboardCopy, Download, FileText, HardDrive, Users } from "lucide-react";
+import {
+  ClipboardCopy,
+  Download,
+  FileText,
+  HardDrive,
+  Users,
+  Workflow,
+} from "lucide-react";
 import { Link, NavLink } from "react-router-dom";
 import { useInstallPrompt } from "../../app/useInstallPrompt";
 import { cx } from "../../lib/cx";
@@ -8,6 +15,7 @@ const NAV_ITEMS = [
   { to: "/quick", label: "Quick Copy", icon: ClipboardCopy },
   { to: "/scripts", label: "Scripts", icon: FileText },
   { to: "/fans", label: "Fans", icon: Users },
+  { to: "/flows", label: "Flows", icon: Workflow },
 ];
 
 export function Sidebar() {

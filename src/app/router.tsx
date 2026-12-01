@@ -7,13 +7,13 @@ import { FansPage } from "../features/fans/pages/FansPage";
 import { FlowsPage } from "../features/flows/pages/FlowsPage";
 
 export const router = createBrowserRouter([
-  { path: "/quick", element: <QuickCopyPage /> },
   {
     path: "/",
     element: <AppShell />,
     errorElement: <RouteErrorPage />,
     children: [
       { index: true, element: <Navigate to="/scripts" replace /> },
+      { path: "quick", element: <QuickCopyPage /> },
       { path: "scripts", element: <ScriptsPage /> },
       { path: "scripts/:scriptId", element: <ScriptsPage /> },
       { path: "fans", element: <FansPage /> },

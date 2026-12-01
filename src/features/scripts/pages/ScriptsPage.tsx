@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useLocation, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { Archive, FileText, Plus, SearchX, Star, Tag } from "lucide-react";
 import type { Script } from "../../../lib/db/schema";
@@ -10,6 +10,7 @@ import { SearchField } from "../../../components/ui/SearchField";
 import { Select } from "../../../components/ui/Select";
 import { PageHeader } from "../../../components/layout/PageHeader";
 import { cx } from "../../../lib/cx";
+import { afterCreatePath } from "../../../app/navigation";
 import { useCategories } from "../hooks/useCategoryData";
 import { useScriptLibrary } from "../hooks/useScriptLibrary";
 import { CategoryManagerDialog } from "../components/CategoryManagerDialog";
@@ -33,6 +34,13 @@ export function ScriptsPage() {
 
   const [editorTarget, setEditorTarget] = useState<EditorTarget | null>(null);
   const [categoryManagerOpen, setCategoryManagerOpen] = useState(false);
+  const [highlightId, setHighlightId] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!highlightId) return;
+    const timer = window.setTimeout(() => setHighlightId(null), 2000);
+    return () => window.clearTimeout(timer);
+  }, [highlightId]);
 
   const query = searchParams.get("q") ?? "";
   const categoryFilter = searchParams.get("category");
@@ -240,6 +248,7 @@ export function ScriptsPage() {
             items={library.items}
             isLoading={library.isLoading}
             emptyState={emptyState}
+            highlightId={highlightId}
           />
         </div>
       )}
@@ -251,12 +260,8 @@ export function ScriptsPage() {
           initialCategoryId={editorTarget.initialCategoryId}
           onClose={() => setEditorTarget(null)}
           onSaved={(result) => {
-            if (categoryId && defaultCategoryId) return;
-
-            navigate({
-              pathname: `/scripts/${result.scriptId}`,
-              search: location.search,
-            });
+            setHighlightId(result.scriptId);
+            navigate(afterCreatePath("scripts"), { replace: true });
           }}
         />
       )}

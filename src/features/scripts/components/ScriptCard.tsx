@@ -1,4 +1,4 @@
-import { useState, type DragEvent, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, type DragEvent, type KeyboardEvent } from "react";
 import {
   Archive,
   ArchiveRestore,
@@ -37,6 +37,7 @@ type ScriptCardProps = {
   editingOrder?: boolean;
   draggable?: boolean;
   isDragging?: boolean;
+  highlighted?: boolean;
   dropEdge?: DropEdge;
   onDragStart?: (event: DragEvent<HTMLLIElement>) => void;
   onDragOver?: (event: DragEvent<HTMLLIElement>) => void;
@@ -52,6 +53,7 @@ export function ScriptCard({
   editingOrder = false,
   draggable = false,
   isDragging = false,
+  highlighted = false,
   dropEdge = null,
   onDragStart,
   onDragOver,
@@ -67,6 +69,13 @@ export function ScriptCard({
   const [archiveBusy, setArchiveBusy] = useState(false);
   const [deleteConfirmOpen, setDeleteConfirmOpen] = useState(false);
   const [deleteBusy, setDeleteBusy] = useState(false);
+  const cardRef = useRef<HTMLLIElement>(null);
+
+  useEffect(() => {
+    if (highlighted) {
+      cardRef.current?.scrollIntoView({ block: "center", behavior: "smooth" });
+    }
+  }, [highlighted]);
 
   const label = deriveLabel(script.text, 50);
   const showMeta =
@@ -130,10 +139,12 @@ export function ScriptCard({
 
   return (
     <li
+      ref={cardRef}
       className={cx(
         styles.card,
         editingOrder && styles.editing,
         isDragging && styles.dragging,
+        highlighted && styles.highlight,
         dropEdge === "before" && styles.dropBefore,
         dropEdge === "after" && styles.dropAfter,
       )}

@@ -1,0 +1,31 @@
+.wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 180px;
+}
+
+.icon {
+  position: absolute;
+  left: 10px;
+  color: var(--color-text-subtle);
+  pointer-events: none;
+}
+
+.input {
+  padding-left: 32px;
+}
+
+.input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.hasClear {
+  padding-right: 34px;
+}
+
+.clear {
+  position: absolute;
+  right: 3px;
+  color: var(--color-text-subtle);
+}

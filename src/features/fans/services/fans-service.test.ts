@@ -1,0 +1,47 @@
+import { beforeEach, describe, expect, it } from "vitest";
+import { db } from "../../../lib/db/database";
+import { createFan, setFanArchived, updateFan } from "./fans-service";
+
+beforeEach(async () => {
+  await Promise.all([db.fans.clear(), db.usageEvents.clear()]);
+});
+
+describe("fans service", () => {
+  it("trims and persists a fan alias with an optional note", async () => {
+    const fan = await createFan({ displayName: "  NightOwl  ", note: " Met in stream " });
+    expect(fan.displayName).toBe("NightOwl");
+    expect(fan.note).toBe("Met in stream");
+    expect(fan.status).toBe("active");
+    expect(await db.fans.get(fan.id)).toBeTruthy();
+  });
+
+  it("rejects blank aliases", async () => {
+    await expect(createFan({ displayName: "   ", note: null })).rejects.toThrow(
+      "Enter a fan alias",
+    );
+  });
+
+  it("allows duplicate aliases as separate records", async () => {
+    const first = await createFan({ displayName: "Alex", note: null });
+    const second = await createFan({ displayName: "alex", note: null });
+    expect(first.id).not.toBe(second.id);
+    expect(await db.fans.count()).toBe(2);
+  });
+
+  it("updates and archives without deleting the record", async () => {
+    const fan = await createFan({ displayName: "NightOwl", note: null });
+    await updateFan(fan.id, { displayName: "Night Owl", note: "Prefers short messages" });
+    await setFanArchived(fan.id, true);
+
+    const stored = await db.fans.get(fan.id);
+    expect(stored?.displayName).toBe("Night Owl");
+    expect(stored?.note).toBe("Prefers short messages");
+    expect(stored?.status).toBe("archived");
+  });
+
+  it("rejects updating a missing fan", async () => {
+    await expect(
+      updateFan("fan_missing", { displayName: "Ghost", note: null }),
+    ).rejects.toThrow("no longer exists");
+  });
+});

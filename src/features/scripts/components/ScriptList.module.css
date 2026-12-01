@@ -1,0 +1,40 @@
+.cards {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.emptyWrap {
+  padding: 4px 0;
+}
+
+.skeletons {
+  display: grid;
+  gap: 10px;
+}
+
+.skeletonRow {
+  display: grid;
+  gap: 8px;
+  padding: 14px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-raised);
+}
+
+.skeletonLine {
+  height: 11px;
+  border-radius: 3px;
+  background: var(--color-bg-subtle);
+}
+
+.skeletonTitle {
+  width: 62%;
+  height: 13px;
+}
+
+.skeletonMeta {
+  width: 34%;
+}

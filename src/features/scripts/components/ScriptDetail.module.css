@@ -1,0 +1,159 @@
+.detail {
+  padding: 20px 22px 36px;
+}
+
+.backRow {
+  margin: -4px 0 14px -8px;
+}
+
+.topRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.badges {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.textCard {
+  margin-top: 18px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-raised);
+  overflow: hidden;
+}
+
+.textCardFooter {
+  display: flex;
+  justify-content: flex-end;
+  padding: 6px 8px;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface-sunken);
+}
+
+.scriptText {
+  padding: 14px 14px 16px;
+  font-size: 14px;
+  line-height: var(--leading-relaxed);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 10px;
+}
+
+.section {
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px solid var(--color-border);
+}
+
+.sectionHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.sectionTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: var(--weight-semibold);
+}
+
+.historySearch {
+  max-width: 320px;
+  margin-bottom: 12px;
+}
+
+.historyFans {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.historyFan {
+  padding: 4px 8px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface-raised);
+  color: var(--color-text);
+  font-size: var(--text-xs);
+}
+
+.historyLoading {
+  margin-top: 10px;
+  font-size: var(--text-xs);
+  color: var(--color-text-subtle);
+}
+
+@media (max-width: 640px) {
+  .topRow {
+    flex-direction: column;
+  }
+
+  .actions {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+
+  .sectionHead {
+    flex-wrap: wrap;
+  }
+}
+
+.loading {
+  display: grid;
+  gap: 12px;
+  padding-top: 6px;
+}
+
+.skeleton {
+  height: 14px;
+  border-radius: 4px;
+  background: var(--color-bg-subtle);
+}
+
+.skeletonShort {
+  width: 90px;
+}
+
+.skeletonTitle {
+  width: 55%;
+  height: 22px;
+}
+
+.skeletonWide {
+  width: 100%;
+}
+
+.skeletonCard {
+  height: 130px;
+  border-radius: var(--radius-md);
+  background: var(--color-bg-subtle);
+  margin: 6px 0;
+}

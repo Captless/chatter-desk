@@ -1,0 +1,40 @@
+.overview {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 2px;
+}
+
+.count {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  white-space: nowrap;
+}
+
+.hint {
+  margin-top: -4px;
+  padding: 0 2px;
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+
+.cards {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 640px) {
+  .head {
+    align-items: flex-start;
+  }
+}

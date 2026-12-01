@@ -1,0 +1,95 @@
+:root {
+  /* Base surfaces */
+  --color-bg: #f4f2ee;
+  --color-bg-subtle: #efece7;
+  --color-surface: #fdfcfa;
+  --color-surface-raised: #ffffff;
+  --color-surface-sunken: #f7f5f1;
+  --color-sidebar: #ece9e3;
+  --color-overlay: rgba(32, 31, 28, 0.36);
+
+  /* Text */
+  --color-text: #201f1c;
+  --color-text-muted: #625d54;
+  --color-text-subtle: #6e685e;
+  --color-text-inverse: #fbfaf7;
+
+  /* Lines */
+  --color-border: #e1dcd3;
+  --color-border-strong: #cfc8bc;
+
+  /* Accent — deep pine */
+  --color-accent: #2e604d;
+  --color-accent-hover: #265142;
+  --color-accent-active: #1f4437;
+  --color-accent-soft: #e5eee9;
+  --color-accent-text: #245241;
+
+  /* Semantic */
+  --color-success: #2c6b45;
+  --color-success-soft: #e6f1ea;
+  --color-warning: #8a5a12;
+  --color-warning-soft: #f7efdf;
+  --color-danger: #a1382b;
+  --color-danger-hover: #8b2f24;
+  --color-danger-soft: #f8e9e6;
+  --color-focus: #3b7f68;
+
+  /* Typography */
+  --font-sans:
+    system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --font-mono: ui-monospace, "Cascadia Mono", "Segoe UI Mono", Menlo, monospace;
+
+  --text-xs: 11.5px;
+  --text-sm: 12.5px;
+  --text-md: 14px;
+  --text-lg: 16px;
+  --text-xl: 21px;
+  --text-2xl: 26px;
+
+  --leading-tight: 1.25;
+  --leading-snug: 1.4;
+  --leading-normal: 1.55;
+  --leading-relaxed: 1.65;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 40px;
+  --space-9: 48px;
+
+  /* Shape */
+  --radius-sm: 5px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 999px;
+
+  --shadow-sm: 0 1px 2px rgba(32, 31, 28, 0.06);
+  --shadow-md: 0 2px 4px rgba(32, 31, 28, 0.05), 0 8px 20px -12px rgba(32, 31, 28, 0.18);
+  --shadow-lg: 0 4px 8px rgba(32, 31, 28, 0.06), 0 24px 56px -16px rgba(32, 31, 28, 0.3);
+
+  /* Controls */
+  --control-sm: 28px;
+  --control-md: 34px;
+  --control-lg: 40px;
+
+  /* Motion */
+  --duration-fast: 120ms;
+  --duration-base: 170ms;
+  --duration-slow: 240ms;
+  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  /* Layout */
+  --sidebar-width: 232px;
+  --content-max: 1240px;
+}

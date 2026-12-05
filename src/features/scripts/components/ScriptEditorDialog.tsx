@@ -1,5 +1,5 @@
-import { useId, useRef, useState, type FormEvent } from "react";
-import { ChevronDown, ChevronRight } from "lucide-react";
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
+import { ChevronDown, ChevronRight, Plus } from "lucide-react";
 import type { Script } from "../../../lib/db/schema";
 import { userMessage } from "../../../lib/errors";
 import { cx } from "../../../lib/cx";
@@ -14,8 +14,18 @@ import { Textarea } from "../../../components/ui/Textarea";
 import { useToast } from "../../../components/ui/toast-context";
 import { useDiscardConfirm } from "../../../components/ui/useDiscardConfirm";
 import { useCategories } from "../hooks/useCategoryData";
-import { formatTags, parseTags, scriptInputSchema, type ScriptInput } from "../schemas";
-import { createScript, updateScript } from "../services/scripts-service";
+import {
+  categoryInputSchema,
+  formatTags,
+  parseTags,
+  scriptInputSchema,
+  type ScriptInput,
+} from "../schemas";
+import {
+  createCategory,
+  createScript,
+  updateScript,
+} from "../services/scripts-service";
 import { EmojiBar } from "./EmojiBar";
 import styles from "./ScriptForm.module.css";
 
@@ -45,6 +55,7 @@ export function ScriptEditorDialog({
   const textId = useId();
   const textErrorId = `${textId}-error`;
   const textRef = useRef<HTMLTextAreaElement>(null);
+  const newCategoryRef = useRef<HTMLInputElement>(null);
 
   const [initial] = useState(() => ({
     text: script?.text ?? initialText,
@@ -61,8 +72,16 @@ export function ScriptEditorDialog({
   const [textError, setTextError] = useState<string | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
+  const [newCategoryOpen, setNewCategoryOpen] = useState(false);
+  const [newCategoryName, setNewCategoryName] = useState("");
+  const [categoryError, setCategoryError] = useState<string | null>(null);
+  const [creatingCategory, setCreatingCategory] = useState(false);
 
   const categories = useCategories();
+
+  useEffect(() => {
+    if (newCategoryOpen) newCategoryRef.current?.focus();
+  }, [newCategoryOpen]);
 
   const dirty =
     text !== initial.text ||
@@ -94,6 +113,43 @@ export function ScriptEditorDialog({
   const categoryOptions = (categories ?? []).filter(
     (category) => category.status === "active" || category.id === script?.categoryId,
   );
+
+  function openNewCategory() {
+    setCategoryError(null);
+    setNewCategoryName("");
+    setNewCategoryOpen(true);
+  }
+
+  function closeNewCategory() {
+    if (creatingCategory) return;
+    setCategoryError(null);
+    setNewCategoryName("");
+    setNewCategoryOpen(false);
+  }
+
+  async function handleCreateCategory(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setCategoryError(null);
+
+    const parsed = categoryInputSchema.safeParse({ name: newCategoryName });
+    if (!parsed.success) {
+      setCategoryError(parsed.error.issues[0]?.message ?? "Check the category name.");
+      return;
+    }
+
+    setCreatingCategory(true);
+    try {
+      const created = await createCategory(parsed.data);
+      setCategoryId(created.id);
+      setNewCategoryName("");
+      setNewCategoryOpen(false);
+      toast.notify("Category added.", "success");
+    } catch (error) {
+      setCategoryError(userMessage(error, "Could not add the category."));
+    } finally {
+      setCreatingCategory(false);
+    }
+  }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -199,7 +255,20 @@ export function ScriptEditorDialog({
             )}
           </div>
 
-          <Field label="Category">
+          <Field
+            label="Category"
+            labelAside={
+              <button
+                type="button"
+                className={styles.disclosure}
+                onClick={openNewCategory}
+                disabled={newCategoryOpen}
+              >
+                <Plus size={13} aria-hidden />
+                New category
+              </button>
+            }
+          >
             <Select
               value={categoryId}
               onChange={(event) => setCategoryId(event.target.value)}
@@ -213,6 +282,51 @@ export function ScriptEditorDialog({
               ))}
             </Select>
           </Field>
+
+          {newCategoryOpen && (
+            <form
+              className={styles.newCategoryRow}
+              onSubmit={(event) => void handleCreateCategory(event)}
+              noValidate
+            >
+              <Input
+                ref={newCategoryRef}
+                value={newCategoryName}
+                aria-label="New category name"
+                placeholder="Category name"
+                invalid={Boolean(categoryError)}
+                disabled={creatingCategory}
+                onChange={(event) => {
+                  setNewCategoryName(event.target.value);
+                  if (categoryError) setCategoryError(null);
+                }}
+              />
+              <Button
+                type="submit"
+                size="sm"
+                variant="secondary"
+                loading={creatingCategory}
+                disabled={!newCategoryName.trim()}
+              >
+                Create
+              </Button>
+              <Button
+                type="button"
+                size="sm"
+                variant="ghost"
+                onClick={closeNewCategory}
+                disabled={creatingCategory}
+              >
+                Cancel
+              </Button>
+            </form>
+          )}
+
+          {categoryError && (
+            <p className={styles.formError} role="alert">
+              {categoryError}
+            </p>
+          )}
 
           <button
             type="button"

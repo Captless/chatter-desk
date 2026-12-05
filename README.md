@@ -43,6 +43,13 @@ snapped beside Infloww, then:
 The app cannot register a global hotkey or float on top of other windows —
 that is a browser limitation. Snap the two windows side by side instead.
 
+Mobile edge-swipe back is blocked where the browser exposes the Navigation API;
+CSS overscroll containment covers scroll chaining. Browsers without either
+cannot be fully controlled from a web app.
+
+The script editor has a **New category** action beside the Category picker.
+It creates and selects the category without leaving the script form.
+
 ## Install
 
 Serve the app over HTTPS (localhost also works for testing), then use the

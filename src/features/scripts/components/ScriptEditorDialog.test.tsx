@@ -38,3 +38,55 @@ describe("ScriptEditorDialog emoji row", () => {
     });
   });
 });
+
+describe("ScriptEditorDialog category creation", () => {
+  it("creates a category and selects it on the script form", async () => {
+    const user = userEvent.setup();
+    renderEditor();
+
+    await user.click(screen.getByRole("button", { name: /New category/ }));
+    await user.type(
+      await screen.findByRole("textbox", { name: "New category name" }),
+      "Warm",
+    );
+    await user.click(screen.getByRole("button", { name: "Create" }));
+
+    await waitFor(() =>
+      expect(
+        screen.queryByRole("textbox", { name: "New category name" }),
+      ).not.toBeInTheDocument(),
+    );
+
+    const [category] = await db.categories.toArray();
+    expect(category?.name).toBe("Warm");
+    await waitFor(() =>
+      expect(screen.getByRole("combobox", { name: /Category/ })).toHaveValue(
+        category?.id ?? "",
+      ),
+    );
+  });
+
+  it("reports a duplicate category name without changing the selection", async () => {
+    await db.categories.add({
+      id: "cat_warm",
+      name: "Warm",
+      sortOrder: 0,
+      status: "active",
+      createdAt: "2026-01-01T00:00:00.000Z",
+      updatedAt: "2026-01-01T00:00:00.000Z",
+    });
+
+    const user = userEvent.setup();
+    renderEditor();
+
+    await user.click(screen.getByRole("button", { name: /New category/ }));
+    await user.type(
+      await screen.findByRole("textbox", { name: "New category name" }),
+      "warm",
+    );
+    await user.click(screen.getByRole("button", { name: "Create" }));
+
+    expect(await screen.findByText(/already exists/i)).toBeInTheDocument();
+    expect(screen.getByRole("combobox", { name: /Category/ })).toHaveValue("");
+  });
+});

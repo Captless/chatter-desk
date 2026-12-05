@@ -122,7 +122,7 @@ describe("ScriptDetail", () => {
     await user.click(screen.getByRole("button", { name: "Open history" }));
 
     const dialog = await screen.findByRole("dialog");
-    const search = within(dialog).getByRole("searchbox", {
+    const search = await within(dialog).findByRole("searchbox", {
       name: "Search fan username",
     });
 

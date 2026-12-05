@@ -72,6 +72,12 @@
   padding-top: 2px;
 }
 
+.newCategoryRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
 .checkRow {
   display: flex;
   align-items: flex-start;

@@ -6,19 +6,37 @@ import { deriveLabel } from "../../../lib/text";
 import { SearchField } from "../../../components/ui/SearchField";
 import { useToast } from "../../../components/ui/toast-context";
 import { cx } from "../../../lib/cx";
+import { useCategories } from "../hooks/useCategoryData";
 import { useScriptLibrary } from "../hooks/useScriptLibrary";
 import styles from "./QuickCopyPage.module.css";
+
+type QuickFilter = "all" | "favorites" | "none" | `category:${string}`;
+
+function isCategoryFilter(filter: QuickFilter): filter is `category:${string}` {
+  return filter.startsWith("category:");
+}
 
 export function QuickCopyPage() {
   const toast = useToast();
   const inputRef = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState("");
-  const [favoritesOnly, setFavoritesOnly] = useState(false);
+  const [filter, setFilter] = useState<QuickFilter>("all");
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
-  const library = useScriptLibrary(query, null, favoritesOnly, false);
-  const firstItem = library.items[0];
-  const firstScript = firstItem?.script ?? null;
+  const categories = useCategories();
+  const categoryId = isCategoryFilter(filter) ? filter.slice("category:".length) : null;
+  const favoritesOnly = filter === "favorites";
+  const uncategorizedOnly = filter === "none";
+
+  const library = useScriptLibrary(query, categoryId, favoritesOnly, false);
+  const items = useMemo(
+    () =>
+      uncategorizedOnly
+        ? library.items.filter(({ script }) => script.categoryId === null)
+        : library.items,
+    [library.items, uncategorizedOnly],
+  );
+  const firstScript = items[0]?.script ?? null;
 
   const copy = useCallback(
     async (id: string, text: string) => {
@@ -60,9 +78,9 @@ export function QuickCopyPage() {
 
   const listLabel = useMemo(() => {
     if (library.isLoading) return "Loading…";
-    const count = library.items.length;
+    const count = items.length;
     return count === 1 ? "1 script" : `${count} scripts`;
-  }, [library.isLoading, library.items.length]);
+  }, [library.isLoading, items.length]);
 
   function onSearchKeyDown(event: KeyboardEvent<HTMLInputElement>) {
     if (event.key === "Enter" && firstScript) {
@@ -78,8 +96,8 @@ export function QuickCopyPage() {
           <h1 className={styles.title}>Quick Copy</h1>
         </div>
         <p className={styles.hint}>
-          Type to find a message. Press <kbd>Enter</kbd> to copy the first result, then paste
-          with <kbd>Ctrl</kbd>+<kbd>V</kbd>.
+          Type to find a message, or tap a filter. Press <kbd>Enter</kbd> to copy the first
+          result, then paste with <kbd>Ctrl</kbd>+<kbd>V</kbd>.
         </p>
         <div className={styles.controls}>
           <SearchField
@@ -92,14 +110,47 @@ export function QuickCopyPage() {
             autoFocus
             className={styles.search}
           />
+        </div>
+        <div className={styles.filters} role="group" aria-label="Filter scripts">
+          <button
+            type="button"
+            className={cx(styles.filter, filter === "all" && styles.filterActive)}
+            aria-pressed={filter === "all"}
+            onClick={() => setFilter("all")}
+          >
+            All
+          </button>
           <button
             type="button"
             className={cx(styles.filter, favoritesOnly && styles.filterActive)}
             aria-pressed={favoritesOnly}
-            onClick={() => setFavoritesOnly((current) => !current)}
+            onClick={() => setFilter("favorites")}
           >
             <Star size={13} fill={favoritesOnly ? "currentColor" : "none"} aria-hidden />
             Favorites
+          </button>
+          {(categories ?? []).map((category) => {
+            const value = `category:${category.id}` as QuickFilter;
+            return (
+              <button
+                key={category.id}
+                type="button"
+                className={cx(styles.filter, filter === value && styles.filterActive)}
+                aria-pressed={filter === value}
+                onClick={() => setFilter(value)}
+              >
+                {category.name}
+                {category.status === "archived" ? " (archived)" : ""}
+              </button>
+            );
+          })}
+          <button
+            type="button"
+            className={cx(styles.filter, uncategorizedOnly && styles.filterActive)}
+            aria-pressed={uncategorizedOnly}
+            onClick={() => setFilter("none")}
+          >
+            No category
           </button>
         </div>
       </header>
@@ -108,13 +159,15 @@ export function QuickCopyPage() {
 
       {library.isLoading ? (
         <p className={styles.status}>Loading scripts…</p>
-      ) : library.items.length === 0 ? (
+      ) : items.length === 0 ? (
         <p className={styles.status}>
-          {query ? "No scripts match that search." : "No scripts yet. Add one in Scripts."}
+          {query || filter !== "all"
+            ? "No scripts match that search or filter."
+            : "No scripts yet. Add one in Scripts."}
         </p>
       ) : (
         <ul className={styles.list}>
-          {library.items.map(({ script, category }, index) => (
+          {items.map(({ script, category }, index) => (
             <li key={script.id}>
               <button
                 type="button"

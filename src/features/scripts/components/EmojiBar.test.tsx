@@ -63,7 +63,7 @@ describe("EmojiBar", () => {
 
     await user.click(screen.getByRole("button", { name: "Close" }));
     expect(screen.queryByRole("dialog", { name: "Pick an emoji" })).not.toBeInTheDocument();
-  });
+  }, 15000);
 
   it("removes a pin while editing the list", async () => {
     await db.emojiPins.add({

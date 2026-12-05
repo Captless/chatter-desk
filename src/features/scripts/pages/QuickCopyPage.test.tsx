@@ -1,0 +1,117 @@
+import { beforeEach, describe, expect, it } from "vitest";
+import { render, screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { MemoryRouter } from "react-router-dom";
+import type { Category, Script } from "../../../lib/db/schema";
+import { db } from "../../../lib/db/database";
+import { ToastProvider } from "../../../components/ui/ToastProvider";
+import { QuickCopyPage } from "./QuickCopyPage";
+
+const timestamp = "2026-01-01T12:00:00.000Z";
+
+function makeCategory(id: string, name: string, sortOrder: number): Category {
+  return {
+    id,
+    name,
+    sortOrder,
+    status: "active",
+    createdAt: timestamp,
+    updatedAt: timestamp,
+  };
+}
+
+function makeScript(
+  id: string,
+  text: string,
+  categoryId: string | null,
+  isFavorite = false,
+): Script {
+  return {
+    id,
+    text,
+    categoryId,
+    subcategory: null,
+    tags: [],
+    isFavorite,
+    status: "active",
+    sortOrder: 0,
+    createdAt: timestamp,
+    updatedAt: timestamp,
+  };
+}
+
+function renderPage() {
+  return render(
+    <MemoryRouter>
+      <ToastProvider>
+        <QuickCopyPage />
+      </ToastProvider>
+    </MemoryRouter>,
+  );
+}
+
+function copyButtons() {
+  return screen.queryAllByRole("button", { name: /^Copy / });
+}
+
+describe("QuickCopyPage filters", () => {
+  beforeEach(async () => {
+    await Promise.all([db.categories.clear(), db.scripts.clear()]);
+    await db.categories.bulkAdd([
+      makeCategory("cat_warm", "Warm", 0),
+      makeCategory("cat_cold", "Cold", 1),
+    ]);
+    await db.scripts.bulkAdd([
+      makeScript("s1", "Warm opener", "cat_warm"),
+      makeScript("s2", "Cold opener", "cat_cold"),
+      makeScript("s3", "Favorite message", null, true),
+      makeScript("s4", "Uncategorized", null),
+    ]);
+  });
+
+  it("filters by a category chip", async () => {
+    const user = userEvent.setup();
+    renderPage();
+
+    await waitFor(() => expect(copyButtons()).toHaveLength(4));
+    await user.click(await screen.findByRole("button", { name: "Warm" }));
+
+    await waitFor(() => expect(copyButtons()).toHaveLength(1));
+    expect(screen.getByText("Warm opener")).toBeInTheDocument();
+  });
+
+  it("filters favorites with a chip", async () => {
+    const user = userEvent.setup();
+    renderPage();
+
+    await waitFor(() => expect(copyButtons()).toHaveLength(4));
+    await user.click(screen.getByRole("button", { name: "Favorites" }));
+
+    await waitFor(() => expect(copyButtons()).toHaveLength(1));
+    expect(screen.getByText("Favorite message")).toBeInTheDocument();
+  });
+
+  it("filters uncategorized scripts with a chip", async () => {
+    const user = userEvent.setup();
+    renderPage();
+
+    await waitFor(() => expect(copyButtons()).toHaveLength(4));
+    await user.click(screen.getByRole("button", { name: "No category" }));
+
+    await waitFor(() => expect(copyButtons()).toHaveLength(2));
+    expect(screen.getByText("Favorite message")).toBeInTheDocument();
+    expect(screen.getByText("Uncategorized")).toBeInTheDocument();
+  });
+
+  it("returns to all scripts with the All chip", async () => {
+    const user = userEvent.setup();
+    renderPage();
+
+    await waitFor(() => expect(copyButtons()).toHaveLength(4));
+    await user.click(screen.getByRole("button", { name: "Cold" }));
+    await waitFor(() => expect(copyButtons()).toHaveLength(1));
+
+    await user.click(screen.getByRole("button", { name: "All" }));
+    await waitFor(() => expect(copyButtons()).toHaveLength(4));
+  });
+});

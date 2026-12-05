@@ -57,6 +57,7 @@ It creates and selects the category without leaving the script form.
 
 Scripts and sales flow steps now show one plain script text, a simple optional
 instruction, and a short `Copy` action. Flow steps do not open the script editor.
+The sidebar order is Quick Copy, Scripts, Flows, Fans, Settings.
 
 ## Settings and backups
 

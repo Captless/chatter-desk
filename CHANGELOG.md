@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.1 — 2026-12-05
+
+- Swapped Fans and Flows in the sidebar; order is now Quick Copy, Scripts,
+  Flows, Fans, Settings.
+- Cleaned up sales flow step cards: removed the left rule beside script text and
+  matched the Scripts/Quick Copy text size and weight for easier reading.
+
 ## 1.1.0 — 2026-12-05
 
 - Added installable PWA shell with offline support and a Quick Copy page.

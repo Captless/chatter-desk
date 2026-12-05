@@ -111,8 +111,8 @@
 
 .stepCard {
   display: grid;
-  gap: 7px;
-  padding: 11px 13px 12px;
+  gap: 6px;
+  padding: 10px 12px;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   background: var(--color-surface-raised);
@@ -155,14 +155,14 @@
 }
 
 .sourceText {
-  padding: 8px 10px;
-  border-left: 2px solid var(--color-border-strong);
-  font-size: 13px;
+  margin: 0;
+  color: var(--color-text);
+  font-size: var(--text-md);
   font-weight: var(--weight-medium);
-  line-height: var(--leading-relaxed);
-  color: var(--color-text-muted);
+  line-height: var(--leading-snug);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+  user-select: text;
 }
 
 .missingText {
@@ -187,7 +187,6 @@
   display: flex;
   align-items: center;
   gap: 14px;
-  padding-top: 2px;
 }
 
 .copyAction {

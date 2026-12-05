@@ -15,8 +15,8 @@ import styles from "./Sidebar.module.css";
 const NAV_ITEMS = [
   { to: "/quick", label: "Quick Copy", icon: ClipboardCopy },
   { to: "/scripts", label: "Scripts", icon: FileText },
-  { to: "/fans", label: "Fans", icon: Users },
   { to: "/flows", label: "Flows", icon: Workflow },
+  { to: "/fans", label: "Fans", icon: Users },
   { to: "/settings", label: "Settings", icon: Settings },
 ];
 

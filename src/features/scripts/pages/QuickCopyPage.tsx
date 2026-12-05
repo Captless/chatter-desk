@@ -3,6 +3,7 @@ import { Check, Copy, Star } from "lucide-react";
 import { copyText } from "../../../lib/clipboard";
 import { userMessage } from "../../../lib/errors";
 import { deriveLabel } from "../../../lib/text";
+import { Badge } from "../../../components/ui/Badge";
 import { SearchField } from "../../../components/ui/SearchField";
 import { useToast } from "../../../components/ui/toast-context";
 import { cx } from "../../../lib/cx";
@@ -178,10 +179,29 @@ export function QuickCopyPage() {
                 <span className={styles.index} aria-hidden>
                   {index === 0 ? <Copy size={13} /> : String(index + 1)}
                 </span>
-                <span className={styles.text}>{script.text}</span>
-                <span className={styles.meta}>
-                  {category?.name}
-                  {script.isFavorite && <Star size={11} fill="currentColor" aria-hidden />}
+                <span className={styles.rowMain}>
+                  <span className={styles.text}>{script.text}</span>
+                  <span className={styles.labels}>
+                    {category ? (
+                      <Badge variant="accent">{category.name}</Badge>
+                    ) : (
+                      <Badge variant="outline">No category</Badge>
+                    )}
+                    {script.subcategory && <Badge>{script.subcategory}</Badge>}
+                    {script.tags.slice(0, 3).map((tag) => (
+                      <Badge key={tag}>{tag}</Badge>
+                    ))}
+                    {script.tags.length > 3 && (
+                      <Badge title={script.tags.slice(3).join(", ")}>
+                        +{script.tags.length - 3}
+                      </Badge>
+                    )}
+                    {script.isFavorite && (
+                      <span className={styles.favoriteLabel} aria-label="Favorite">
+                        <Star size={12} fill="currentColor" aria-hidden />
+                      </span>
+                    )}
+                  </span>
                 </span>
                 <span className={cx(styles.copyIcon, copiedId === script.id && styles.copied)}>
                   {copiedId === script.id ? <Check size={14} /> : <Copy size={14} />}

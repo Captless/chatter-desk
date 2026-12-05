@@ -34,6 +34,7 @@ snapped beside Infloww, then:
 
 - Type to filter scripts (search covers text, tags, subcategory, category).
 - Tap a filter chip to show Favorites, a category, or uncategorized scripts.
+- Each row shows its category, subcategory, tags, and favorite state.
 - Press <kbd>Enter</kbd> to copy the first result.
 - Click any row to copy that message.
 - Press <kbd>/</kbd> to jump back to search; <kbd>Esc</kbd> clears it.

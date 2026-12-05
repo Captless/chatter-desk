@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { render, screen, waitFor } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
 import type { Category, Script } from "../../../lib/db/schema";
@@ -25,13 +25,15 @@ function makeScript(
   text: string,
   categoryId: string | null,
   isFavorite = false,
+  tags: string[] = [],
+  subcategory: string | null = null,
 ): Script {
   return {
     id,
     text,
     categoryId,
-    subcategory: null,
-    tags: [],
+    subcategory,
+    tags,
     isFavorite,
     status: "active",
     sortOrder: 0,
@@ -113,5 +115,20 @@ describe("QuickCopyPage filters", () => {
 
     await user.click(screen.getByRole("button", { name: "All" }));
     await waitFor(() => expect(copyButtons()).toHaveLength(4));
+  });
+
+  it("shows category, subcategory, and tag labels on rows", async () => {
+    await db.scripts.clear();
+    await db.scripts.add(
+      makeScript("s5", "Tagged message", "cat_warm", true, ["first", "second"], "Intro"),
+    );
+    renderPage();
+
+    const row = await screen.findByRole("button", { name: /^Copy Tagged message/ });
+    expect(within(row).getByText("Warm")).toBeInTheDocument();
+    expect(within(row).getByText("Intro")).toBeInTheDocument();
+    expect(within(row).getByText("first")).toBeInTheDocument();
+    expect(within(row).getByText("second")).toBeInTheDocument();
+    expect(within(row).getByLabelText("Favorite")).toBeInTheDocument();
   });
 });

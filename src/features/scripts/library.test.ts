@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Category, Script } from "../../lib/db/schema";
-import { buildScriptLibrary } from "./library";
+import { buildScriptLibrary, groupScriptItems, type ScriptListItem } from "./library";
 
 const timestamp = "2026-01-01T12:00:00.000Z";
 
@@ -141,5 +141,43 @@ describe("buildScriptLibrary", () => {
       categoryId: category.id,
     });
     expect(result.items.map((item) => item.script.id)).toEqual(["s4", "s3"]);
+  });
+});
+
+describe("groupScriptItems", () => {
+  const welcome: Category = {
+    id: "cat_welcome",
+    name: "Welcome",
+    sortOrder: 0,
+    status: "active",
+    createdAt: timestamp,
+    updatedAt: timestamp,
+  };
+
+  function item(id: string, category: Category | null): ScriptListItem {
+    return {
+      script: makeScript({ id, text: id, categoryId: category?.id ?? null }),
+      category,
+    };
+  }
+
+  it("groups by category in sort order with uncategorized last", () => {
+    const groups = groupScriptItems([
+      item("s1", null),
+      item("s2", category),
+      item("s3", welcome),
+      item("s4", category),
+    ]);
+
+    expect(groups.map((group) => group.label)).toEqual([
+      "Welcome",
+      "Opener",
+      "No category",
+    ]);
+    expect(groups.map((group) => group.items.map((row) => row.script.id))).toEqual([
+      ["s3"],
+      ["s2", "s4"],
+      ["s1"],
+    ]);
   });
 });

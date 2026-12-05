@@ -34,7 +34,8 @@ snapped beside Infloww, then:
 
 - Type to filter scripts (search covers text, tags, subcategory, category).
 - Tap a filter chip to show Favorites, a category, or uncategorized scripts.
-- Each row shows its category, subcategory, tags, and favorite state.
+- Scripts are grouped under small category headings; each row shows subcategory,
+  tags, and favorite state.
 - Press <kbd>Enter</kbd> to copy the first result.
 - Click any row to copy that message.
 - Press <kbd>/</kbd> to jump back to search; <kbd>Esc</kbd> clears it.
@@ -49,6 +50,18 @@ cannot be fully controlled from a web app.
 
 The script editor has a **New category** action beside the Category picker.
 It creates and selects the category without leaving the script form.
+
+Scripts and sales flow steps now show one plain script text, a simple optional
+instruction, and a short `Copy` action. Flow steps do not open the script editor.
+
+## Settings and backups
+
+Open `/settings` from the sidebar to export or import data:
+
+- **Export backup** downloads one versioned JSON file with all seven local tables.
+- **Import data** validates the file, then asks for confirmation before replacing
+  the current library in one transaction. An invalid file changes nothing.
+- Browsers cannot silently write files to disk, so exports are manual downloads.
 
 ## Install
 
@@ -67,8 +80,8 @@ standalone window and uses the same IndexedDB data as the site.
 ## Data
 
 Data is tied to the browser origin. Clearing site data, changing ports in dev,
-or moving from `localhost` to a hosted URL starts an empty library. The hosted
-app is intended to start fresh.
+or moving from `localhost` to a hosted URL starts an empty library. Export a
+backup from Settings before clearing data or switching origins.
 
 ## Scope
 
@@ -77,9 +90,10 @@ app is intended to start fresh.
 - Usage records that preserve the exact text used, with two-way history.
 - Lightweight sales flows that reference scripts rather than copy their text.
 - Installable PWA with offline support and a Quick Copy page.
+- Local JSON export/import from Settings.
 
 Deliberately excluded: messaging automation, integrations, AI generation,
-accounts, cloud sync, backups, analytics, global hotkeys, and OS-level
+accounts, cloud sync, automatic backups, analytics, global hotkeys, and OS-level
 clipboard overlays.
 
 ## Structure
@@ -88,7 +102,7 @@ clipboard overlays.
 src/
   app/          shell, router, providers, install prompt
   components/   shared layout and UI primitives
-  features/     scripts (incl. Quick Copy), fans, usage, flows
+  features/     scripts (incl. Quick Copy), fans, usage, flows, settings
   lib/          database, IDs, dates, clipboard, text helpers
   styles/       design tokens and global styles
 public/

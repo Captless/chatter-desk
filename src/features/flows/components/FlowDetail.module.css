@@ -154,48 +154,6 @@
   gap: 1px;
 }
 
-.sourceRow {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.sourceLink {
-  font-size: 13.5px;
-  font-weight: var(--weight-medium);
-  line-height: var(--leading-snug);
-  color: var(--color-text);
-  overflow-wrap: anywhere;
-}
-
-.sourceLink:hover {
-  color: var(--color-accent-text);
-  text-decoration: underline;
-}
-
-.missing {
-  font-size: 13.5px;
-  font-weight: var(--weight-medium);
-  color: var(--color-danger);
-}
-
-.sourceMeta {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 7px;
-  font-size: var(--text-xs);
-  color: var(--color-text-subtle);
-}
-
-.instructionFlag {
-  padding: 1px 6px;
-  border-radius: var(--radius-full);
-  background: var(--color-surface-sunken);
-  border: 1px solid var(--color-border);
-}
-
 .sourceText {
   padding: 8px 10px;
   border-left: 2px solid var(--color-border-strong);
@@ -215,16 +173,13 @@
   font-size: var(--text-sm);
 }
 
-.instructionBox {
-  display: grid;
-  gap: 3px;
-  padding: 7px 10px;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
-  background: var(--color-surface-sunken);
+.instructionText {
+  margin: 0;
+  color: var(--color-text-muted);
   font-size: var(--text-sm);
   line-height: var(--leading-snug);
-  color: var(--color-text-muted);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 .stepFooter {
@@ -253,16 +208,6 @@
 .copyAction:disabled {
   color: var(--color-text-subtle);
   cursor: not-allowed;
-}
-
-.openLink {
-  font-size: var(--text-xs);
-  color: var(--color-text-muted);
-}
-
-.openLink:hover {
-  color: var(--color-text);
-  text-decoration: underline;
 }
 
 .loading {

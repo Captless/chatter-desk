@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import {
   Archive,
   ArchiveRestore,
@@ -15,7 +14,7 @@ import {
 import { copyText } from "../../../lib/clipboard";
 import { formatDateTime } from "../../../lib/dates";
 import { userMessage } from "../../../lib/errors";
-import { deriveLabel, pluralize, truncate } from "../../../lib/text";
+import { pluralize, truncate } from "../../../lib/text";
 import { Badge } from "../../../components/ui/Badge";
 import { Button } from "../../../components/ui/Button";
 import { ConfirmDialog } from "../../../components/ui/ConfirmDialog";
@@ -217,7 +216,6 @@ export function FlowDetail({ flowId, onClearSelection }: FlowDetailProps) {
           <ol className={styles.steps}>
             {rows.map((row, index) => {
               const { step, script } = row;
-              const unavailable = !script;
               const currentText = script?.text ?? null;
               const busy = busyStepId === step.id;
 
@@ -264,29 +262,6 @@ export function FlowDetail({ flowId, onClearSelection }: FlowDetailProps) {
                     )}
                   </div>
 
-                  <div className={styles.sourceRow}>
-                    {script ? (
-                      <Link className={styles.sourceLink} to={`/scripts/${script.id}`}>
-                        {deriveLabel(script.text, 100)}
-                      </Link>
-                    ) : (
-                      <span className={styles.missing}>Unavailable script</span>
-                    )}
-                    {script?.status === "archived" && (
-                      <Badge variant="warning">Archived script</Badge>
-                    )}
-                    {unavailable && script && (
-                      <Badge variant="warning">Unavailable reference</Badge>
-                    )}
-                  </div>
-
-                  <p className={styles.sourceMeta}>
-                    Script
-                    {step.instruction && (
-                      <span className={styles.instructionFlag}>Instruction attached</span>
-                    )}
-                  </p>
-
                   {currentText ? (
                     <p className={styles.sourceText}>{truncate(currentText, 260)}</p>
                   ) : (
@@ -296,10 +271,7 @@ export function FlowDetail({ flowId, onClearSelection }: FlowDetailProps) {
                   )}
 
                   {step.instruction && (
-                    <div className={styles.instructionBox}>
-                      <span className={styles.cardLabel}>Instruction</span>
-                      <span>{step.instruction}</span>
-                    </div>
+                    <p className={styles.instructionText}>{step.instruction}</p>
                   )}
 
                   <div className={styles.stepFooter}>
@@ -307,16 +279,12 @@ export function FlowDetail({ flowId, onClearSelection }: FlowDetailProps) {
                       type="button"
                       className={styles.copyAction}
                       disabled={!currentText}
+                      aria-label={`Copy step ${index + 1} text`}
                       onClick={() => void copyStep(row)}
                     >
                       <Copy size={13} aria-hidden />
-                      Copy step text
+                      Copy
                     </button>
-                    {script && (
-                      <Link className={styles.openLink} to={`/scripts/${script.id}`}>
-                        Open script
-                      </Link>
-                    )}
                   </div>
                 </li>
               );

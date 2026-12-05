@@ -6,7 +6,7 @@ import { ToastProvider } from "../../../components/ui/ToastProvider";
 import { ScriptEditorDialog } from "./ScriptEditorDialog";
 
 beforeEach(async () => {
-  await Promise.all([db.emojiPins.clear(), db.categories.clear()]);
+  await Promise.all([db.emojiPins.clear(), db.categories.clear(), db.scripts.clear()]);
 });
 
 function renderEditor() {
@@ -64,6 +64,26 @@ describe("ScriptEditorDialog category creation", () => {
         category?.id ?? "",
       ),
     );
+  });
+
+  it("keeps the script form open when creating a category inline", async () => {
+    const user = userEvent.setup();
+    renderEditor();
+
+    await user.type(
+      await screen.findByRole("textbox", { name: /Script text/ }),
+      "Unsaved message",
+    );
+    await user.click(screen.getByRole("button", { name: /New category/ }));
+    await user.type(
+      await screen.findByRole("textbox", { name: "New category name" }),
+      "Warm",
+    );
+    await user.click(screen.getByRole("button", { name: "Create" }));
+
+    await waitFor(async () => expect(await db.categories.count()).toBe(1));
+    expect(screen.getByRole("dialog", { name: "Add script" })).toBeInTheDocument();
+    expect(await db.scripts.count()).toBe(0);
   });
 
   it("reports a duplicate category name without changing the selection", async () => {

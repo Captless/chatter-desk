@@ -3,6 +3,7 @@ import {
   Download,
   FileText,
   HardDrive,
+  Settings,
   Users,
   Workflow,
 } from "lucide-react";
@@ -16,6 +17,7 @@ const NAV_ITEMS = [
   { to: "/scripts", label: "Scripts", icon: FileText },
   { to: "/fans", label: "Fans", icon: Users },
   { to: "/flows", label: "Flows", icon: Workflow },
+  { to: "/settings", label: "Settings", icon: Settings },
 ];
 
 export function Sidebar() {

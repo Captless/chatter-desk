@@ -7,6 +7,7 @@ import { Badge } from "../../../components/ui/Badge";
 import { SearchField } from "../../../components/ui/SearchField";
 import { useToast } from "../../../components/ui/toast-context";
 import { cx } from "../../../lib/cx";
+import { groupScriptItems } from "../library";
 import { useCategories } from "../hooks/useCategoryData";
 import { useScriptLibrary } from "../hooks/useScriptLibrary";
 import styles from "./QuickCopyPage.module.css";
@@ -37,6 +38,7 @@ export function QuickCopyPage() {
         : library.items,
     [library.items, uncategorizedOnly],
   );
+  const groups = useMemo(() => groupScriptItems(items), [items]);
   const firstScript = items[0]?.script ?? null;
 
   const copy = useCallback(
@@ -167,49 +169,57 @@ export function QuickCopyPage() {
             : "No scripts yet. Add one in Scripts."}
         </p>
       ) : (
-        <ul className={styles.list}>
-          {items.map(({ script, category }, index) => (
-            <li key={script.id}>
-              <button
-                type="button"
-                className={styles.row}
-                onClick={() => void copy(script.id, script.text)}
-                aria-label={`Copy ${deriveLabel(script.text, 50)}`}
-              >
-                <span className={styles.index} aria-hidden>
-                  {index === 0 ? <Copy size={13} /> : String(index + 1)}
-                </span>
-                <span className={styles.rowMain}>
-                  <span className={styles.text}>{script.text}</span>
-                  <span className={styles.labels}>
-                    {category ? (
-                      <Badge variant="accent">{category.name}</Badge>
-                    ) : (
-                      <Badge variant="outline">No category</Badge>
-                    )}
-                    {script.subcategory && <Badge>{script.subcategory}</Badge>}
-                    {script.tags.slice(0, 3).map((tag) => (
-                      <Badge key={tag}>{tag}</Badge>
-                    ))}
-                    {script.tags.length > 3 && (
-                      <Badge title={script.tags.slice(3).join(", ")}>
-                        +{script.tags.length - 3}
-                      </Badge>
-                    )}
-                    {script.isFavorite && (
-                      <span className={styles.favoriteLabel} aria-label="Favorite">
-                        <Star size={12} fill="currentColor" aria-hidden />
-                      </span>
-                    )}
-                  </span>
-                </span>
-                <span className={cx(styles.copyIcon, copiedId === script.id && styles.copied)}>
-                  {copiedId === script.id ? <Check size={14} /> : <Copy size={14} />}
-                </span>
-              </button>
-            </li>
+        <div className={styles.groups}>
+          {groups.map((group) => (
+            <section key={group.key} className={styles.group} aria-label={group.label}>
+              <h2 className={styles.groupTitle}>
+                {group.label}
+                <span className={styles.groupCount}>{group.items.length}</span>
+              </h2>
+              <ul className={styles.list}>
+                {group.items.map(({ script }) => {
+                  const index = items.findIndex((item) => item.script.id === script.id);
+                  return (
+                    <li key={script.id}>
+                      <button
+                        type="button"
+                        className={styles.row}
+                        onClick={() => void copy(script.id, script.text)}
+                        aria-label={`Copy ${deriveLabel(script.text, 50)}`}
+                      >
+                        <span className={styles.index} aria-hidden>
+                          {index === 0 ? <Copy size={13} /> : String(index + 1)}
+                        </span>
+                        <span className={styles.rowMain}>
+                          <span className={styles.text}>{script.text}</span>
+                          <span className={styles.labels}>
+                            {script.subcategory && <Badge>{script.subcategory}</Badge>}
+                            {script.tags.slice(0, 3).map((tag) => (
+                              <Badge key={tag}>{tag}</Badge>
+                            ))}
+                            {script.tags.length > 3 && (
+                              <Badge title={script.tags.slice(3).join(", ")}>
+                                +{script.tags.length - 3}
+                              </Badge>
+                            )}
+                            {script.isFavorite && (
+                              <span className={styles.favoriteLabel} aria-label="Favorite">
+                                <Star size={12} fill="currentColor" aria-hidden />
+                              </span>
+                            )}
+                          </span>
+                        </span>
+                        <span className={cx(styles.copyIcon, copiedId === script.id && styles.copied)}>
+                          {copiedId === script.id ? <Check size={14} /> : <Copy size={14} />}
+                        </span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
           ))}
-        </ul>
+        </div>
       )}
     </div>
   );

@@ -105,6 +105,18 @@ describe("QuickCopyPage filters", () => {
     expect(screen.getByText("Uncategorized")).toBeInTheDocument();
   });
 
+  it("groups scripts under category headings", async () => {
+    renderPage();
+
+    await waitFor(() => expect(copyButtons()).toHaveLength(4));
+
+    const headings = screen.getAllByRole("heading", { level: 2 });
+    const labels = headings.map((heading) =>
+      (heading.textContent ?? "").replace(/\d+$/, "").trim(),
+    );
+    expect(labels).toEqual(["Warm", "Cold", "No category"]);
+  });
+
   it("returns to all scripts with the All chip", async () => {
     const user = userEvent.setup();
     renderPage();
@@ -117,7 +129,7 @@ describe("QuickCopyPage filters", () => {
     await waitFor(() => expect(copyButtons()).toHaveLength(4));
   });
 
-  it("shows category, subcategory, and tag labels on rows", async () => {
+  it("shows the category heading plus subcategory, tag, and favorite labels on rows", async () => {
     await db.scripts.clear();
     await db.scripts.add(
       makeScript("s5", "Tagged message", "cat_warm", true, ["first", "second"], "Intro"),
@@ -125,7 +137,7 @@ describe("QuickCopyPage filters", () => {
     renderPage();
 
     const row = await screen.findByRole("button", { name: /^Copy Tagged message/ });
-    expect(within(row).getByText("Warm")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: /Warm/ })).toBeInTheDocument();
     expect(within(row).getByText("Intro")).toBeInTheDocument();
     expect(within(row).getByText("first")).toBeInTheDocument();
     expect(within(row).getByText("second")).toBeInTheDocument();

@@ -1,4 +1,5 @@
-import { type ReactNode } from "react";
+import { useMemo, type ReactNode } from "react";
+import { groupScriptItems } from "../library";
 import type { ScriptListItem } from "../hooks/useScriptLibrary";
 import { ScriptCard } from "./ScriptCard";
 import styles from "./ScriptList.module.css";
@@ -16,6 +17,8 @@ export function ScriptList({
   emptyState,
   highlightId = null,
 }: ScriptListProps) {
+  const groups = useMemo(() => groupScriptItems(items), [items]);
+
   if (isLoading) {
     return (
       <div className={styles.skeletons} aria-hidden>
@@ -34,16 +37,25 @@ export function ScriptList({
   }
 
   return (
-    <ul className={styles.cards}>
-      {items.map((item) => (
-        <ScriptCard
-          key={item.script.id}
-          script={item.script}
-          category={item.category}
-          showCategory
-          highlighted={highlightId === item.script.id}
-        />
+    <div className={styles.groups}>
+      {groups.map((group) => (
+        <section key={group.key} className={styles.group} aria-label={group.label}>
+          <h3 className={styles.groupTitle}>
+            {group.label}
+            <span className={styles.groupCount}>{group.items.length}</span>
+          </h3>
+          <ul className={styles.cards}>
+            {group.items.map((item) => (
+              <ScriptCard
+                key={item.script.id}
+                script={item.script}
+                category={item.category}
+                highlighted={highlightId === item.script.id}
+              />
+            ))}
+          </ul>
+        </section>
       ))}
-    </ul>
+    </div>
   );
 }

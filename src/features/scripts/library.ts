@@ -25,6 +25,38 @@ export type ScriptLibraryResult = {
   archivedCount: number;
 };
 
+export type ScriptGroup = {
+  key: string;
+  label: string;
+  sortOrder: number;
+  items: ScriptListItem[];
+};
+
+/** Groups library rows by category for display, keeping uncategorized last. */
+export function groupScriptItems(items: ScriptListItem[]): ScriptGroup[] {
+  const groups = new Map<string, ScriptGroup>();
+
+  for (const item of items) {
+    const key = item.category?.id ?? "uncategorized";
+    let group = groups.get(key);
+    if (!group) {
+      group = {
+        key,
+        label: item.category?.name ?? "No category",
+        sortOrder: item.category?.sortOrder ?? Number.MAX_SAFE_INTEGER,
+        items: [],
+      };
+      groups.set(key, group);
+    }
+    group.items.push(item);
+  }
+
+  return [...groups.values()].sort(
+    (a, b) =>
+      a.sortOrder - b.sortOrder || a.label.localeCompare(b.label, undefined, { sensitivity: "base" }),
+  );
+}
+
 export function buildScriptLibrary(
   data: ScriptLibraryData,
   filters: ScriptLibraryFilters,

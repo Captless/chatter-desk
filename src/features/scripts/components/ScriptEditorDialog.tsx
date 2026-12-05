@@ -127,8 +127,7 @@ export function ScriptEditorDialog({
     setNewCategoryOpen(false);
   }
 
-  async function handleCreateCategory(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
+  async function handleCreateCategory() {
     setCategoryError(null);
 
     const parsed = categoryInputSchema.safeParse({ name: newCategoryName });
@@ -284,11 +283,7 @@ export function ScriptEditorDialog({
           </Field>
 
           {newCategoryOpen && (
-            <form
-              className={styles.newCategoryRow}
-              onSubmit={(event) => void handleCreateCategory(event)}
-              noValidate
-            >
+            <div className={styles.newCategoryRow}>
               <Input
                 ref={newCategoryRef}
                 value={newCategoryName}
@@ -300,13 +295,20 @@ export function ScriptEditorDialog({
                   setNewCategoryName(event.target.value);
                   if (categoryError) setCategoryError(null);
                 }}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter") {
+                    event.preventDefault();
+                    void handleCreateCategory();
+                  }
+                }}
               />
               <Button
-                type="submit"
+                type="button"
                 size="sm"
                 variant="secondary"
                 loading={creatingCategory}
                 disabled={!newCategoryName.trim()}
+                onClick={() => void handleCreateCategory()}
               >
                 Create
               </Button>
@@ -319,7 +321,7 @@ export function ScriptEditorDialog({
               >
                 Cancel
               </Button>
-            </form>
+            </div>
           )}
 
           {categoryError && (

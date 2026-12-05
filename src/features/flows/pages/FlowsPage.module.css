@@ -37,3 +37,21 @@
   width: 100%;
   max-width: 420px;
 }
+
+@media (max-width: 640px) {
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .toggle {
+    width: 100%;
+    min-height: 44px;
+    justify-content: flex-start;
+  }
+
+  .detailEmpty {
+    min-height: 200px;
+    padding: 18px;
+  }
+}

@@ -1,6 +1,7 @@
 import { useRef, useState, type ChangeEvent } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
 import { Download, HardDrive, Upload } from "lucide-react";
+import packageJson from "../../../../package.json";
 import { userMessage } from "../../../lib/errors";
 import { Button } from "../../../components/ui/Button";
 import { ConfirmDialog } from "../../../components/ui/ConfirmDialog";
@@ -153,6 +154,7 @@ export function SettingsPage() {
               ? "Counting local records…"
               : `${currentTotal.toLocaleString()} records saved in this browser.`}
           </p>
+          <p className={styles.version}>Version {packageJson.version}</p>
         </div>
       </section>
 

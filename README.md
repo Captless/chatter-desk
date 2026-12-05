@@ -12,6 +12,9 @@ telemetry.
 - Node.js 22.12+
 - npm 10+
 
+Cloudflare Pages builds pin the same Node version via `.node-version` and
+`engines.node` in `package.json`.
+
 ## Commands
 
 ```bash
@@ -44,9 +47,10 @@ snapped beside Infloww, then:
 The app cannot register a global hotkey or float on top of other windows —
 that is a browser limitation. Snap the two windows side by side instead.
 
-Mobile edge-swipe back is blocked where the browser exposes the Navigation API;
-CSS overscroll containment covers scroll chaining. Browsers without either
-cannot be fully controlled from a web app.
+Mobile edge-swipe back is blocked where the browser exposes the Navigation API.
+On fine-pointer devices, horizontal overscroll is contained for mouse and
+trackpad gestures; touch devices keep native scroll behavior. Browsers without
+the Navigation API cannot be fully controlled from a web app.
 
 The script editor has a **New category** action beside the Category picker.
 It creates and selects the category without leaving the script form.
@@ -72,10 +76,26 @@ standalone window and uses the same IndexedDB data as the site.
 
 ## Deploy (Cloudflare Pages)
 
+Use the React (Vite) framework preset:
+
+- Root directory: `/`
+- Production branch: `main`
 - Build command: `npm run build`
 - Build output directory: `dist`
+- Build environment: `NODE_VERSION=22.12.0` (`.node-version` and `engines.node`
+  pin the same version)
 - `public/_redirects` rewrites all routes to `index.html` for the client router.
 - `*.pages.dev` provides HTTPS, so PWA installation works immediately.
+
+If a build fails with "unable to submit build job", recheck the pinned Node
+version and read the full build log before retrying.
+
+## Versioning
+
+`package.json` is the source of truth for the app version; Settings displays it.
+`CHANGELOG.md` records user-visible changes by version. `AGENTS.md` defines the
+session rules: read both at session start, bump semver and add a changelog entry
+for every implementation, fix, or push, and run all four checks before commit.
 
 ## Data
 
@@ -111,3 +131,5 @@ public/
 scripts/
   generate-icons.mjs
 ```
+
+Root files: `AGENTS.md` (version-control rules), `CHANGELOG.md`, `.node-version`.

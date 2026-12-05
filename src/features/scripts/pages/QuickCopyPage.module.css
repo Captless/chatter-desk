@@ -196,6 +196,7 @@
   overflow: hidden;
   color: var(--color-text);
   font-size: var(--text-md);
+  font-weight: var(--weight-medium);
   line-height: var(--leading-snug);
   white-space: pre-wrap;
   overflow-wrap: anywhere;

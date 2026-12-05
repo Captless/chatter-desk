@@ -172,13 +172,15 @@
 
   .link {
     justify-content: center;
-    width: 38px;
+    width: 44px;
+    height: 44px;
     padding: 0;
   }
 
   .install {
     justify-content: center;
-    width: 38px;
+    width: 44px;
+    height: 44px;
     padding: 0;
   }
 

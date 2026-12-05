@@ -49,4 +49,8 @@
   .actions {
     padding-bottom: 0;
   }
+
+  .actions > * {
+    min-height: 44px;
+  }
 }

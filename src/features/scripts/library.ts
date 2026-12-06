@@ -79,7 +79,6 @@ export function buildScriptLibrary(
     if (needle) {
       const matchesScript =
         containsSearch(script.text, needle) ||
-        containsSearch(script.subcategory ?? "", needle) ||
         containsSearch(category?.name ?? "", needle) ||
         script.tags.some((tag) => containsSearch(tag, needle));
 

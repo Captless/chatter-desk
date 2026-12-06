@@ -168,7 +168,6 @@ export function ScriptDetail({ scriptId, onClearSelection }: ScriptDetailProps) 
       <div className={styles.topRow}>
         <div className={styles.badges}>
           {category && <Badge variant="accent">{category.name}</Badge>}
-          {script.subcategory && <Badge variant="outline">{script.subcategory}</Badge>}
           {isArchived && <Badge variant="warning">Archived</Badge>}
         </div>
 

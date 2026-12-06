@@ -46,7 +46,6 @@ export function FanDetail({ fanId, onClearSelection }: FanDetailProps) {
         containsSearch(row.event.textSnapshot, historyQuery) ||
         containsSearch(row.script?.text ?? "", historyQuery) ||
         containsSearch(row.event.categoryName ?? "", historyQuery) ||
-        containsSearch(row.script?.subcategory ?? "", historyQuery) ||
         (row.script?.tags.some((tag) => containsSearch(tag, historyQuery)) ?? false) ||
         containsSearch(row.event.note ?? "", historyQuery),
     );

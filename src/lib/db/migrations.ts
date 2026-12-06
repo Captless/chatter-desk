@@ -87,3 +87,19 @@ export const SCHEMA_V5 = {
   flows: "id, status, updatedAt",
   flowSteps: "id, flowId, order, [flowId+order]",
 } as const;
+
+/**
+ * Subcategories were removed. The store schema is unchanged; the upgrade
+ * strips the retired field from existing scripts instead of deleting data.
+ */
+export const SCHEMA_V7 = {
+  scripts:
+    "id, categoryId, status, isFavorite, createdAt, updatedAt, [categoryId+sortOrder]",
+  variations: null,
+  categories: "id, status, sortOrder, name",
+  fans: "id, displayName, status, updatedAt",
+  usageEvents: "id, fanId, scriptId, usedAt, usageType, [scriptId+usedAt], [fanId+usedAt]",
+  flows: "id, status, updatedAt",
+  flowSteps: "id, flowId, order, [flowId+order]",
+  emojiPins: "id, sortOrder",
+} as const;

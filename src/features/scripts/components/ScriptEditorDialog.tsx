@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
-import { ChevronDown, ChevronRight, Plus } from "lucide-react";
+import { Plus } from "lucide-react";
 import type { Script } from "../../../lib/db/schema";
 import { userMessage } from "../../../lib/errors";
 import { cx } from "../../../lib/cx";
@@ -60,15 +60,12 @@ export function ScriptEditorDialog({
   const [initial] = useState(() => ({
     text: script?.text ?? initialText,
     categoryId: script?.categoryId ?? initialCategoryId ?? "",
-    subcategory: script?.subcategory ?? "",
     tags: script ? formatTags(script.tags) : "",
   }));
 
   const [text, setText] = useState(initial.text);
   const [categoryId, setCategoryId] = useState(initial.categoryId);
-  const [subcategory, setSubcategory] = useState(initial.subcategory);
   const [tagsRaw, setTagsRaw] = useState(initial.tags);
-  const [moreOpen, setMoreOpen] = useState(Boolean(initial.subcategory || initial.tags));
   const [textError, setTextError] = useState<string | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
@@ -86,7 +83,6 @@ export function ScriptEditorDialog({
   const dirty =
     text !== initial.text ||
     categoryId !== initial.categoryId ||
-    subcategory !== initial.subcategory ||
     tagsRaw !== initial.tags;
 
   const discard = useDiscardConfirm(dirty, onClose);
@@ -158,7 +154,6 @@ export function ScriptEditorDialog({
     const parsed = scriptInputSchema.safeParse({
       text,
       categoryId: categoryId || null,
-      subcategory: subcategory.trim() || null,
       tags: parseTags(tagsRaw),
     });
 
@@ -330,44 +325,16 @@ export function ScriptEditorDialog({
             </p>
           )}
 
-          <button
-            type="button"
-            className={styles.disclosure}
-            aria-expanded={moreOpen}
-            onClick={() => setMoreOpen((open) => !open)}
+          <Field
+            label="Tags"
+            hint="Comma-separated. Example: warm, short, returning fan"
           >
-            {moreOpen ? (
-              <ChevronDown size={14} aria-hidden />
-            ) : (
-              <ChevronRight size={14} aria-hidden />
-            )}
-            {moreOpen ? "Hide options" : "More options"}
-          </button>
-
-          {moreOpen && (
-            <div className={styles.moreOptions}>
-              <Field
-                label="Subcategory"
-                hint="Optional. A short grouping inside the category."
-              >
-                <Input
-                  value={subcategory}
-                  placeholder="Optional"
-                  onChange={(event) => setSubcategory(event.target.value)}
-                />
-              </Field>
-              <Field
-                label="Tags"
-                hint="Comma-separated. Example: warm, short, returning fan"
-              >
-                <Input
-                  value={tagsRaw}
-                  placeholder="warm, short, returning fan"
-                  onChange={(event) => setTagsRaw(event.target.value)}
-                />
-              </Field>
-            </div>
-          )}
+            <Input
+              value={tagsRaw}
+              placeholder="warm, short, returning fan"
+              onChange={(event) => setTagsRaw(event.target.value)}
+            />
+          </Field>
 
           {formError && (
             <p className={styles.formError} role="alert">

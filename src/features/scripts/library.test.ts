@@ -7,7 +7,6 @@ const timestamp = "2026-01-01T12:00:00.000Z";
 function makeScript(overrides: Partial<Script> & Pick<Script, "id" | "text">): Script {
   return {
     categoryId: null,
-    subcategory: null,
     tags: [],
     isFavorite: false,
     status: "active",

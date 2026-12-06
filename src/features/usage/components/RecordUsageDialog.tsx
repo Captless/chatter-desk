@@ -1,17 +1,15 @@
 import { useEffect, useId, useMemo, useRef, useState, type FormEvent } from "react";
-import { Check, ChevronDown, ChevronRight, Plus, X } from "lucide-react";
+import { Check, Plus, X } from "lucide-react";
 import type { Fan, Script } from "../../../lib/db/schema";
 import { containsSearch, deriveLabel, normalizeForSearch } from "../../../lib/text";
 import { cx } from "../../../lib/cx";
 import { userMessage } from "../../../lib/errors";
+import { Badge } from "../../../components/ui/Badge";
 import { Button } from "../../../components/ui/Button";
 import { ConfirmDialog } from "../../../components/ui/ConfirmDialog";
 import { Dialog } from "../../../components/ui/Dialog";
-import { Field } from "../../../components/ui/Field";
-import { Input } from "../../../components/ui/Input";
 import { SearchField } from "../../../components/ui/SearchField";
 import { Select } from "../../../components/ui/Select";
-import { Textarea } from "../../../components/ui/Textarea";
 import { useToast } from "../../../components/ui/toast-context";
 import { useDiscardConfirm } from "../../../components/ui/useDiscardConfirm";
 import { useAllFans } from "../../fans/hooks/useFanData";
@@ -39,14 +37,6 @@ export function RecordUsageDialog({ preset, onClose }: RecordUsageDialogProps) {
     preset?.fan ? [{ kind: "existing", fan: preset.fan }] : [],
   );
   const [script, setScript] = useState<Script | null>(preset?.script ?? null);
-  const [mode, setMode] = useState<"script" | "custom">("script");
-  const [editText, setEditText] = useState(false);
-  const [editedText, setEditedText] = useState("");
-  const [customText, setCustomText] = useState("");
-  const [customLinked, setCustomLinked] = useState(false);
-  const [customScript, setCustomScript] = useState<Script | null>(null);
-  const [note, setNote] = useState("");
-  const [noteOpen, setNoteOpen] = useState(false);
   const [fanError, setFanError] = useState<string | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
@@ -73,44 +63,12 @@ export function RecordUsageDialog({ preset, onClose }: RecordUsageDialogProps) {
   const fanSelectionsDirty =
     fanKeys.length !== (preset?.fan ? 1 : 0) || fanKeys[0] !== initialFanKey;
   const dirty =
-    Boolean((editText && editedText.trim()) || customText.trim() || note.trim()) ||
-    fanSelectionsDirty ||
-    (script?.id ?? null) !== initialScriptId ||
-    editText ||
-    mode !== "script" ||
-    (customLinked && customScript !== null);
+    fanSelectionsDirty || (script?.id ?? null) !== initialScriptId;
 
   const discard = useDiscardConfirm(dirty, onClose);
 
-  const sourceText = script?.text ?? "";
-  const previousSourceText = useRef(sourceText);
-
-  useEffect(() => {
-    if (editText && mode === "script" && editedText === previousSourceText.current) {
-      setEditedText(sourceText);
-    }
-    previousSourceText.current = sourceText;
-  }, [editedText, editText, mode, sourceText]);
-
-  const finalText = mode === "custom" ? customText : editText ? editedText : sourceText;
-
   function chooseScript(next: Script | null) {
     setScript(next);
-    setFormError(null);
-  }
-
-  function toggleEditText() {
-    setFormError(null);
-    if (editText) {
-      setEditText(false);
-      return;
-    }
-    setEditedText((current) => (current.trim() ? current : sourceText));
-    setEditText(true);
-  }
-
-  function switchMode(next: "script" | "custom") {
-    setMode(next);
     setFormError(null);
   }
 
@@ -123,27 +81,10 @@ export function RecordUsageDialog({ preset, onClose }: RecordUsageDialogProps) {
       setFanError("Add at least one fan.");
       return;
     }
-
-    if (mode === "script" && !script) {
+    if (!script) {
       setFormError("Choose the script this use came from.");
       return;
     }
-
-    if (mode === "custom" && customLinked && !customScript) {
-      setFormError("Choose the script to link, or uncheck the link option.");
-      return;
-    }
-
-    if (!finalText.trim()) {
-      setFormError(
-        mode === "custom"
-          ? "Enter the custom message that was used."
-          : "Enter the exact text that was used.",
-      );
-      return;
-    }
-
-    const usageType = mode === "custom" ? "custom" : editText ? "edited" : "original";
 
     setSaving(true);
     try {
@@ -153,15 +94,10 @@ export function RecordUsageDialog({ preset, onClose }: RecordUsageDialogProps) {
             ? { kind: "existing", fanId: selection.fan.id }
             : { kind: "new", displayName: selection.name },
         ),
-        usageType,
-        scriptId:
-          mode === "custom"
-            ? customLinked && customScript
-              ? customScript.id
-              : null
-            : (script?.id ?? null),
-        text: usageType === "original" ? "" : finalText,
-        note: note.trim() ? note : null,
+        usageType: "original",
+        scriptId: script.id,
+        text: "",
+        note: null,
       });
       const firstResult = results[0];
       toast.notify(
@@ -183,7 +119,7 @@ export function RecordUsageDialog({ preset, onClose }: RecordUsageDialogProps) {
         open
         onClose={discard.requestClose}
         title="Record usage"
-        description="Record after you have sent the message elsewhere. Chatter Desk never sends or copies automatically."
+        description="Choose the fan and the script you sent. Chatter Desk never sends or copies automatically."
         width="lg"
         dismissible={!saving}
         footer={
@@ -218,121 +154,17 @@ export function RecordUsageDialog({ preset, onClose }: RecordUsageDialogProps) {
             )}
           </section>
 
-          {mode === "script" ? (
-            <section className={styles.block}>
-              <p className={styles.blockLabel}>
-                Script <span className={styles.required}>*</span>
-              </p>
-              <ScriptPicker
-                scripts={activeScripts ?? []}
-                selected={script}
-                onSelect={chooseScript}
-                label="Find the script used"
-              />
-              {script && (
-                <div className={styles.messageBlock}>
-                  <div className={styles.messageHead}>
-                    <span className={styles.blockLabel}>Message</span>
-                    <button
-                      type="button"
-                      className={styles.inlineAction}
-                      onClick={toggleEditText}
-                    >
-                      {editText ? "Use source unchanged" : "Edit before recording"}
-                    </button>
-                  </div>
-
-                  {editText ? (
-                    <Field label="Message used" required>
-                      <Textarea
-                        value={editedText}
-                        rows={5}
-                        placeholder="Adjust the text to exactly what you sent…"
-                        onChange={(event) => setEditedText(event.target.value)}
-                      />
-                    </Field>
-                  ) : (
-                    <div className={styles.sourceBox}>
-                      <span className={styles.sourceText}>{sourceText}</span>
-                    </div>
-                  )}
-                </div>
-              )}
-
-              <button
-                type="button"
-                className={styles.modeSwitch}
-                onClick={() => switchMode("custom")}
-              >
-                Record a custom message instead
-              </button>
-            </section>
-          ) : (
-            <section className={styles.block}>
-              <Field label="Custom message used" required>
-                <Textarea
-                  value={customText}
-                  rows={5}
-                  placeholder="The custom message you sent…"
-                  onChange={(event) => setCustomText(event.target.value)}
-                />
-              </Field>
-
-              <label className={styles.checkRow}>
-                <input
-                  type="checkbox"
-                  checked={customLinked}
-                  onChange={(event) => {
-                    setCustomLinked(event.target.checked);
-                    if (!event.target.checked) setCustomScript(null);
-                  }}
-                />
-                Link this message to a script (optional)
-              </label>
-
-              {customLinked && (
-                <ScriptPicker
-                  scripts={activeScripts ?? []}
-                  selected={customScript}
-                  onSelect={setCustomScript}
-                  label="Find the script to link"
-                />
-              )}
-
-              <button
-                type="button"
-                className={styles.modeSwitch}
-                onClick={() => switchMode("script")}
-              >
-                Back to a script message
-              </button>
-            </section>
-          )}
-
-          <div>
-            <button
-              type="button"
-              className={styles.disclosure}
-              aria-expanded={noteOpen}
-              onClick={() => setNoteOpen((open) => !open)}
-            >
-              {noteOpen ? (
-                <ChevronDown size={14} aria-hidden />
-              ) : (
-                <ChevronRight size={14} aria-hidden />
-              )}
-              Add a note to this record
-            </button>
-            {noteOpen && (
-              <Field label="Record note" hint="Optional context for later reference.">
-                <Input
-                  value={note}
-                  placeholder="e.g. Sent after a long pause"
-                  onChange={(event) => setNote(event.target.value)}
-                />
-              </Field>
-            )}
-          </div>
+          <section className={styles.block}>
+            <p className={styles.blockLabel}>
+              Script <span className={styles.required}>*</span>
+            </p>
+            <ScriptPicker
+              scripts={activeScripts ?? []}
+              selected={script}
+              onSelect={chooseScript}
+              label="Find the script used"
+            />
+          </section>
 
           {formError && (
             <p className={styles.formError} role="alert">
@@ -522,7 +354,6 @@ function ScriptPicker({
     );
   }
 
-  // Only categories that actually hold active scripts are worth filtering on.
   const usedCategories = (categories ?? []).filter((category) =>
     scripts.some((script) => script.categoryId === category.id),
   );
@@ -545,7 +376,6 @@ function ScriptPicker({
 
     return (
       containsSearch(script.text, needle) ||
-      containsSearch(script.subcategory ?? "", needle) ||
       containsSearch(categoryName, needle) ||
       script.tags.some((tag) => containsSearch(tag, needle))
     );
@@ -555,7 +385,7 @@ function ScriptPicker({
     <div className={styles.picker}>
       <SearchField
         label={label}
-        placeholder="Search text, tags, subcategory…"
+        placeholder="Search text, tags, or category…"
         value={query}
         onValueChange={setQuery}
       />
@@ -592,11 +422,11 @@ function ScriptPicker({
                 onClick={() => onSelect(script)}
               >
                 <span>{deriveLabel(script.text, 100)}</span>
-                <span className={styles.resultHint}>
+                <Badge variant="outline">
                   {script.categoryId
-                    ? (categoryById.get(script.categoryId)?.name ?? "")
+                    ? (categoryById.get(script.categoryId)?.name ?? "No category")
                     : "No category"}
-                </span>
+                </Badge>
               </button>
             </li>
           ))}

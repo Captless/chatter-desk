@@ -99,9 +99,9 @@
 
 .selected {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 8px;
-  padding: 5px 6px 5px 9px;
+  padding: 9px 6px 9px 11px;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
   background: var(--color-surface-sunken);
@@ -135,6 +135,11 @@
   flex: 1;
   font-size: var(--text-sm);
   font-weight: var(--weight-medium);
+  line-height: var(--leading-relaxed);
+  white-space: pre-wrap;
+  overflow: visible;
+  text-overflow: clip;
+  overflow-wrap: anywhere;
 }
 
 .selectedName {
@@ -172,114 +177,6 @@
 .removeButton:hover {
   background: var(--color-danger-soft);
   color: var(--color-danger);
-}
-
-.messageBlock {
-  display: grid;
-  gap: 8px;
-  margin-top: 2px;
-}
-
-.messageHead {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.modeSwitch {
-  width: fit-content;
-  padding: 2px 0;
-  border: 0;
-  background: none;
-  color: var(--color-text-muted);
-  font-size: var(--text-sm);
-  font-weight: var(--weight-medium);
-}
-
-.modeSwitch:hover {
-  color: var(--color-accent-text);
-  text-decoration: underline;
-}
-
-.sourceBox,
-.snapshot {
-  display: grid;
-  gap: 4px;
-  padding: 10px 12px;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  background: var(--color-surface-sunken);
-}
-
-.sourceLabel {
-  font-size: 10.5px;
-  font-weight: var(--weight-semibold);
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  color: var(--color-text-subtle);
-}
-
-.sourceText,
-.snapshotText {
-  font-size: var(--text-sm);
-  line-height: var(--leading-relaxed);
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  max-height: 120px;
-  overflow-y: auto;
-}
-
-.snapshot {
-  border-style: dashed;
-  background: var(--color-surface);
-}
-
-.checkRow {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  font-size: var(--text-sm);
-  color: var(--color-text-muted);
-  cursor: pointer;
-}
-
-.checkRow input {
-  width: 15px;
-  height: 15px;
-  accent-color: var(--color-accent);
-  cursor: pointer;
-}
-
-.disclosure {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  width: fit-content;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--color-text-muted);
-  font-size: var(--text-sm);
-  font-weight: var(--weight-medium);
-}
-
-.disclosure:hover {
-  color: var(--color-text);
-}
-
-.inlineAction {
-  width: fit-content;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--color-accent-text);
-  font-size: var(--text-xs);
-  font-weight: var(--weight-medium);
-}
-
-.inlineAction:hover {
-  text-decoration: underline;
 }
 
 .error {

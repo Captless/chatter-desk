@@ -21,6 +21,7 @@ function isCategoryFilter(filter: QuickFilter): filter is `category:${string}` {
 export function QuickCopyPage() {
   const toast = useToast();
   const inputRef = useRef<HTMLInputElement>(null);
+  const filtersRef = useRef<HTMLDivElement>(null);
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<QuickFilter>("all");
   const [copiedId, setCopiedId] = useState<string | null>(null);
@@ -79,6 +80,24 @@ export function QuickCopyPage() {
     return () => window.clearTimeout(timer);
   }, [copiedId]);
 
+  useEffect(() => {
+    const row = filtersRef.current;
+    if (!row) return;
+
+    function onWheel(event: WheelEvent) {
+      if (!row || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+      const max = row.scrollWidth - row.clientWidth;
+      if (max <= 0) return;
+      if (event.deltaY < 0 && row.scrollLeft <= 0) return;
+      if (event.deltaY > 0 && row.scrollLeft >= max) return;
+      event.preventDefault();
+      row.scrollLeft += event.deltaY;
+    }
+
+    row.addEventListener("wheel", onWheel, { passive: false });
+    return () => row.removeEventListener("wheel", onWheel);
+  }, []);
+
   const listLabel = useMemo(() => {
     if (library.isLoading) return "Loading…";
     const count = items.length;
@@ -114,7 +133,12 @@ export function QuickCopyPage() {
             className={styles.search}
           />
         </div>
-        <div className={styles.filters} role="group" aria-label="Filter scripts">
+        <div
+          ref={filtersRef}
+          className={styles.filters}
+          role="group"
+          aria-label="Filter scripts"
+        >
           <button
             type="button"
             className={cx(styles.filter, filter === "all" && styles.filterActive)}
@@ -188,8 +212,7 @@ export function QuickCopyPage() {
                       <span className={styles.rowMain}>
                         <span className={styles.text}>{script.text}</span>
                         <span className={styles.labels}>
-                          {script.subcategory && <Badge>{script.subcategory}</Badge>}
-                          {script.tags.slice(0, 3).map((tag) => (
+                                {script.tags.slice(0, 3).map((tag) => (
                             <Badge key={tag}>{tag}</Badge>
                           ))}
                           {script.tags.length > 3 && (

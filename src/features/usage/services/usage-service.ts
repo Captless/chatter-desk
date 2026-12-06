@@ -3,6 +3,7 @@ import type { Fan, UsageEvent } from "../../../lib/db/schema";
 import { createId } from "../../../lib/ids";
 import { nowIso } from "../../../lib/dates";
 import { AppError } from "../../../lib/errors";
+
 import { parseOrThrow } from "../../../lib/validation";
 import { runStorage } from "../../../lib/storage";
 import { normalizeForSearch } from "../../../lib/text";
@@ -13,30 +14,10 @@ import {
   type RecordUsageInput,
 } from "../schemas";
 
-export type UsageFanInput = RecordUsageInput["fan"];
-
 export type RecordUsageResult = {
   event: UsageEvent;
   fan: Fan;
 };
-
-function validateUsageRequest(input: {
-  usageType: RecordUsageInput["usageType"];
-  scriptId: string | null;
-  text: string;
-}): void {
-  const text = input.text.trim();
-
-  if (input.usageType === "original" && !input.scriptId) {
-    throw new AppError("Choose a script for an original use.");
-  }
-  if (input.usageType === "edited" && !input.scriptId) {
-    throw new AppError("Choose a script for an edited use.");
-  }
-  if (input.usageType !== "original" && !text) {
-    throw new AppError("Enter the final text that was used.");
-  }
-}
 
 /**
  * Records the same usage for one or more fans in a single transaction.
@@ -47,7 +28,6 @@ export async function recordUsageForFans(
   input: RecordUsageForFansInput,
 ): Promise<RecordUsageResult[]> {
   const parsed = parseOrThrow(recordUsageForFansInputSchema, input);
-  validateUsageRequest(parsed);
 
   return runStorage(
     () =>
@@ -107,24 +87,20 @@ export async function recordUsageForFans(
           fans.push(fan);
         }
 
-        let snapshot = parsed.text.trim();
+        const script = await db.scripts.get(parsed.scriptId);
+        if (!script) throw new AppError("That script no longer exists.");
+        if (script.status === "archived") {
+          throw new AppError("Restore the script before recording a use.");
+        }
+
+        const snapshot = script.text;
         let categoryId: string | null = null;
         let categoryName: string | null = null;
 
-        if (parsed.scriptId) {
-          const script = await db.scripts.get(parsed.scriptId);
-          if (!script) throw new AppError("That script no longer exists.");
-          if (script.status === "archived") {
-            throw new AppError("Restore the script before recording a use.");
-          }
-
-          if (parsed.usageType === "original") snapshot = script.text;
-
-          if (script.categoryId) {
-            const category = await db.categories.get(script.categoryId);
-            categoryId = category?.id ?? null;
-            categoryName = category?.name ?? null;
-          }
+        if (script.categoryId) {
+          const category = await db.categories.get(script.categoryId);
+          categoryId = category?.id ?? null;
+          categoryName = category?.name ?? null;
         }
 
         if (!snapshot.trim()) {

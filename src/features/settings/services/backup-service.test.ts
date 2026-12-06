@@ -19,7 +19,6 @@ async function seed() {
     id: "scr_1",
     text: "Backup me",
     categoryId: "cat_1",
-    subcategory: null,
     tags: ["warm"],
     isFavorite: true,
     status: "active",

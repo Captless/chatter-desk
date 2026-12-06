@@ -12,10 +12,10 @@ export const recordUsageInputSchema = z.object({
         .max(80, "Keep the alias under 80 characters."),
     }),
   ]),
-  usageType: z.enum(["original", "edited", "custom"]),
-  scriptId: z.string().min(1).nullable(),
-  text: z.string().max(20_000, "Keep the used text under 20,000 characters."),
-  note: z.string().trim().max(500, "Keep the note under 500 characters.").nullable(),
+  usageType: z.literal("original"),
+  scriptId: z.string().min(1, "Choose the script this use came from."),
+  text: z.literal(""),
+  note: z.literal(null),
 });
 
 export type RecordUsageInput = z.infer<typeof recordUsageInputSchema>;

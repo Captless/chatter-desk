@@ -26,27 +26,17 @@ async function seedScript(
   return createScript({
     text,
     categoryId,
-    subcategory: null,
     tags: [],
   });
 }
 
-function usageInput(
-  fanId: string,
-  scriptId: string | null,
-  overrides: Partial<{
-    usageType: "original" | "edited" | "custom";
-    text: string;
-    note: string | null;
-  }> = {},
-) {
+function usageInput(fanId: string, scriptId: string) {
   return {
     fan: { kind: "existing" as const, fanId },
     usageType: "original" as const,
     scriptId,
-    text: "",
+    text: "" as const,
     note: null,
-    ...overrides,
   };
 }
 
@@ -60,7 +50,6 @@ describe("usage service", () => {
     await updateScript(script.id, {
       text: "Rewritten base text.",
       categoryId: null,
-      subcategory: null,
       tags: [],
     });
 
@@ -77,12 +66,12 @@ describe("usage service", () => {
     const recorded = await recordUsage(usageInput(fan.id, script.id));
     expect(recorded.event.categoryId).toBe(category.id);
     expect(recorded.event.categoryName).toBe("Sales");
+    expect(recorded.event.note).toBeNull();
 
     await renameCategory(category.id, { name: "Old sales" });
     await updateScript(script.id, {
       text: "Category snapshot text.",
       categoryId: null,
-      subcategory: null,
       tags: [],
     });
 
@@ -91,64 +80,34 @@ describe("usage service", () => {
     expect(stored?.categoryName).toBe("Sales");
   });
 
-  it("stores the edited text exactly, trimmed, instead of the source", async () => {
-    const script = await seedScript("Source text.");
-    const fan = await createFan({ displayName: "NightOwl", note: null });
-
-    const result = await recordUsage(
-      usageInput(fan.id, script.id, {
-        usageType: "edited",
-        text: "  Actually sent this.  ",
-        note: "  Shortened it  ",
-      }),
-    );
-
-    expect(result.event.textSnapshot).toBe("Actually sent this.");
-    expect(result.event.usageType).toBe("edited");
-    expect(result.event.note).toBe("Shortened it");
-  });
-
   it("rejects archived fans and scripts", async () => {
+    const script = await seedScript("Archived base.");
     const archivedFan = await createFan({ displayName: "Gone", note: null });
     await db.fans.update(archivedFan.id, { status: "archived" });
 
     const activeFan = await createFan({ displayName: "Here", note: null });
-    const archivedScript = await seedScript("Archived base.");
+    const archivedScript = await seedScript("Archived script.");
     await setScriptArchived(archivedScript.id, true);
 
-    await expect(
-      recordUsage(usageInput(archivedFan.id, null, { usageType: "custom", text: "Hi" })),
-    ).rejects.toThrow("Restore the fan");
+    await expect(recordUsage(usageInput(archivedFan.id, script.id))).rejects.toThrow(
+      "Restore the fan",
+    );
 
     await expect(recordUsage(usageInput(activeFan.id, archivedScript.id))).rejects.toThrow(
       "Restore the script",
     );
   });
 
-  it("keeps custom messages unlinked, or links a script with its category", async () => {
-    const category = await createCategory({ name: "Follow-up" });
+  it("rejects a missing fan or script without writing anything", async () => {
+    const script = await seedScript("Base text.");
     const fan = await createFan({ displayName: "NightOwl", note: null });
-    const script = await seedScript("Linkable base.", category.id);
 
-    const unlinked = await recordUsage(
-      usageInput(fan.id, null, { usageType: "custom", text: "Fully custom text." }),
+    await expect(recordUsage(usageInput("fan_missing", script.id))).rejects.toThrow(
+      "no longer exists",
     );
-    expect(unlinked.event.scriptId).toBeNull();
-    expect(unlinked.event.categoryId).toBeNull();
-    expect(unlinked.event.categoryName).toBeNull();
-
-    const linked = await recordUsage(
-      usageInput(fan.id, script.id, { usageType: "custom", text: "Linked custom text." }),
+    await expect(recordUsage(usageInput(fan.id, "scr_missing"))).rejects.toThrow(
+      "no longer exists",
     );
-    expect(linked.event.scriptId).toBe(script.id);
-    expect(linked.event.categoryId).toBe(category.id);
-    expect(linked.event.categoryName).toBe("Follow-up");
-  });
-
-  it("rejects a missing fan without writing anything", async () => {
-    await expect(
-      recordUsage(usageInput("fan_missing", null, { usageType: "custom", text: "Hi" })),
-    ).rejects.toThrow("no longer exists");
     expect(await db.usageEvents.count()).toBe(0);
   });
 

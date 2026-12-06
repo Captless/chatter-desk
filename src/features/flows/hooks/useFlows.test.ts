@@ -26,7 +26,6 @@ describe("sales flow queries", () => {
     const script = await createScript({
       text: "Version one.",
       categoryId: null,
-      subcategory: null,
       tags: [],
     });
     const fan = await createFan({ displayName: "NightOwl", note: null });
@@ -48,7 +47,6 @@ describe("sales flow queries", () => {
     await updateScript(script.id, {
       text: "Version two.",
       categoryId: null,
-      subcategory: null,
       tags: [],
     });
     await setScriptArchived(script.id, true);
@@ -70,7 +68,6 @@ describe("sales flow queries", () => {
     const script = await createScript({
       text: "Will disappear.",
       categoryId: null,
-      subcategory: null,
       tags: [],
     });
     const flow = await createFlow({ name: "Orphan check", description: null });

@@ -8,8 +8,6 @@ const scriptText = z
 
 const categoryId = z.string().min(1).nullable();
 
-const subcategory = z.string().trim().max(80, "Keep the subcategory short.").nullable();
-
 const tags = z
   .array(z.string().trim().min(1).max(40, "Tags can be at most 40 characters."))
   .max(20, "Use at most 20 tags.");
@@ -17,7 +15,6 @@ const tags = z
 export const scriptInputSchema = z.object({
   text: scriptText,
   categoryId,
-  subcategory,
   tags,
 });
 

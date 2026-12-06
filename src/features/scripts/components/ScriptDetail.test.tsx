@@ -24,7 +24,6 @@ describe("ScriptDetail", () => {
     const script = await createScript({
       text: "Hey there, checking in.",
       categoryId: null,
-      subcategory: null,
       tags: [],
     });
     const writeText = vi.fn().mockResolvedValue(undefined);
@@ -60,7 +59,6 @@ describe("ScriptDetail", () => {
     const script = await createScript({
       text: "A single message with no alternate wording.",
       categoryId: category.id,
-      subcategory: null,
       tags: [],
     });
 
@@ -84,7 +82,6 @@ describe("ScriptDetail", () => {
     const script = await createScript({
       text: "Hey there, checking in once.",
       categoryId: null,
-      subcategory: null,
       tags: [],
     });
     const nightOwl = await createFan({ displayName: "NightOwl", note: null });
@@ -99,9 +96,9 @@ describe("ScriptDetail", () => {
     });
     await recordUsage({
       fan: { kind: "existing", fanId: moonFox.id },
-      usageType: "edited",
+      usageType: "original",
       scriptId: script.id,
-      text: "Edited opening for MoonFox.",
+      text: "",
       note: null,
     });
 
@@ -132,8 +129,9 @@ describe("ScriptDetail", () => {
 
     await user.click(within(dialog).getByRole("button", { name: /MoonFox/ }));
 
+    const historyList = within(dialog).getByRole("list", { name: "Fans in history" });
     expect(
-      await within(dialog).findByText("Edited opening for MoonFox."),
+      await within(historyList).findByText("Hey there, checking in once."),
     ).toBeInTheDocument();
   });
 });

@@ -59,7 +59,6 @@ export async function createScript(input: ScriptInput): Promise<Script> {
       id: createId("scr"),
       text: parsed.text,
       categoryId: parsed.categoryId,
-      subcategory: parsed.subcategory,
       tags: dedupeTags(parsed.tags),
       isFavorite: false,
       status: "active",
@@ -82,7 +81,6 @@ export async function updateScript(id: string, input: ScriptInput): Promise<void
     await db.scripts.update(id, {
       text: parsed.text,
       categoryId: parsed.categoryId,
-      subcategory: parsed.subcategory,
       tags: dedupeTags(parsed.tags),
       sortOrder: categoryChanged
         ? await nextScriptSortOrder(parsed.categoryId)

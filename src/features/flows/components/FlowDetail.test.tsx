@@ -22,7 +22,6 @@ describe("FlowDetail step card", () => {
       id: "scr_step",
       text: "Step message",
       categoryId: null,
-      subcategory: null,
       tags: [],
       isFavorite: false,
       status: "active",

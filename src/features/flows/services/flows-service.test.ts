@@ -16,7 +16,7 @@ beforeEach(async () => {
 });
 
 async function seedScript(text: string) {
-  return createScript({ text, categoryId: null, subcategory: null, tags: [] });
+  return createScript({ text, categoryId: null, tags: [] });
 }
 
 async function seedFlow(name = "New subscriber reset") {

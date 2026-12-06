@@ -79,10 +79,7 @@ export function ScriptCard({
 
   const label = deriveLabel(script.text, 50);
   const showMeta =
-    (showCategory && category) ||
-    script.subcategory ||
-    script.tags.length > 0 ||
-    script.status === "archived";
+    (showCategory && category) || script.tags.length > 0 || script.status === "archived";
 
   async function handleCopy() {
     try {
@@ -179,9 +176,6 @@ export function ScriptCard({
               <div className={styles.meta}>
                 {showCategory && category && (
                   <Badge variant="accent">{category.name}</Badge>
-                )}
-                {script.subcategory && (
-                  <Badge variant="neutral">{script.subcategory}</Badge>
                 )}
                 {script.tags.map((tag) => (
                   <Badge key={tag} variant="neutral">

@@ -26,13 +26,11 @@ function makeScript(
   categoryId: string | null,
   isFavorite = false,
   tags: string[] = [],
-  subcategory: string | null = null,
 ): Script {
   return {
     id,
     text,
     categoryId,
-    subcategory,
     tags,
     isFavorite,
     status: "active",
@@ -129,16 +127,15 @@ describe("QuickCopyPage filters", () => {
     await waitFor(() => expect(copyButtons()).toHaveLength(4));
   });
 
-  it("shows the category heading plus subcategory, tag, and favorite labels on rows", async () => {
+  it("shows the category heading plus tag and favorite labels on rows", async () => {
     await db.scripts.clear();
     await db.scripts.add(
-      makeScript("s5", "Tagged message", "cat_warm", true, ["first", "second"], "Intro"),
+      makeScript("s5", "Tagged message", "cat_warm", true, ["first", "second"]),
     );
     renderPage();
 
     const row = await screen.findByRole("button", { name: /^Copy Tagged message/ });
     expect(screen.getByRole("heading", { level: 2, name: /Warm/ })).toBeInTheDocument();
-    expect(within(row).getByText("Intro")).toBeInTheDocument();
     expect(within(row).getByText("first")).toBeInTheDocument();
     expect(within(row).getByText("second")).toBeInTheDocument();
     expect(within(row).getByLabelText("Favorite")).toBeInTheDocument();
@@ -158,5 +155,24 @@ describe("QuickCopyPage filters", () => {
 
     await waitFor(() => expect(writeText).toHaveBeenCalledWith("Warm opener"));
     expect(await screen.findByText("Message copied to clipboard.")).toBeInTheDocument();
+  });
+
+  it("scrolls category chips horizontally with the wheel", async () => {
+    renderPage();
+    const filters = await screen.findByRole("group", { name: "Filter scripts" });
+
+    Object.defineProperty(filters, "scrollWidth", { configurable: true, value: 600 });
+    Object.defineProperty(filters, "clientWidth", { configurable: true, value: 200 });
+    filters.scrollLeft = 0;
+
+    const event = new Event("wheel", { bubbles: true, cancelable: true }) as WheelEvent;
+    Object.defineProperty(event, "deltaY", { value: 100 });
+    Object.defineProperty(event, "deltaX", { value: 0 });
+    const preventDefault = vi.spyOn(event, "preventDefault");
+
+    filters.dispatchEvent(event);
+
+    expect(preventDefault).toHaveBeenCalled();
+    expect(filters.scrollLeft).toBe(100);
   });
 });

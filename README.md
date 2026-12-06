@@ -35,11 +35,12 @@ npm run icons      # Regenerate PWA icons from the palette
 The `/quick` page is the clipboard-style workflow. Keep the installed app
 snapped beside Infloww, then:
 
-- Type to filter scripts (search covers text, tags, subcategory, category).
+- Type to filter scripts (search covers text, tags, and category).
 - Tap a filter chip to show Favorites, a category, or uncategorized scripts;
-  swipe the chip row sideways on touch screens to reach every category.
-- Scripts are grouped under small category headings; each row shows subcategory,
-  tags, and favorite state without numbering.
+  swipe the chip row sideways on touch screens, or scroll with the mouse wheel
+  over it on desktop. A thin scrollbar shows how many categories remain.
+- Scripts are grouped under small category headings; each row shows tags and
+  favorite state without numbering.
 - Press <kbd>Enter</kbd> to copy the first result.
 - Click any row to copy that message. Copying always confirms with the same
   "Message copied to clipboard." toast in every section.
@@ -55,7 +56,13 @@ trackpad gestures; touch devices keep native scroll behavior. Browsers without
 the Navigation API cannot be fully controlled from a web app.
 
 The script editor has a **New category** action beside the Category picker.
-It creates and selects the category without leaving the script form.
+It creates and selects the category without leaving the script form. Tags use
+a plain comma-separated input that is always visible; subcategories are gone.
+
+To record a use, choose one or more fans and the script you sent. The dialog
+shows the chosen script's full text (long messages expand) with a **Change**
+button; there is no separate Message box, edited-text option, custom message,
+or record note.
 
 Scripts and sales flow steps now show one plain script text, a simple optional
 instruction, and a short `Copy` action. Flow steps do not open the script editor.

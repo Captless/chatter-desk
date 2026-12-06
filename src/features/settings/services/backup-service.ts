@@ -101,7 +101,15 @@ export async function importBackup(backup: BackupFile): Promise<void> {
         await db.table(table).clear();
       }
       for (const table of BACKUP_TABLES) {
-        await db.table(table).bulkPut(backup.data[table]);
+        const rows =
+          table === "scripts"
+            ? backup.data[table].map((row) => {
+                const script = { ...row };
+                delete script.subcategory;
+                return script;
+              })
+            : backup.data[table];
+        await db.table(table).bulkPut(rows);
       }
     });
   }, "Could not import the backup. Your current data was not changed.");

@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.3.0 — 2026-12-06
+
+- Quick Copy category chips now show a thin scrollbar and respond to the mouse
+  wheel on desktop; touch swipe still works.
+- Removed subcategories from script creation, editing, labels, and search.
+  Tags are always visible in the script editor, and a database upgrade strips
+  the retired field from existing records and older backups.
+- Simplified usage recording: choose fans and the script only. The duplicated
+  Message block, edit-before-record, custom-message, and note controls are gone.
+- The chosen script shows its full text in the picker; long messages expand
+  instead of being cut off.
+
 ## 1.2.0 — 2026-12-06
 
 - Unified the copy confirmation toast to "Message copied to clipboard." across

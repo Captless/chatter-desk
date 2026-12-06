@@ -16,7 +16,6 @@ function script(id: string, text: string, group: Category | null): Script {
     id,
     text,
     categoryId: group?.id ?? null,
-    subcategory: null,
     tags: [],
     isFavorite: false,
     status: "active",

@@ -6,7 +6,6 @@ export type Script = {
   id: string;
   text: string;
   categoryId: string | null;
-  subcategory: string | null;
   tags: string[];
   isFavorite: boolean;
   status: RecordStatus;

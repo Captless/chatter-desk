@@ -73,10 +73,9 @@ export function ScriptHistoryDialog({
       width="md"
     >
       <div className={styles.dialog}>
-        {(category || script.subcategory || script.tags.length > 0) && (
+        {(category || script.tags.length > 0) && (
           <div className={styles.meta} aria-label="Script details">
             {category && <Badge variant="accent">{category.name}</Badge>}
-            {script.subcategory && <Badge variant="outline">{script.subcategory}</Badge>}
             {script.tags.map((tag) => (
               <Badge key={tag} variant="neutral">
                 {tag}

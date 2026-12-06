@@ -32,14 +32,12 @@ const category: Category = {
 function makeScript(
   id: string,
   text: string,
-  subcategory: string | null,
   sortOrder: number,
 ): Script {
   return {
     id,
     text,
     categoryId: category.id,
-    subcategory,
     tags: [],
     isFavorite: false,
     status: "active",
@@ -49,10 +47,10 @@ function makeScript(
   };
 }
 
-const shortScript = { ...makeScript("scr_1", "Short message", "1st", 0), tags: ["warm"] };
+const shortScript = { ...makeScript("scr_1", "Short message", 0), tags: ["warm"] };
 const longText =
   "This is a deliberately long script message that remains fully visible in the category workspace card.";
-const longScript = makeScript("scr_2", longText, null, 1);
+const longScript = makeScript("scr_2", longText, 1);
 
 const items = [
   { script: shortScript, category },
@@ -103,7 +101,6 @@ describe("CategoryOverview", () => {
     renderOverview();
 
     const row = screen.getByText("Short message").closest("li") as HTMLElement;
-    expect(within(row).getByText("1st")).toBeInTheDocument();
     expect(within(row).getByText("warm")).toBeInTheDocument();
 
     for (const name of ["Record usage", "Edit", "Favorite", "Archive", "History"]) {

@@ -30,7 +30,6 @@ describe("realistic data volume", () => {
       id: `scr_${index}`,
       text: `Message number ${index}. A practical note for a returning fan.`,
       categoryId: `cat_${index % 4}`,
-      subcategory: null,
       tags: [`tag${index % 8}`],
       isFavorite: index % 11 === 0,
       status: "active",

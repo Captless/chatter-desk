@@ -40,13 +40,11 @@ describe("usage history queries", () => {
     const script = await createScript({
       text: "Base text.",
       categoryId: null,
-      subcategory: null,
       tags: [],
     });
     const otherScript = await createScript({
       text: "Other text.",
       categoryId: null,
-      subcategory: null,
       tags: [],
     });
     const fan = await createFan({ displayName: "NightOwl", note: null });
@@ -71,7 +69,6 @@ describe("usage history queries", () => {
     const script = await createScript({
       text: "Base text.",
       categoryId: null,
-      subcategory: null,
       tags: [],
     });
     const fan = await createFan({ displayName: "NightOwl", note: null });

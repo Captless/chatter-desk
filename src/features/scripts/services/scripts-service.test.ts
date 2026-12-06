@@ -24,7 +24,7 @@ beforeEach(async () => {
 describe("scripts service", () => {
   it("rejects whitespace-only script text", async () => {
     await expect(
-      createScript({ text: "   \n  ", categoryId: null, subcategory: null, tags: [] }),
+      createScript({ text: "   \n  ", categoryId: null, tags: [] }),
     ).rejects.toThrow("Add the script text");
   });
 
@@ -32,7 +32,6 @@ describe("scripts service", () => {
     const created = await createScript({
       text: "  Original opening  ",
       categoryId: null,
-      subcategory: null,
       tags: [" warm ", "warm"],
     });
     expect(created.text).toBe("Original opening");
@@ -41,7 +40,6 @@ describe("scripts service", () => {
     await updateScript(created.id, {
       text: "Edited opening",
       categoryId: null,
-      subcategory: null,
       tags: [],
     });
 
@@ -65,7 +63,6 @@ describe("scripts service", () => {
       createScript({
         text: "Hello",
         categoryId: category.id,
-        subcategory: null,
         tags: [],
       }),
     ).rejects.toThrow("active category");
@@ -76,7 +73,6 @@ describe("scripts service", () => {
     const script = await createScript({
       text: "Hello",
       categoryId: category.id,
-      subcategory: null,
       tags: [],
     });
 
@@ -85,7 +81,6 @@ describe("scripts service", () => {
     await updateScript(script.id, {
       text: "Hello again",
       categoryId: category.id,
-      subcategory: null,
       tags: [],
     });
 
@@ -100,7 +95,6 @@ describe("scripts service", () => {
     const script = await createScript({
       text: "Hello",
       categoryId: null,
-      subcategory: null,
       tags: [],
     });
     await setScriptArchived(script.id, true);
@@ -114,7 +108,6 @@ describe("scripts service", () => {
     const script = await createScript({
       text: "Hello",
       categoryId: null,
-      subcategory: null,
       tags: [],
     });
 
@@ -129,13 +122,11 @@ describe("scripts service", () => {
     const first = await createScript({
       text: "First",
       categoryId: category.id,
-      subcategory: null,
       tags: [],
     });
     const second = await createScript({
       text: "Second",
       categoryId: category.id,
-      subcategory: null,
       tags: [],
     });
 
@@ -145,7 +136,6 @@ describe("scripts service", () => {
     await updateScript(first.id, {
       text: "First, updated",
       categoryId: category.id,
-      subcategory: null,
       tags: [],
     });
 
@@ -160,25 +150,21 @@ describe("scripts service", () => {
     const first = await createScript({
       text: "First",
       categoryId: firstCategory.id,
-      subcategory: null,
       tags: [],
     });
     const second = await createScript({
       text: "Second",
       categoryId: firstCategory.id,
-      subcategory: null,
       tags: [],
     });
     const third = await createScript({
       text: "Third",
       categoryId: firstCategory.id,
-      subcategory: null,
       tags: [],
     });
     const other = await createScript({
       text: "Other category",
       categoryId: secondCategory.id,
-      subcategory: null,
       tags: [],
     });
 
@@ -191,7 +177,6 @@ describe("scripts service", () => {
     await updateScript(first.id, {
       text: "Moved",
       categoryId: secondCategory.id,
-      subcategory: null,
       tags: [],
     });
 
@@ -204,13 +189,11 @@ describe("scripts service", () => {
     const first = await createScript({
       text: "First",
       categoryId: category.id,
-      subcategory: null,
       tags: [],
     });
     await createScript({
       text: "Second",
       categoryId: category.id,
-      subcategory: null,
       tags: [],
     });
 
@@ -222,7 +205,6 @@ describe("scripts service", () => {
       updateScript("scr_missing", {
         text: "Hello",
         categoryId: null,
-        subcategory: null,
         tags: [],
       }),
     ).rejects.toThrow("no longer exists");

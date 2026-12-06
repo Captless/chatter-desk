@@ -16,6 +16,7 @@ import {
   SCHEMA_V4,
   SCHEMA_V5,
   SCHEMA_V6,
+  SCHEMA_V7,
 } from "./migrations";
 
 export class ChatterDeskDatabase extends Dexie {
@@ -131,6 +132,17 @@ export class ChatterDeskDatabase extends Dexie {
       });
 
     this.version(6).stores(SCHEMA_V6);
+
+    this.version(7)
+      .stores(SCHEMA_V7)
+      .upgrade(async (transaction) => {
+        await transaction
+          .table<Script & { subcategory?: string | null }, string>("scripts")
+          .toCollection()
+          .modify((script) => {
+            delete script.subcategory;
+          });
+      });
   }
 }
 

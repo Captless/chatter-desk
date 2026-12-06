@@ -100,7 +100,7 @@ export function FansPage() {
         actions={
           <>
             <Button
-              variant={showArchived ? "primary" : "ghost"}
+              variant={showArchived ? "accent" : "ghost"}
               onClick={() => updateFilter("archived", showArchived ? null : "1")}
             >
               <Archive size={14} aria-hidden />

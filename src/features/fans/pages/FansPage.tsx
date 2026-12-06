@@ -99,18 +99,10 @@ export function FansPage() {
         title="Fans"
         description="Look up a fan and review what you have recorded sending them."
         actions={
-          <>
-            <IconButton
-              label={showArchived ? "Show active fans" : "Show archived fans"}
-              onClick={() => updateFilter("archived", showArchived ? null : "1")}
-            >
-              <Archive size={16} aria-hidden />
-            </IconButton>
-            <Button variant="primary" onClick={() => setEditorTarget({ fan: null })}>
-              <Plus size={14} aria-hidden />
-              Add fan
-            </Button>
-          </>
+          <Button variant="primary" onClick={() => setEditorTarget({ fan: null })}>
+            <Plus size={14} aria-hidden />
+            Add fan
+          </Button>
         }
       />
 
@@ -127,6 +119,12 @@ export function FansPage() {
             Clear
           </Button>
         )}
+        <IconButton
+          label={showArchived ? "Show active fans" : "Show archived fans"}
+          onClick={() => updateFilter("archived", showArchived ? null : "1")}
+        >
+          <Archive size={16} aria-hidden />
+        </IconButton>
       </div>
 
       <SplitWorkspace

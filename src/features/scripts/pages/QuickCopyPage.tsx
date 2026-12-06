@@ -117,10 +117,6 @@ export function QuickCopyPage() {
         <div className={styles.headerTop}>
           <h1 className={styles.title}>Quick Copy</h1>
         </div>
-        <p className={styles.hint}>
-          Type to find a message, or tap a filter. Press <kbd>Enter</kbd> to copy the first
-          result, then paste with <kbd>Ctrl</kbd>+<kbd>V</kbd>.
-        </p>
         <div className={styles.controls}>
           <SearchField
             label="Search scripts to copy"

@@ -3,7 +3,6 @@ import { useLocation, useNavigate, useParams, useSearchParams } from "react-rout
 import { Archive, Plus, SearchX, UserRound, Users } from "lucide-react";
 import type { Fan } from "../../../lib/db/schema";
 import { pluralize } from "../../../lib/text";
-import { ActionMenu } from "../../../components/ui/ActionMenu";
 import { Badge } from "../../../components/ui/Badge";
 import { Button } from "../../../components/ui/Button";
 import { EmptyState } from "../../../components/ui/EmptyState";
@@ -100,16 +99,13 @@ export function FansPage() {
         description="Look up a fan and review what you have recorded sending them."
         actions={
           <>
-            <ActionMenu
-              label="Fan options"
-              items={[
-                {
-                  label: showArchived ? "Show active fans" : "Show archived fans",
-                  icon: <Archive size={14} aria-hidden />,
-                  onSelect: () => updateFilter("archived", showArchived ? null : "1"),
-                },
-              ]}
-            />
+            <Button
+              variant="ghost"
+              onClick={() => updateFilter("archived", showArchived ? null : "1")}
+            >
+              <Archive size={14} aria-hidden />
+              {showArchived ? "Show active fans" : "Show archived fans"}
+            </Button>
             <Button variant="primary" onClick={() => setEditorTarget({ fan: null })}>
               <Plus size={14} aria-hidden />
               Add fan

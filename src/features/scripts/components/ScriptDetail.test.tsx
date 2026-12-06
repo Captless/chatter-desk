@@ -51,7 +51,7 @@ describe("ScriptDetail", () => {
 
     await waitFor(() => expect(writeText).toHaveBeenCalledWith("Hey there, checking in."));
     expect(await db.usageEvents.count()).toBe(0);
-    expect(await screen.findByText("Script copied to clipboard.")).toBeInTheDocument();
+    expect(await screen.findByText("Message copied to clipboard.")).toBeInTheDocument();
     expect(screen.getByText("No history yet")).toBeInTheDocument();
   });
 

@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.2.0 — 2026-12-06
+
+- Unified the copy confirmation toast to "Message copied to clipboard." across
+  Scripts, Quick Copy, and sales flows.
+- Removed row numbers from Quick Copy; rows now show only text, labels, and copy
+  state.
+- Made Quick Copy category chips horizontally swipeable on touch devices.
+- Added a sidebar theme toggle for light/dark mode with saved preference.
+
 ## 1.1.1 — 2026-12-05
 
 - Swapped Fans and Flows in the sidebar; order is now Quick Copy, Scripts,

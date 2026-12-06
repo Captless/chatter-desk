@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { Check, Copy, Star } from "lucide-react";
-import { copyText } from "../../../lib/clipboard";
+import { COPY_SUCCESS_MESSAGE, copyText } from "../../../lib/clipboard";
 import { userMessage } from "../../../lib/errors";
 import { deriveLabel } from "../../../lib/text";
 import { Badge } from "../../../components/ui/Badge";
@@ -46,7 +46,7 @@ export function QuickCopyPage() {
       try {
         await copyText(text);
         setCopiedId(id);
-        toast.notify("Copied. Paste with Ctrl+V.", "success");
+        toast.notify(COPY_SUCCESS_MESSAGE, "success");
       } catch (error) {
         toast.notify(userMessage(error, "Could not copy to the clipboard."), "error");
       }
@@ -177,45 +177,39 @@ export function QuickCopyPage() {
                 <span className={styles.groupCount}>{group.items.length}</span>
               </h2>
               <ul className={styles.list}>
-                {group.items.map(({ script }) => {
-                  const index = items.findIndex((item) => item.script.id === script.id);
-                  return (
-                    <li key={script.id}>
-                      <button
-                        type="button"
-                        className={styles.row}
-                        onClick={() => void copy(script.id, script.text)}
-                        aria-label={`Copy ${deriveLabel(script.text, 50)}`}
-                      >
-                        <span className={styles.index} aria-hidden>
-                          {index === 0 ? <Copy size={13} /> : String(index + 1)}
+                {group.items.map(({ script }) => (
+                  <li key={script.id}>
+                    <button
+                      type="button"
+                      className={styles.row}
+                      onClick={() => void copy(script.id, script.text)}
+                      aria-label={`Copy ${deriveLabel(script.text, 50)}`}
+                    >
+                      <span className={styles.rowMain}>
+                        <span className={styles.text}>{script.text}</span>
+                        <span className={styles.labels}>
+                          {script.subcategory && <Badge>{script.subcategory}</Badge>}
+                          {script.tags.slice(0, 3).map((tag) => (
+                            <Badge key={tag}>{tag}</Badge>
+                          ))}
+                          {script.tags.length > 3 && (
+                            <Badge title={script.tags.slice(3).join(", ")}>
+                              +{script.tags.length - 3}
+                            </Badge>
+                          )}
+                          {script.isFavorite && (
+                            <span className={styles.favoriteLabel} aria-label="Favorite">
+                              <Star size={12} fill="currentColor" aria-hidden />
+                            </span>
+                          )}
                         </span>
-                        <span className={styles.rowMain}>
-                          <span className={styles.text}>{script.text}</span>
-                          <span className={styles.labels}>
-                            {script.subcategory && <Badge>{script.subcategory}</Badge>}
-                            {script.tags.slice(0, 3).map((tag) => (
-                              <Badge key={tag}>{tag}</Badge>
-                            ))}
-                            {script.tags.length > 3 && (
-                              <Badge title={script.tags.slice(3).join(", ")}>
-                                +{script.tags.length - 3}
-                              </Badge>
-                            )}
-                            {script.isFavorite && (
-                              <span className={styles.favoriteLabel} aria-label="Favorite">
-                                <Star size={12} fill="currentColor" aria-hidden />
-                              </span>
-                            )}
-                          </span>
-                        </span>
-                        <span className={cx(styles.copyIcon, copiedId === script.id && styles.copied)}>
-                          {copiedId === script.id ? <Check size={14} /> : <Copy size={14} />}
-                        </span>
-                      </button>
-                    </li>
-                  );
-                })}
+                      </span>
+                      <span className={cx(styles.copyIcon, copiedId === script.id && styles.copied)}>
+                        {copiedId === script.id ? <Check size={14} /> : <Copy size={14} />}
+                      </span>
+                    </button>
+                  </li>
+                ))}
               </ul>
             </section>
           ))}

@@ -36,11 +36,13 @@ The `/quick` page is the clipboard-style workflow. Keep the installed app
 snapped beside Infloww, then:
 
 - Type to filter scripts (search covers text, tags, subcategory, category).
-- Tap a filter chip to show Favorites, a category, or uncategorized scripts.
+- Tap a filter chip to show Favorites, a category, or uncategorized scripts;
+  swipe the chip row sideways on touch screens to reach every category.
 - Scripts are grouped under small category headings; each row shows subcategory,
-  tags, and favorite state.
+  tags, and favorite state without numbering.
 - Press <kbd>Enter</kbd> to copy the first result.
-- Click any row to copy that message.
+- Click any row to copy that message. Copying always confirms with the same
+  "Message copied to clipboard." toast in every section.
 - Press <kbd>/</kbd> to jump back to search; <kbd>Esc</kbd> clears it.
 - Paste in Infloww with <kbd>Ctrl</kbd>+<kbd>V</kbd>.
 
@@ -57,7 +59,9 @@ It creates and selects the category without leaving the script form.
 
 Scripts and sales flow steps now show one plain script text, a simple optional
 instruction, and a short `Copy` action. Flow steps do not open the script editor.
-The sidebar order is Quick Copy, Scripts, Flows, Fans, Settings.
+The sidebar order is Quick Copy, Scripts, Flows, Fans, Settings. Use the theme
+button in the sidebar to switch between light and dark mode; the preference is
+saved in this browser.
 
 ## Settings and backups
 

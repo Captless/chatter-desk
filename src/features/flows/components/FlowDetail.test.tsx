@@ -1,5 +1,6 @@
-import { beforeEach, describe, expect, it } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { render, screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { db } from "../../../lib/db/database";
 import { ToastProvider } from "../../../components/ui/ToastProvider";
 import { FlowDetail } from "./FlowDetail";
@@ -61,5 +62,16 @@ describe("FlowDetail step card", () => {
 
     const copy = screen.getByRole("button", { name: "Copy step 1 text" });
     expect(copy).toHaveTextContent(/^Copy$/);
+
+    const user = userEvent.setup();
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText },
+    });
+    await user.click(copy);
+
+    await waitFor(() => expect(writeText).toHaveBeenCalledWith("Step message"));
+    expect(await screen.findByText("Message copied to clipboard.")).toBeInTheDocument();
   });
 });

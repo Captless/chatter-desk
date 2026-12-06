@@ -1,14 +1,18 @@
+import { useEffect, useState } from "react";
 import {
   ClipboardCopy,
   Download,
   FileText,
   HardDrive,
+  Moon,
   Settings,
+  Sun,
   Users,
   Workflow,
 } from "lucide-react";
 import { Link, NavLink } from "react-router-dom";
 import { useInstallPrompt } from "../../app/useInstallPrompt";
+import { applyTheme, getTheme, setStoredTheme, type Theme } from "../../app/theme";
 import { cx } from "../../lib/cx";
 import styles from "./Sidebar.module.css";
 
@@ -22,6 +26,19 @@ const NAV_ITEMS = [
 
 export function Sidebar() {
   const { canInstall, install } = useInstallPrompt();
+  const [theme, setTheme] = useState<Theme>(() => getTheme());
+
+  useEffect(() => {
+    applyTheme(theme);
+  }, [theme]);
+
+  function toggleTheme() {
+    const next: Theme = theme === "dark" ? "light" : "dark";
+    setStoredTheme(next);
+    setTheme(next);
+  }
+
+  const themeLabel = theme === "dark" ? "Light mode" : "Dark mode";
 
   return (
     <aside className={styles.sidebar}>
@@ -54,6 +71,21 @@ export function Sidebar() {
       </nav>
 
       <div className={styles.spacer} />
+
+      <button
+        type="button"
+        className={styles.themeToggle}
+        onClick={toggleTheme}
+        aria-label={themeLabel}
+        title={themeLabel}
+      >
+        {theme === "dark" ? (
+          <Sun size={15} strokeWidth={1.75} aria-hidden />
+        ) : (
+          <Moon size={15} strokeWidth={1.75} aria-hidden />
+        )}
+        <span className={styles.themeLabel}>{themeLabel}</span>
+      </button>
 
       {canInstall && (
         <button type="button" className={styles.install} onClick={() => void install()}>

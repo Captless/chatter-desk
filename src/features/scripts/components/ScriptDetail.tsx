@@ -11,7 +11,7 @@ import {
   Star,
   Trash2,
 } from "lucide-react";
-import { copyText } from "../../../lib/clipboard";
+import { COPY_SUCCESS_MESSAGE, copyText } from "../../../lib/clipboard";
 import { pluralize } from "../../../lib/text";
 import { userMessage } from "../../../lib/errors";
 import { ActionMenu } from "../../../components/ui/ActionMenu";
@@ -94,10 +94,10 @@ export function ScriptDetail({ scriptId, onClearSelection }: ScriptDetailProps) 
 
   const isArchived = script.status === "archived";
 
-  async function handleCopy(text: string, label: string) {
+  async function handleCopy(text: string) {
     try {
       await copyText(text);
-      toast.notify(`${label} copied to clipboard.`, "success");
+      toast.notify(COPY_SUCCESS_MESSAGE, "success");
     } catch (error) {
       toast.notify(userMessage(error, "Could not copy to the clipboard."), "error");
     }
@@ -222,7 +222,7 @@ export function ScriptDetail({ scriptId, onClearSelection }: ScriptDetailProps) 
           <Button
             size="sm"
             variant="ghost"
-            onClick={() => void handleCopy(script.text, "Script")}
+            onClick={() => void handleCopy(script.text)}
           >
             <Copy size={14} aria-hidden />
             Copy

@@ -11,7 +11,7 @@ import {
   Trash2,
 } from "lucide-react";
 import type { Category, Script } from "../../../lib/db/schema";
-import { copyText } from "../../../lib/clipboard";
+import { COPY_SUCCESS_MESSAGE, copyText } from "../../../lib/clipboard";
 import { deriveLabel } from "../../../lib/text";
 import { userMessage } from "../../../lib/errors";
 import { Badge } from "../../../components/ui/Badge";
@@ -87,7 +87,7 @@ export function ScriptCard({
   async function handleCopy() {
     try {
       await copyText(script.text);
-      toast.notify("Message copied to clipboard.", "success");
+      toast.notify(COPY_SUCCESS_MESSAGE, "success");
     } catch (error) {
       toast.notify(userMessage(error, "Could not copy to the clipboard."), "error");
     }

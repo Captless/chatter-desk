@@ -11,7 +11,7 @@ import {
   Trash2,
   Workflow,
 } from "lucide-react";
-import { copyText } from "../../../lib/clipboard";
+import { COPY_SUCCESS_MESSAGE, copyText } from "../../../lib/clipboard";
 import { formatDateTime } from "../../../lib/dates";
 import { userMessage } from "../../../lib/errors";
 import { pluralize, truncate } from "../../../lib/text";
@@ -129,7 +129,7 @@ export function FlowDetail({ flowId, onClearSelection }: FlowDetailProps) {
     if (!text) return;
     try {
       await copyText(text);
-      toast.notify("Step text copied to clipboard.", "success");
+      toast.notify(COPY_SUCCESS_MESSAGE, "success");
     } catch (error) {
       toast.notify(userMessage(error, "Could not copy to the clipboard."), "error");
     }

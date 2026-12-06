@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
@@ -142,5 +142,21 @@ describe("QuickCopyPage filters", () => {
     expect(within(row).getByText("first")).toBeInTheDocument();
     expect(within(row).getByText("second")).toBeInTheDocument();
     expect(within(row).getByLabelText("Favorite")).toBeInTheDocument();
+  });
+
+  it("uses the shared copy toast message", async () => {
+    const user = userEvent.setup();
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText },
+    });
+
+    renderPage();
+    const row = await screen.findByRole("button", { name: /^Copy Warm opener/ });
+    await user.click(row);
+
+    await waitFor(() => expect(writeText).toHaveBeenCalledWith("Warm opener"));
+    expect(await screen.findByText("Message copied to clipboard.")).toBeInTheDocument();
   });
 });

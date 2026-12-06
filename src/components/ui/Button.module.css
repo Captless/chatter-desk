@@ -44,8 +44,8 @@
 }
 
 .primary:not(:disabled):hover {
-  background: #35322d;
-  border-color: #35322d;
+  background: var(--color-text-hover);
+  border-color: var(--color-text-hover);
 }
 
 .secondary {
@@ -73,7 +73,7 @@
 .danger {
   background: var(--color-danger);
   border-color: var(--color-danger);
-  color: #fff;
+  color: var(--color-danger-text);
 }
 
 .danger:not(:disabled):hover {

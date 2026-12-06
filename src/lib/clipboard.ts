@@ -1,3 +1,6 @@
+/** Shared success copy so every copy action shows the same notification. */
+export const COPY_SUCCESS_MESSAGE = "Message copied to clipboard.";
+
 /**
  * Writes text to the clipboard. Falls back to a hidden textarea for
  * browsers that deny the async clipboard API.

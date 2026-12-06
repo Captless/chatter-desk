@@ -166,6 +166,21 @@ export async function removeFlowStep(id: string): Promise<void> {
 }
 
 /** Swaps a step with its neighbour and rewrites contiguous orders. */
+export async function deleteFlow(id: string): Promise<void> {
+  await runStorage(
+    () =>
+      db.transaction("rw", db.flows, db.flowSteps, async () => {
+        const flow = await db.flows.get(id);
+        if (!flow) throw new AppError("That sales flow no longer exists.");
+
+        await db.flowSteps.where("flowId").equals(id).delete();
+        await db.flows.delete(id);
+      }),
+    "Could not delete the sales flow.",
+  );
+}
+
+/** Swaps a step with its neighbour and rewrites contiguous orders. */
 export async function moveFlowStep(id: string, direction: "up" | "down"): Promise<void> {
   await runStorage(
     () =>

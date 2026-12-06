@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.5 — 2026-12-06
+
+- Fan detail: Archive/Restore are now visible buttons (like Flows), replacing the three-dot menu.
+- Sales flow detail: Added Delete button with confirmation; removes the flow and all its steps (scripts are kept).
+
 ## 1.3.0 — 2026-12-06
 
 - Quick Copy category chips now show a thin scrollbar and respond to the mouse

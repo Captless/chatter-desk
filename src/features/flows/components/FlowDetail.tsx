@@ -22,7 +22,7 @@ import { EmptyState } from "../../../components/ui/EmptyState";
 import { IconButton } from "../../../components/ui/IconButton";
 import { useToast } from "../../../components/ui/toast-context";
 import { useFlowDetail, type FlowStepRow } from "../hooks/useFlows";
-import { moveFlowStep, removeFlowStep, setFlowArchived } from "../services/flows-service";
+import { deleteFlow, moveFlowStep, removeFlowStep, setFlowArchived } from "../services/flows-service";
 import { FlowEditorDialog } from "./FlowEditorDialog";
 import { FlowStepDialog } from "./FlowStepDialog";
 import styles from "./FlowDetail.module.css";
@@ -40,6 +40,8 @@ export function FlowDetail({ flowId, onClearSelection }: FlowDetailProps) {
   const [removeTarget, setRemoveTarget] = useState<FlowStepRow | null>(null);
   const [archiveConfirmOpen, setArchiveConfirmOpen] = useState(false);
   const [archiveBusy, setArchiveBusy] = useState(false);
+  const [deleteConfirmOpen, setDeleteConfirmOpen] = useState(false);
+  const [deleteBusy, setDeleteBusy] = useState(false);
   const [removing, setRemoving] = useState(false);
   const [busyStepId, setBusyStepId] = useState<string | null>(null);
 
@@ -95,6 +97,21 @@ export function FlowDetail({ flowId, onClearSelection }: FlowDetailProps) {
       toast.notify(userMessage(error, "Could not archive the sales flow."), "error");
       setArchiveConfirmOpen(false);
       setArchiveBusy(false);
+    }
+  }
+
+  async function confirmDelete() {
+    if (!flow) return;
+    setDeleteBusy(true);
+    try {
+      await deleteFlow(flow.id);
+      toast.notify("Sales flow deleted.", "success");
+      setDeleteConfirmOpen(false);
+      onClearSelection();
+    } catch (error) {
+      toast.notify(userMessage(error, "Could not delete the sales flow."), "error");
+      setDeleteConfirmOpen(false);
+      setDeleteBusy(false);
     }
   }
 
@@ -160,12 +177,20 @@ export function FlowDetail({ flowId, onClearSelection }: FlowDetailProps) {
               Restore
             </Button>
           ) : (
-            <IconButton
-              label="Archive sales flow"
-              onClick={() => setArchiveConfirmOpen(true)}
-            >
-              <Archive size={16} aria-hidden />
-            </IconButton>
+            <>
+              <IconButton
+                label="Archive sales flow"
+                onClick={() => setArchiveConfirmOpen(true)}
+              >
+                <Archive size={16} aria-hidden />
+              </IconButton>
+              <IconButton
+                label="Delete sales flow"
+                onClick={() => setDeleteConfirmOpen(true)}
+              >
+                <Trash2 size={16} aria-hidden />
+              </IconButton>
+            </>
           )}
         </div>
       </div>
@@ -322,6 +347,17 @@ export function FlowDetail({ flowId, onClearSelection }: FlowDetailProps) {
         onConfirm={() => void confirmArchive()}
         onCancel={() => setArchiveConfirmOpen(false)}
         busy={archiveBusy}
+        destructive
+      />
+
+      <ConfirmDialog
+        open={deleteConfirmOpen}
+        title="Delete this sales flow?"
+        description="This permanently removes the flow and all its steps. The scripts themselves are not deleted."
+        confirmLabel="Delete flow"
+        onConfirm={() => void confirmDelete()}
+        onCancel={() => setDeleteConfirmOpen(false)}
+        busy={deleteBusy}
         destructive
       />
     </div>

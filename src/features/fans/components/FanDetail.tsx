@@ -11,10 +11,10 @@ import {
 import { formatDateTime } from "../../../lib/dates";
 import { containsSearch, pluralize } from "../../../lib/text";
 import { userMessage } from "../../../lib/errors";
-import { ActionMenu } from "../../../components/ui/ActionMenu";
 import { Badge } from "../../../components/ui/Badge";
 import { Button } from "../../../components/ui/Button";
 import { ConfirmDialog } from "../../../components/ui/ConfirmDialog";
+import { IconButton } from "../../../components/ui/IconButton";
 import { EmptyState } from "../../../components/ui/EmptyState";
 import { SearchField } from "../../../components/ui/SearchField";
 import { useToast } from "../../../components/ui/toast-context";
@@ -133,23 +133,16 @@ export function FanDetail({ fanId, onClearSelection }: FanDetailProps) {
             <Pencil size={14} aria-hidden />
             Edit
           </Button>
-          <ActionMenu
-            label="Fan actions"
-            items={[
-              isArchived
-                ? {
-                    label: "Restore fan",
-                    icon: <ArchiveRestore size={14} aria-hidden />,
-                    onSelect: () => void restoreFan(),
-                  }
-                : {
-                    label: "Archive fan",
-                    icon: <Archive size={14} aria-hidden />,
-                    onSelect: () => setArchiveConfirmOpen(true),
-                    variant: "danger" as const,
-                  },
-            ]}
-          />
+          {isArchived ? (
+            <Button size="sm" onClick={() => void restoreFan()}>
+              <ArchiveRestore size={14} aria-hidden />
+              Restore
+            </Button>
+          ) : (
+            <IconButton label="Archive fan" onClick={() => setArchiveConfirmOpen(true)}>
+              <Archive size={16} aria-hidden />
+            </IconButton>
+          )}
         </div>
       </div>
 

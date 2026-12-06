@@ -5,6 +5,7 @@ import type { Fan } from "../../../lib/db/schema";
 import { pluralize } from "../../../lib/text";
 import { Badge } from "../../../components/ui/Badge";
 import { Button } from "../../../components/ui/Button";
+import { IconButton } from "../../../components/ui/IconButton";
 import { EmptyState } from "../../../components/ui/EmptyState";
 import { SearchField } from "../../../components/ui/SearchField";
 import { SplitWorkspace } from "../../../components/layout/SplitWorkspace";
@@ -99,13 +100,12 @@ export function FansPage() {
         description="Look up a fan and review what you have recorded sending them."
         actions={
           <>
-            <Button
-              variant={showArchived ? "accent" : "ghost"}
+            <IconButton
+              label={showArchived ? "Show active fans" : "Show archived fans"}
               onClick={() => updateFilter("archived", showArchived ? null : "1")}
             >
-              <Archive size={14} aria-hidden />
-              Archive
-            </Button>
+              <Archive size={16} aria-hidden />
+            </IconButton>
             <Button variant="primary" onClick={() => setEditorTarget({ fan: null })}>
               <Plus size={14} aria-hidden />
               Add fan

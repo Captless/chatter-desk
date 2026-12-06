@@ -81,19 +81,6 @@
   border-color: var(--color-danger-hover);
 }
 
-.accent {
-  background: var(--color-accent);
-  border-color: var(--color-accent);
-  color: var(--color-accent-text);
-}
-
-.accent:not(:disabled):hover {
-  background: var(--color-accent);
-  border-color: var(--color-accent);
-  color: var(--color-accent-text);
-  opacity: 0.9;
-}
-
 .fullWidth {
   width: 100%;
 }

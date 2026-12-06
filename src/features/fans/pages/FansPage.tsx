@@ -100,11 +100,11 @@ export function FansPage() {
         actions={
           <>
             <Button
-              variant="ghost"
+              variant={showArchived ? "primary" : "ghost"}
               onClick={() => updateFilter("archived", showArchived ? null : "1")}
             >
               <Archive size={14} aria-hidden />
-              {showArchived ? "Show active fans" : "Show archived fans"}
+              Archive
             </Button>
             <Button variant="primary" onClick={() => setEditorTarget({ fan: null })}>
               <Plus size={14} aria-hidden />

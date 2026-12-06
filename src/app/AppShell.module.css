@@ -9,6 +9,7 @@
   min-width: 0;
   overflow-y: auto;
   background: var(--color-bg);
+  overscroll-behavior-y: contain;
 }
 
 .main:focus {

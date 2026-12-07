@@ -74,24 +74,6 @@
   color: var(--color-text-subtle);
 }
 
-.createButton {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  width: fit-content;
-  padding: 6px 9px;
-  border: 1px dashed var(--color-border-strong);
-  border-radius: var(--radius-sm);
-  background: transparent;
-  font-size: var(--text-sm);
-  color: var(--color-accent-text);
-}
-
-.createButton:hover {
-  background: var(--color-accent-soft);
-  border-color: var(--color-accent);
-}
-
 .hint {
   font-size: var(--text-xs);
   color: var(--color-text-muted);
@@ -158,25 +140,6 @@
   font-size: 10.5px;
   font-weight: var(--weight-medium);
   text-transform: uppercase;
-}
-
-.removeButton {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  width: 18px;
-  height: 18px;
-  padding: 0;
-  border: 0;
-  border-radius: var(--radius-full);
-  background: transparent;
-  color: var(--color-text-muted);
-}
-
-.removeButton:hover {
-  background: var(--color-danger-soft);
-  color: var(--color-danger);
 }
 
 .error {

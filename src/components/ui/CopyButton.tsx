@@ -7,11 +7,10 @@ import { useToast } from "./toast-context";
 type CopyButtonProps = {
   text: string;
   label?: string | undefined;
-  className?: string | undefined;
   disabled?: boolean | undefined;
 };
 
-export function CopyButton({ text, label = "Copy", className, disabled }: CopyButtonProps) {
+export function CopyButton({ text, label = "Copy", disabled }: CopyButtonProps) {
   const toast = useToast();
 
   async function handleCopy() {
@@ -27,7 +26,6 @@ export function CopyButton({ text, label = "Copy", className, disabled }: CopyBu
     <Button
       size="sm"
       variant="ghost"
-      className={className}
       disabled={disabled}
       aria-label={label}
       onClick={() => void handleCopy()}

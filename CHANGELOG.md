@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.4.1 — 2026-12-07
+
+- Made every action button use the shared Button/IconButton hover and focus
+  states. Copy, Record usage, Edit, Favorite, Archive, History, Delete, and the
+  fan picker actions now highlight identically.
+- Removed leftover bespoke action and copy-button styles.
+
 ## 1.4.0 — 2026-12-06
 
 - Unified Copy actions across Scripts, Quick Copy, and sales flows into one shared

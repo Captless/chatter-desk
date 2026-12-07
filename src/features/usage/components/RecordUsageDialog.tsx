@@ -7,6 +7,7 @@ import { userMessage } from "../../../lib/errors";
 import { Button } from "../../../components/ui/Button";
 import { ConfirmDialog } from "../../../components/ui/ConfirmDialog";
 import { Dialog } from "../../../components/ui/Dialog";
+import { IconButton } from "../../../components/ui/IconButton";
 import { SearchField } from "../../../components/ui/SearchField";
 import { useToast } from "../../../components/ui/toast-context";
 import { useDiscardConfirm } from "../../../components/ui/useDiscardConfirm";
@@ -250,14 +251,14 @@ function FanPicker({
               >
                 <span className={styles.selectedName}>{name}</span>
                 {selection.kind === "new" && <span className={styles.newBadge}>New</span>}
-                <button
-                  type="button"
-                  className={styles.removeButton}
-                  aria-label={`Remove ${name}`}
+                <IconButton
+                  label={`Remove ${name}`}
+                  variant="danger"
+                  size="sm"
                   onClick={() => removeSelection(index)}
                 >
                   <X size={13} aria-hidden />
-                </button>
+                </IconButton>
               </li>
             );
           })}
@@ -289,16 +290,16 @@ function FanPicker({
         </ul>
       )}
       {query.trim() && !exactExists && !selectedNames.has(needle) && (
-        <button
-          type="button"
-          className={styles.createButton}
+        <Button
+          size="sm"
+          variant="secondary"
           onClick={() =>
             addSelection({ kind: "new", name: query.trim().replace(/\s+/g, " ") })
           }
         >
           <Plus size={14} aria-hidden />
           Add “{query.trim().replace(/\s+/g, " ")}”
-        </button>
+        </Button>
       )}
       {query.trim() && matches.length === 0 && exactExists && (
         <p className={styles.hint}>

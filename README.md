@@ -70,10 +70,11 @@ The sidebar order is Quick Copy, Scripts, Flows, Fans, Settings. Use the theme
 button in the sidebar to switch between light and dark mode; the preference is
 saved in this browser.
 
-Shared UI primitives keep the sections consistent: Copy actions use the same
-ghost button and toast everywhere; Archive controls use one toggle style in
-Scripts, Fans, and Flows; script selection in usage recording and flow steps
-uses the same searchable picker with category filters and labels.
+Shared UI primitives keep the sections consistent: every action button — Copy,
+Record usage, Edit, Favorite, Archive, History, Delete, and picker actions —
+uses the same Button/IconButton hover and focus states. Archive controls use one
+toggle style in Scripts, Fans, and Flows; script selection in usage recording
+and flow steps uses the same searchable picker with category filters and labels.
 
 ## Settings and backups
 

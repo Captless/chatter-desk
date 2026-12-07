@@ -13,6 +13,7 @@ import type { Category, Script } from "../../../lib/db/schema";
 import { deriveLabel } from "../../../lib/text";
 import { userMessage } from "../../../lib/errors";
 import { Badge } from "../../../components/ui/Badge";
+import { Button } from "../../../components/ui/Button";
 import { ConfirmDialog } from "../../../components/ui/ConfirmDialog";
 import { CopyButton } from "../../../components/ui/CopyButton";
 import { useToast } from "../../../components/ui/toast-context";
@@ -177,26 +178,18 @@ export function ScriptCard({
             )}
 
             <div className={styles.actions}>
-              <CopyButton text={script.text} label={`Copy ${label}`} className={styles.action} />
-              <button
-                type="button"
-                className={styles.action}
-                onClick={() => setRecordOpen(true)}
-              >
+              <CopyButton text={script.text} label={`Copy ${label}`} />
+              <Button size="sm" variant="ghost" onClick={() => setRecordOpen(true)}>
                 <Send size={13} aria-hidden />
                 Record usage
-              </button>
-              <button
-                type="button"
-                className={styles.action}
-                onClick={() => setEditOpen(true)}
-              >
+              </Button>
+              <Button size="sm" variant="ghost" onClick={() => setEditOpen(true)}>
                 <Pencil size={13} aria-hidden />
                 Edit
-              </button>
-              <button
-                type="button"
-                className={styles.action}
+              </Button>
+              <Button
+                size="sm"
+                variant="ghost"
                 aria-pressed={script.isFavorite}
                 disabled={favoriteBusy}
                 onClick={() => void handleFavorite()}
@@ -207,10 +200,10 @@ export function ScriptCard({
                   aria-hidden
                 />
                 Favorite
-              </button>
-              <button
-                type="button"
-                className={styles.action}
+              </Button>
+              <Button
+                size="sm"
+                variant="ghost"
                 disabled={archiveBusy}
                 onClick={() => void handleArchive()}
               >
@@ -220,23 +213,20 @@ export function ScriptCard({
                   <Archive size={13} aria-hidden />
                 )}
                 {script.status === "archived" ? "Restore" : "Archive"}
-              </button>
-              <button
-                type="button"
-                className={styles.action}
-                onClick={() => setHistoryOpen(true)}
-              >
+              </Button>
+              <Button size="sm" variant="ghost" onClick={() => setHistoryOpen(true)}>
                 <History size={13} aria-hidden />
                 History
-              </button>
-              <button
-                type="button"
-                className={cx(styles.action, styles.actionDanger)}
+              </Button>
+              <Button
+                size="sm"
+                variant="ghost"
+                className={styles.actionDanger}
                 onClick={() => setDeleteConfirmOpen(true)}
               >
                 <Trash2 size={13} aria-hidden />
                 Delete
-              </button>
+              </Button>
             </div>
           </div>
         </div>

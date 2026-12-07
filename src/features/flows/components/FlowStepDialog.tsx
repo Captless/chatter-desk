@@ -1,17 +1,14 @@
 import { useId, useMemo, useState, type FormEvent } from "react";
-import { SearchX } from "lucide-react";
 import type { Script } from "../../../lib/db/schema";
-import { containsSearch, deriveLabel, normalizeForSearch } from "../../../lib/text";
 import { userMessage } from "../../../lib/errors";
-import { Badge } from "../../../components/ui/Badge";
 import { Button } from "../../../components/ui/Button";
 import { ConfirmDialog } from "../../../components/ui/ConfirmDialog";
 import { Dialog } from "../../../components/ui/Dialog";
 import { Field } from "../../../components/ui/Field";
 import { Input } from "../../../components/ui/Input";
-import { SearchField } from "../../../components/ui/SearchField";
 import { useToast } from "../../../components/ui/toast-context";
 import { useDiscardConfirm } from "../../../components/ui/useDiscardConfirm";
+import { ScriptPicker } from "../../scripts/components/ScriptPicker";
 import { useActiveScripts } from "../../scripts/hooks/useCategoryData";
 import { type FlowStepRow } from "../hooks/useFlows";
 import { addFlowStep, updateFlowStep } from "../services/flows-service";
@@ -107,19 +104,13 @@ export function FlowStepDialog({ flowId, row, onClose }: FlowStepDialogProps) {
         <form id={formId} className={styles.form} noValidate onSubmit={handleSubmit}>
           <section className={styles.block}>
             <p className={styles.label}>Script</p>
-            <StepScriptPicker
+            <ScriptPicker
               scripts={scriptOptions}
               selected={script}
               onSelect={chooseScript}
+              label="Find a script for this step"
             />
           </section>
-
-          {script && (
-            <div className={styles.sourceBox}>
-              <span className={styles.sourceLabel}>Selected script text</span>
-              <p className={styles.sourceText}>{script.text || "No text."}</p>
-            </div>
-          )}
 
           <Field label="Instruction" hint="Optional. What should happen at this step?">
             <Input
@@ -147,80 +138,5 @@ export function FlowStepDialog({ flowId, row, onClose }: FlowStepDialogProps) {
         destructive
       />
     </>
-  );
-}
-
-function StepScriptPicker({
-  scripts,
-  selected,
-  onSelect,
-}: {
-  scripts: Script[];
-  selected: Script | null;
-  onSelect: (script: Script | null) => void;
-}) {
-  const [query, setQuery] = useState("");
-  const needle = normalizeForSearch(query);
-
-  if (selected) {
-    return (
-      <div className={styles.selected}>
-        <span className={styles.selectedText}>{deriveLabel(selected.text, 110)}</span>
-        {selected.status === "archived" && <Badge variant="warning">Archived</Badge>}
-        <Button
-          size="sm"
-          variant="ghost"
-          onClick={() => {
-            onSelect(null);
-            setQuery("");
-          }}
-        >
-          Change
-        </Button>
-      </div>
-    );
-  }
-
-  const matches = scripts
-    .filter(
-      (script) =>
-        containsSearch(script.text, needle) ||
-        script.tags.some((tag) => containsSearch(tag, needle)),
-    )
-    .slice(0, 6);
-
-  return (
-    <div className={styles.picker}>
-      <SearchField
-        label="Find a script for this step"
-        placeholder="Search active scripts…"
-        value={query}
-        onValueChange={setQuery}
-      />
-      {matches.length > 0 && (
-        <ul className={styles.results}>
-          {matches.map((script) => (
-            <li key={script.id}>
-              <button
-                type="button"
-                className={styles.resultButton}
-                onClick={() => onSelect(script)}
-              >
-                <span>{deriveLabel(script.text, 100)}</span>
-                {script.status === "archived" && <Badge variant="warning">Archived</Badge>}
-              </button>
-            </li>
-          ))}
-        </ul>
-      )}
-      {scripts.length === 0 && (
-        <p className={styles.hint}>No active scripts yet. Add a script first.</p>
-      )}
-      {scripts.length > 0 && matches.length === 0 && (
-        <p className={styles.hint}>
-          <SearchX size={13} aria-hidden /> No active scripts match that search.
-        </p>
-      )}
-    </div>
   );
 }

@@ -5,10 +5,10 @@ import type { SalesFlow } from "../../../lib/db/schema";
 import { pluralize } from "../../../lib/text";
 import { Badge } from "../../../components/ui/Badge";
 import { Button } from "../../../components/ui/Button";
+import { ArchiveToggle } from "../../../components/ui/ArchiveControls";
 import { EmptyState } from "../../../components/ui/EmptyState";
 import { SplitWorkspace } from "../../../components/layout/SplitWorkspace";
 import { PageHeader } from "../../../components/layout/PageHeader";
-import { cx } from "../../../lib/cx";
 import { afterCreatePath } from "../../../app/navigation";
 import { useFlowList } from "../hooks/useFlows";
 import { FlowDetail } from "../components/FlowDetail";
@@ -84,15 +84,7 @@ export function FlowsPage() {
       />
 
       <div className={styles.toolbar}>
-        <Button
-          variant="ghost"
-          aria-pressed={showArchived}
-          className={cx(styles.toggle, showArchived && styles.toggleActive)}
-          onClick={toggleArchived}
-        >
-          <Archive size={14} aria-hidden />
-          Archived
-        </Button>
+        <ArchiveToggle active={showArchived} onClick={toggleArchived} />
         <span className={styles.hint}>
           Flows are guides, not automation. Nothing is sent from Chatter Desk.
         </span>

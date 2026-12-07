@@ -4,19 +4,18 @@ import {
   ArchiveRestore,
   ChevronDown,
   ChevronUp,
-  Copy,
   ListOrdered,
   Pencil,
   Plus,
   Trash2,
   Workflow,
 } from "lucide-react";
-import { COPY_SUCCESS_MESSAGE, copyText } from "../../../lib/clipboard";
 import { formatDateTime } from "../../../lib/dates";
 import { userMessage } from "../../../lib/errors";
 import { pluralize, truncate } from "../../../lib/text";
 import { Badge } from "../../../components/ui/Badge";
 import { Button } from "../../../components/ui/Button";
+import { CopyButton } from "../../../components/ui/CopyButton";
 import { ConfirmDialog } from "../../../components/ui/ConfirmDialog";
 import { EmptyState } from "../../../components/ui/EmptyState";
 import { IconButton } from "../../../components/ui/IconButton";
@@ -138,17 +137,6 @@ export function FlowDetail({ flowId, onClearSelection }: FlowDetailProps) {
       toast.notify(userMessage(error, "Could not reorder the steps."), "error");
     } finally {
       setBusyStepId(null);
-    }
-  }
-
-  async function copyStep(row: FlowStepRow) {
-    const text = row.script?.text;
-    if (!text) return;
-    try {
-      await copyText(text);
-      toast.notify(COPY_SUCCESS_MESSAGE, "success");
-    } catch (error) {
-      toast.notify(userMessage(error, "Could not copy to the clipboard."), "error");
     }
   }
 
@@ -300,16 +288,11 @@ export function FlowDetail({ flowId, onClearSelection }: FlowDetailProps) {
                   )}
 
                   <div className={styles.stepFooter}>
-                    <button
-                      type="button"
-                      className={styles.copyAction}
+                    <CopyButton
+                      text={currentText ?? ""}
+                      label={`Copy step ${index + 1} text`}
                       disabled={!currentText}
-                      aria-label={`Copy step ${index + 1} text`}
-                      onClick={() => void copyStep(row)}
-                    >
-                      <Copy size={13} aria-hidden />
-                      Copy
-                    </button>
+                    />
                   </div>
                 </li>
               );

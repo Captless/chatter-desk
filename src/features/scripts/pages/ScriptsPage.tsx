@@ -5,11 +5,11 @@ import type { Script } from "../../../lib/db/schema";
 import { pluralize } from "../../../lib/text";
 import { Badge } from "../../../components/ui/Badge";
 import { Button } from "../../../components/ui/Button";
+import { ArchiveToggle } from "../../../components/ui/ArchiveControls";
 import { EmptyState } from "../../../components/ui/EmptyState";
 import { SearchField } from "../../../components/ui/SearchField";
 import { Select } from "../../../components/ui/Select";
 import { PageHeader } from "../../../components/layout/PageHeader";
-import { cx } from "../../../lib/cx";
 import { afterCreatePath } from "../../../app/navigation";
 import { useCategories } from "../hooks/useCategoryData";
 import { useScriptLibrary } from "../hooks/useScriptLibrary";
@@ -204,15 +204,7 @@ export function ScriptsPage() {
             </option>
           ))}
         </Select>
-        <Button
-          variant="ghost"
-          aria-pressed={showArchived}
-          className={cx(styles.toggle, showArchived && styles.toggleActive)}
-          onClick={() => updateFilter("archived", showArchived ? null : "1")}
-        >
-          <Archive size={14} aria-hidden />
-          Archived
-        </Button>
+        <ArchiveToggle active={showArchived} onClick={() => updateFilter("archived", showArchived ? null : "1")} />
         {hasFilters && (
           <Button variant="ghost" onClick={clearFilters}>
             Clear

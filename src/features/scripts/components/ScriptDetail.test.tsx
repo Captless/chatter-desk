@@ -41,10 +41,10 @@ describe("ScriptDetail", () => {
     );
 
     await screen.findAllByText("Hey there, checking in.");
-    const copyButtons = screen.getAllByRole("button", { name: "Copy" });
+    const copyButtons = screen.getAllByRole("button", { name: "Copy script text" });
     expect(copyButtons).toHaveLength(1);
     expect(
-      within(screen.getByLabelText("Script text")).getByRole("button", { name: "Copy" }),
+      within(screen.getByLabelText("Script text")).getByRole("button", { name: "Copy script text" }),
     ).toBe(copyButtons[0]);
     await user.click(copyButtons[0]!);
 

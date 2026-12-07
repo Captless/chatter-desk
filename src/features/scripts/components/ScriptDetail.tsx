@@ -3,7 +3,6 @@ import {
   Archive,
   ArchiveRestore,
   ArrowLeft,
-  Copy,
   FileQuestion,
   History,
   Pencil,
@@ -11,12 +10,12 @@ import {
   Star,
   Trash2,
 } from "lucide-react";
-import { COPY_SUCCESS_MESSAGE, copyText } from "../../../lib/clipboard";
 import { pluralize } from "../../../lib/text";
 import { userMessage } from "../../../lib/errors";
 import { ActionMenu } from "../../../components/ui/ActionMenu";
 import { Badge } from "../../../components/ui/Badge";
 import { Button } from "../../../components/ui/Button";
+import { CopyButton } from "../../../components/ui/CopyButton";
 import { ConfirmDialog } from "../../../components/ui/ConfirmDialog";
 import { EmptyState } from "../../../components/ui/EmptyState";
 import { useToast } from "../../../components/ui/toast-context";
@@ -93,15 +92,6 @@ export function ScriptDetail({ scriptId, onClearSelection }: ScriptDetailProps) 
   }
 
   const isArchived = script.status === "archived";
-
-  async function handleCopy(text: string) {
-    try {
-      await copyText(text);
-      toast.notify(COPY_SUCCESS_MESSAGE, "success");
-    } catch (error) {
-      toast.notify(userMessage(error, "Could not copy to the clipboard."), "error");
-    }
-  }
 
   async function toggleFavorite() {
     if (!script) return;
@@ -218,14 +208,7 @@ export function ScriptDetail({ scriptId, onClearSelection }: ScriptDetailProps) 
       <section className={styles.textCard} aria-label="Script text">
         <p className={styles.scriptText}>{script.text}</p>
         <div className={styles.textCardFooter}>
-          <Button
-            size="sm"
-            variant="ghost"
-            onClick={() => void handleCopy(script.text)}
-          >
-            <Copy size={14} aria-hidden />
-            Copy
-          </Button>
+          <CopyButton text={script.text} label="Copy script text" />
         </div>
       </section>
 

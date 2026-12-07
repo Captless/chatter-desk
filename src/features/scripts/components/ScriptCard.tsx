@@ -2,7 +2,6 @@ import { useEffect, useRef, useState, type DragEvent, type KeyboardEvent } from 
 import {
   Archive,
   ArchiveRestore,
-  Copy,
   GripVertical,
   History,
   Pencil,
@@ -11,11 +10,11 @@ import {
   Trash2,
 } from "lucide-react";
 import type { Category, Script } from "../../../lib/db/schema";
-import { COPY_SUCCESS_MESSAGE, copyText } from "../../../lib/clipboard";
 import { deriveLabel } from "../../../lib/text";
 import { userMessage } from "../../../lib/errors";
 import { Badge } from "../../../components/ui/Badge";
 import { ConfirmDialog } from "../../../components/ui/ConfirmDialog";
+import { CopyButton } from "../../../components/ui/CopyButton";
 import { useToast } from "../../../components/ui/toast-context";
 import { cx } from "../../../lib/cx";
 import { RecordUsageDialog } from "../../usage/components/RecordUsageDialog";
@@ -80,15 +79,6 @@ export function ScriptCard({
   const label = deriveLabel(script.text, 50);
   const showMeta =
     (showCategory && category) || script.tags.length > 0 || script.status === "archived";
-
-  async function handleCopy() {
-    try {
-      await copyText(script.text);
-      toast.notify(COPY_SUCCESS_MESSAGE, "success");
-    } catch (error) {
-      toast.notify(userMessage(error, "Could not copy to the clipboard."), "error");
-    }
-  }
 
   async function handleFavorite() {
     setFavoriteBusy(true);
@@ -187,16 +177,7 @@ export function ScriptCard({
             )}
 
             <div className={styles.actions}>
-              <button
-                type="button"
-                className={styles.action}
-                aria-label={`Copy ${label}`}
-                title={`Copy ${label}`}
-                onClick={() => void handleCopy()}
-              >
-                <Copy size={13} aria-hidden />
-                Copy
-              </button>
+              <CopyButton text={script.text} label={`Copy ${label}`} className={styles.action} />
               <button
                 type="button"
                 className={styles.action}

@@ -1,0 +1,13 @@
+.toggle {
+  flex: 0 0 auto;
+}
+
+.toggleActive {
+  background: var(--color-accent-soft);
+  border-color: var(--color-accent);
+  color: var(--color-accent-text);
+}
+
+.action {
+  flex: 0 0 auto;
+}

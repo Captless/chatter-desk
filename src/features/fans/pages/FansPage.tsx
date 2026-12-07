@@ -5,7 +5,7 @@ import type { Fan } from "../../../lib/db/schema";
 import { pluralize } from "../../../lib/text";
 import { Badge } from "../../../components/ui/Badge";
 import { Button } from "../../../components/ui/Button";
-import { IconButton } from "../../../components/ui/IconButton";
+import { ArchiveToggle } from "../../../components/ui/ArchiveControls";
 import { EmptyState } from "../../../components/ui/EmptyState";
 import { SearchField } from "../../../components/ui/SearchField";
 import { SplitWorkspace } from "../../../components/layout/SplitWorkspace";
@@ -119,12 +119,7 @@ export function FansPage() {
             Clear
           </Button>
         )}
-        <IconButton
-          label={showArchived ? "Show active fans" : "Show archived fans"}
-          onClick={() => updateFilter("archived", showArchived ? null : "1")}
-        >
-          <Archive size={16} aria-hidden />
-        </IconButton>
+        <ArchiveToggle active={showArchived} onClick={() => updateFilter("archived", showArchived ? null : "1")} />
       </div>
 
       <SplitWorkspace

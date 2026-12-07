@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.4.0 — 2026-12-06
+
+- Unified Copy actions across Scripts, Quick Copy, and sales flows into one shared
+  ghost button with the same icon, label, and clipboard confirmation.
+- Added a shared Script Picker with category filters, labels, and full message
+  text to usage recording and the sales-flow step dialog.
+- Unified Archive controls across Scripts, Fans, and Flows; detail views share
+  the same Archive/Restore button style.
+
 ## 1.3.5 — 2026-12-06
 
 - Fan detail: Archive/Restore are now visible buttons (like Flows), replacing the three-dot menu.

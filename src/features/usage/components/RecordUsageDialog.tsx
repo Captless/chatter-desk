@@ -125,6 +125,7 @@ export function RecordUsageDialog({ preset, onClose }: RecordUsageDialogProps) {
         footer={
           <>
             <Button onClick={discard.requestClose} disabled={saving}>
+              <X size={14} aria-hidden />
               Cancel
             </Button>
             <Button type="submit" form={formId} variant="primary" loading={saving}>

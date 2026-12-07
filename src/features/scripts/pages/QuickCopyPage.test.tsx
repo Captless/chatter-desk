@@ -141,6 +141,17 @@ describe("QuickCopyPage filters", () => {
     expect(within(row).getByLabelText("Favorite")).toBeInTheDocument();
   });
 
+  it("shows the full text of a long script on its row", async () => {
+    const tail = "the final words of a very long message";
+    const longText = `${"Long message ".repeat(40)}${tail}`;
+    await db.scripts.clear();
+    await db.scripts.add(makeScript("s6", longText, "cat_warm"));
+    renderPage();
+
+    const row = await screen.findByRole("button", { name: /^Copy Long message/ });
+    expect(within(row).getByText(longText)).toBeInTheDocument();
+  });
+
   it("uses the shared copy toast message", async () => {
     const user = userEvent.setup();
     const writeText = vi.fn().mockResolvedValue(undefined);

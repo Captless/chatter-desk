@@ -101,6 +101,7 @@ export function SettingsPage() {
             and pinned emoji. Store it somewhere safe.
           </p>
           <Button variant="primary" onClick={() => void handleExport()} loading={busy === "export"}>
+            <Download size={14} aria-hidden />
             Export backup
           </Button>
         </div>

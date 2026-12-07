@@ -1,4 +1,5 @@
 import { useId, useRef, useState, type FormEvent } from "react";
+import { Check, X } from "lucide-react";
 import type { Fan } from "../../../lib/db/schema";
 import { normalizeForSearch } from "../../../lib/text";
 import { userMessage } from "../../../lib/errors";
@@ -98,9 +99,11 @@ export function FanEditorDialog({ fan, onClose, onSaved }: FanEditorDialogProps)
         footer={
           <>
             <Button onClick={discard.requestClose} disabled={saving}>
+              <X size={14} aria-hidden />
               Cancel
             </Button>
             <Button type="submit" form={formId} variant="primary" loading={saving}>
+              <Check size={14} aria-hidden />
               {isEditing ? "Save changes" : "Add fan"}
             </Button>
           </>

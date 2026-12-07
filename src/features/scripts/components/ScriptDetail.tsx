@@ -85,7 +85,12 @@ export function ScriptDetail({ scriptId, onClearSelection }: ScriptDetailProps) 
           icon={FileQuestion}
           title="Script not available"
           description="It may have been removed, or the link is out of date."
-          action={<Button onClick={onClearSelection}>Back to scripts</Button>}
+          action={
+            <Button onClick={onClearSelection}>
+              <ArrowLeft size={14} aria-hidden />
+              Back to scripts
+            </Button>
+          }
         />
       </div>
     );
@@ -232,6 +237,7 @@ export function ScriptDetail({ scriptId, onClearSelection }: ScriptDetailProps) 
           </h3>
           {!historyLoading && usageRows.length > 0 && (
             <Button size="sm" variant="secondary" onClick={() => setHistoryOpen(true)}>
+              <History size={14} aria-hidden />
               Open history
             </Button>
           )}

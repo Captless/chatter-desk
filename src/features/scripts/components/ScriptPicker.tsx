@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { Pencil } from "lucide-react";
 import type { Script } from "../../../lib/db/schema";
 import { containsSearch, deriveLabel, normalizeForSearch } from "../../../lib/text";
 import { Badge } from "../../../components/ui/Badge";
@@ -38,6 +39,7 @@ export function ScriptPicker({ scripts, selected, onSelect, label }: ScriptPicke
             setCategoryFilter("");
           }}
         >
+          <Pencil size={14} aria-hidden />
           Change
         </Button>
       </div>

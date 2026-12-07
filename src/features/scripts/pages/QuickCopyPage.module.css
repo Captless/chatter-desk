@@ -193,10 +193,7 @@
 }
 
 .text {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
-  overflow: hidden;
+  display: block;
   color: var(--color-text);
   font-size: var(--text-md);
   font-weight: var(--weight-medium);
@@ -234,5 +231,15 @@
 
 .copied {
   color: var(--color-success);
+}
+
+@media (max-width: 640px) {
+  .filter {
+    height: 44px;
+  }
+
+  .row {
+    padding: 12px;
+  }
 }
 

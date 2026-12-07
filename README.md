@@ -42,8 +42,9 @@ snapped beside Infloww, then:
 - Scripts are grouped under small category headings; each row shows tags and
   favorite state without numbering.
 - Press <kbd>Enter</kbd> to copy the first result.
-- Click any row to copy that message. Copying always confirms with the same
-  "Message copied to clipboard." toast in every section.
+- Click any row to copy that message. Rows show the full script text. Copying
+  always confirms with the same "Message copied to clipboard." toast in every
+  section.
 - Press <kbd>/</kbd> to jump back to search; <kbd>Esc</kbd> clears it.
 - Paste in Infloww with <kbd>Ctrl</kbd>+<kbd>V</kbd>.
 
@@ -72,9 +73,11 @@ saved in this browser.
 
 Shared UI primitives keep the sections consistent: every action button — Copy,
 Record usage, Edit, Favorite, Archive, History, Delete, and picker actions —
-uses the same Button/IconButton hover and focus states. Archive controls use one
-toggle style in Scripts, Fans, and Flows; script selection in usage recording
-and flow steps uses the same searchable picker with category filters and labels.
+uses the same Button/IconButton hover and focus states. On screens 640px wide or
+narrower, action buttons show icons only with 44px touch targets; accessible
+names stay the same. Archive controls use one toggle style in Scripts, Fans, and
+Flows; script selection in usage recording and flow steps uses the same
+searchable picker with category filters and labels.
 
 ## Settings and backups
 

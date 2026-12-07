@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type DragEvent } from "react";
-import { Plus, X } from "lucide-react";
+import { Check, Plus, Trash2, X } from "lucide-react";
 import { userMessage } from "../../../lib/errors";
 import { cx } from "../../../lib/cx";
 import { Button } from "../../../components/ui/Button";
@@ -220,6 +220,7 @@ export function EmojiBar({ onInsert }: EmojiBarProps) {
               disabled={busy}
               onClick={() => (pickerOpen ? setPickerOpen(false) : void openPicker())}
             >
+              {pickerOpen ? <X size={14} aria-hidden /> : <Plus size={14} aria-hidden />}
               {pickerOpen ? "Close" : "Add emoji"}
             </Button>
 
@@ -261,9 +262,11 @@ export function EmojiBar({ onInsert }: EmojiBarProps) {
             disabled={busy || !pins?.length}
             onClick={() => void handleClearAll()}
           >
+            <Trash2 size={14} aria-hidden />
             Clear all
           </Button>
           <Button size="sm" variant="primary" onClick={exitEditMode}>
+            <Check size={14} aria-hidden />
             Done
           </Button>
         </div>

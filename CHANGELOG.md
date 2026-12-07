@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.5.0 — 2026-12-08
+
+- Mobile (≤640px): all action buttons collapse to icons only with 44px touch
+  targets and preserved accessible names. Text-only actions gained icons so no
+  button becomes blank. Applies across Quick Copy, Scripts, Flows, Fans, usage,
+  settings, and dialogs.
+- Quick Copy rows show the full script text instead of clamping to three lines.
+
 ## 1.4.1 — 2026-12-07
 
 - Made every action button use the shared Button/IconButton hover and focus

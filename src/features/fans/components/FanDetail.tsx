@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import {
   Archive,
   ArchiveRestore,
+  ArrowLeft,
   History,
   Pencil,
   SearchX,
@@ -72,7 +73,12 @@ export function FanDetail({ fanId, onClearSelection }: FanDetailProps) {
           icon={UserRound}
           title="Fan not available"
           description="They may have been removed, or the link is out of date."
-          action={<Button onClick={onClearSelection}>Back to fans</Button>}
+          action={
+            <Button onClick={onClearSelection}>
+              <ArrowLeft size={14} aria-hidden />
+              Back to fans
+            </Button>
+          }
         />
       </div>
     );

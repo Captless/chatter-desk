@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
-import { Plus } from "lucide-react";
+import { Check, Plus, X } from "lucide-react";
 import type { Script } from "../../../lib/db/schema";
 import { userMessage } from "../../../lib/errors";
 import { cx } from "../../../lib/cx";
@@ -207,9 +207,11 @@ export function ScriptEditorDialog({
               <span className={styles.footerNote}>History keeps its snapshots.</span>
             )}
             <Button onClick={discard.requestClose} disabled={saving}>
+              <X size={14} aria-hidden />
               Cancel
             </Button>
             <Button type="submit" form={formId} variant="primary" loading={saving}>
+              <Check size={14} aria-hidden />
               {saveLabel}
             </Button>
           </>
@@ -305,6 +307,7 @@ export function ScriptEditorDialog({
                 disabled={!newCategoryName.trim()}
                 onClick={() => void handleCreateCategory()}
               >
+                <Plus size={14} aria-hidden />
                 Create
               </Button>
               <Button
@@ -314,6 +317,7 @@ export function ScriptEditorDialog({
                 onClick={closeNewCategory}
                 disabled={creatingCategory}
               >
+                <X size={14} aria-hidden />
                 Cancel
               </Button>
             </div>

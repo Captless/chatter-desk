@@ -39,3 +39,11 @@
 .danger:not(:disabled):hover {
   background: var(--color-danger-soft);
 }
+
+@media (max-width: 640px) {
+  .sm,
+  .md {
+    width: 44px;
+    height: 44px;
+  }
+}

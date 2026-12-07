@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useLocation, useNavigate, useParams, useSearchParams } from "react-router-dom";
-import { Archive, Plus, Workflow } from "lucide-react";
+import { Archive, ArrowLeft, Plus, Workflow } from "lucide-react";
 import type { SalesFlow } from "../../../lib/db/schema";
 import { pluralize } from "../../../lib/text";
 import { Badge } from "../../../components/ui/Badge";
@@ -64,6 +64,7 @@ export function FlowsPage() {
         description="Archived flows will appear here. Active flows are in the default view."
         action={
           <Button size="sm" onClick={toggleArchived}>
+            <ArrowLeft size={14} aria-hidden />
             Back to active flows
           </Button>
         }

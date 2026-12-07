@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useLocation, useNavigate, useParams, useSearchParams } from "react-router-dom";
-import { Archive, Plus, SearchX, UserRound, Users } from "lucide-react";
+import { Archive, ArrowLeft, Plus, SearchX, UserRound, Users, X } from "lucide-react";
 import type { Fan } from "../../../lib/db/schema";
 import { pluralize } from "../../../lib/text";
 import { Badge } from "../../../components/ui/Badge";
@@ -71,6 +71,7 @@ export function FansPage() {
         description="Fans you archive will appear here with their history intact."
         action={
           <Button size="sm" onClick={() => updateFilter("archived", null)}>
+            <ArrowLeft size={14} aria-hidden />
             Back to active fans
           </Button>
         }
@@ -83,6 +84,7 @@ export function FansPage() {
         description="Try different words, or clear the search."
         action={
           <Button size="sm" onClick={clearFilters}>
+            <X size={14} aria-hidden />
             Clear search
           </Button>
         }
@@ -116,6 +118,7 @@ export function FansPage() {
         />
         {query && (
           <Button variant="ghost" onClick={() => updateFilter("q", null)}>
+            <X size={14} aria-hidden />
             Clear
           </Button>
         )}

@@ -1,4 +1,5 @@
 import { useRef, type ReactNode } from "react";
+import { Check, Trash2, X } from "lucide-react";
 import { Button } from "./Button";
 import { Dialog } from "./Dialog";
 
@@ -41,6 +42,7 @@ export function ConfirmDialog({
       footer={
         <>
           <Button onClick={onCancel} disabled={busy} ref={cancelRef}>
+            <X size={14} aria-hidden />
             {cancelLabel}
           </Button>
           <Button
@@ -48,6 +50,7 @@ export function ConfirmDialog({
             onClick={onConfirm}
             loading={busy}
           >
+            {destructive ? <Trash2 size={14} aria-hidden /> : <Check size={14} aria-hidden />}
             {confirmLabel}
           </Button>
         </>

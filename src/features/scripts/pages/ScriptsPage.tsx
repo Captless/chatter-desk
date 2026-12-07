@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useLocation, useNavigate, useParams, useSearchParams } from "react-router-dom";
-import { Archive, FileText, Plus, SearchX, Star, Tag } from "lucide-react";
+import { Archive, ArrowLeft, FileText, Plus, SearchX, Star, Tag, X } from "lucide-react";
 import type { Script } from "../../../lib/db/schema";
 import { pluralize } from "../../../lib/text";
 import { Badge } from "../../../components/ui/Badge";
@@ -116,6 +116,7 @@ export function ScriptsPage() {
         description="Try different words, another category, or clear the filters."
         action={
           <Button size="sm" onClick={clearFilters}>
+            <X size={14} aria-hidden />
             Clear filters
           </Button>
         }
@@ -128,6 +129,7 @@ export function ScriptsPage() {
         description="Scripts you archive will appear here with their history intact."
         action={
           <Button size="sm" onClick={() => updateFilter("archived", null)}>
+            <ArrowLeft size={14} aria-hidden />
             Back to active scripts
           </Button>
         }
@@ -140,6 +142,7 @@ export function ScriptsPage() {
         description="Star a script to pin it to this filter."
         action={
           <Button size="sm" onClick={() => updateFilter("favorites", null)}>
+            <ArrowLeft size={14} aria-hidden />
             Back to all scripts
           </Button>
         }
@@ -152,6 +155,7 @@ export function ScriptsPage() {
         description="Try different words, another category, or clear the filters."
         action={
           <Button size="sm" onClick={clearFilters}>
+            <X size={14} aria-hidden />
             Clear filters
           </Button>
         }
@@ -207,6 +211,7 @@ export function ScriptsPage() {
         <ArchiveToggle active={showArchived} onClick={() => updateFilter("archived", showArchived ? null : "1")} />
         {hasFilters && (
           <Button variant="ghost" onClick={clearFilters}>
+            <X size={14} aria-hidden />
             Clear
           </Button>
         )}

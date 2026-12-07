@@ -1,4 +1,5 @@
 import { useId, useMemo, useState, type FormEvent } from "react";
+import { Check, X } from "lucide-react";
 import type { Script } from "../../../lib/db/schema";
 import { userMessage } from "../../../lib/errors";
 import { Button } from "../../../components/ui/Button";
@@ -93,9 +94,11 @@ export function FlowStepDialog({ flowId, row, onClose }: FlowStepDialogProps) {
         footer={
           <>
             <Button onClick={discard.requestClose} disabled={saving}>
+              <X size={14} aria-hidden />
               Cancel
             </Button>
             <Button type="submit" form={formId} variant="primary" loading={saving}>
+              <Check size={14} aria-hidden />
               {isEditing ? "Save step" : "Add step"}
             </Button>
           </>

@@ -10,4 +10,16 @@ describe("Button", () => {
     expect(button).toBeDisabled();
     expect(button).toHaveAttribute("aria-busy", "true");
   });
+
+  it("derives an accessible name from an icon button's text", () => {
+    const Icon = () => <svg aria-hidden />;
+    render(
+      <Button>
+        <Icon />
+        Record usage
+      </Button>,
+    );
+
+    expect(screen.getByRole("button", { name: "Record usage" })).toBeInTheDocument();
+  });
 });

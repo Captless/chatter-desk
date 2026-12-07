@@ -1,4 +1,5 @@
 import { useId, useRef, useState, type FormEvent } from "react";
+import { Check, X } from "lucide-react";
 import type { SalesFlow } from "../../../lib/db/schema";
 import { userMessage } from "../../../lib/errors";
 import { Button } from "../../../components/ui/Button";
@@ -81,9 +82,11 @@ export function FlowEditorDialog({ flow, onClose, onSaved }: FlowEditorDialogPro
         footer={
           <>
             <Button onClick={discard.requestClose} disabled={saving}>
+              <X size={14} aria-hidden />
               Cancel
             </Button>
             <Button type="submit" form={formId} variant="primary" loading={saving}>
+              <Check size={14} aria-hidden />
               {isEditing ? "Save changes" : "Create flow"}
             </Button>
           </>

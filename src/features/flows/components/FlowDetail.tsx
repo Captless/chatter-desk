@@ -2,6 +2,7 @@ import { useState } from "react";
 import {
   Archive,
   ArchiveRestore,
+  ArrowLeft,
   ChevronDown,
   ChevronUp,
   ListOrdered,
@@ -65,7 +66,12 @@ export function FlowDetail({ flowId, onClearSelection }: FlowDetailProps) {
           icon={Workflow}
           title="Sales flow not available"
           description="It may have been removed, or the link is out of date."
-          action={<Button onClick={onClearSelection}>Back to flows</Button>}
+          action={
+            <Button onClick={onClearSelection}>
+              <ArrowLeft size={14} aria-hidden />
+              Back to flows
+            </Button>
+          }
         />
       </div>
     );

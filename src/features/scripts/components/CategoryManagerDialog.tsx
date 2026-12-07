@@ -112,7 +112,12 @@ export function CategoryManagerDialog({ onClose }: CategoryManagerDialogProps) {
       description="Archiving hides a category from new scripts. Existing scripts keep it."
       width="md"
       initialFocusRef={nameRef}
-      footer={<Button onClick={onClose}>Done</Button>}
+      footer={
+        <Button onClick={onClose}>
+          <Check size={14} aria-hidden />
+          Done
+        </Button>
+      }
     >
       <div className={styles.content}>
         <form className={styles.addRow} onSubmit={handleAdd} noValidate>

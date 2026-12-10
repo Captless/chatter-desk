@@ -52,6 +52,7 @@
 .controls {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
 }
 
@@ -60,58 +61,9 @@
   min-width: 0;
 }
 
-.filters {
-  display: flex;
-  gap: 6px;
-  overflow-x: auto;
-  padding: 0 8px 2px 0;
-  scrollbar-width: thin;
-  scrollbar-color: var(--color-border-strong) transparent;
-  touch-action: pan-x;
-  overscroll-behavior-x: contain;
-  -webkit-overflow-scrolling: touch;
-}
-
-.filters::-webkit-scrollbar {
-  height: 8px;
-}
-
-.filters::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.filters::-webkit-scrollbar-thumb {
-  border-radius: var(--radius-full);
-  background: var(--color-border-strong);
-}
-
-.filter {
-  display: inline-flex;
-  flex: 0 0 auto;
-  align-items: center;
-  gap: 6px;
-  height: var(--control-md);
-  padding: 0 12px;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
-  color: var(--color-text-muted);
-  font-size: var(--text-sm);
-  font-weight: var(--weight-medium);
-  white-space: nowrap;
-  transition:
-    background-color var(--duration-fast) var(--ease-out),
-    color var(--duration-fast) var(--ease-out);
-}
-
-.filter:hover {
-  color: var(--color-text);
-}
-
-.filterActive {
-  border-color: var(--color-accent);
-  background: var(--color-accent-soft);
-  color: var(--color-accent-text);
+.categoryFilter {
+  width: 180px;
+  flex-shrink: 0;
 }
 
 .count {
@@ -234,8 +186,10 @@
 }
 
 @media (max-width: 640px) {
-  .filter {
-    height: 44px;
+  .search,
+  .categoryFilter {
+    max-width: none;
+    width: 100%;
   }
 
   .row {

@@ -54,6 +54,10 @@ function copyButtons() {
   return screen.queryAllByRole("button", { name: /^Copy / });
 }
 
+function categorySelect() {
+  return screen.getByRole("combobox", { name: "Filter by category" });
+}
+
 describe("QuickCopyPage filters", () => {
   beforeEach(async () => {
     await Promise.all([db.categories.clear(), db.scripts.clear()]);
@@ -69,34 +73,34 @@ describe("QuickCopyPage filters", () => {
     ]);
   });
 
-  it("filters by a category chip", async () => {
+  it("filters by a category from the dropdown", async () => {
     const user = userEvent.setup();
     renderPage();
 
     await waitFor(() => expect(copyButtons()).toHaveLength(4));
-    await user.click(await screen.findByRole("button", { name: "Warm" }));
+    await user.selectOptions(categorySelect(), "cat_warm");
 
     await waitFor(() => expect(copyButtons()).toHaveLength(1));
     expect(screen.getByText("Warm opener")).toBeInTheDocument();
   });
 
-  it("filters favorites with a chip", async () => {
+  it("filters favorites with the dropdown", async () => {
     const user = userEvent.setup();
     renderPage();
 
     await waitFor(() => expect(copyButtons()).toHaveLength(4));
-    await user.click(screen.getByRole("button", { name: "Favorites" }));
+    await user.selectOptions(categorySelect(), "favorites");
 
     await waitFor(() => expect(copyButtons()).toHaveLength(1));
     expect(screen.getByText("Favorite message")).toBeInTheDocument();
   });
 
-  it("filters uncategorized scripts with a chip", async () => {
+  it("filters uncategorized scripts with the dropdown", async () => {
     const user = userEvent.setup();
     renderPage();
 
     await waitFor(() => expect(copyButtons()).toHaveLength(4));
-    await user.click(screen.getByRole("button", { name: "No category" }));
+    await user.selectOptions(categorySelect(), "none");
 
     await waitFor(() => expect(copyButtons()).toHaveLength(2));
     expect(screen.getByText("Favorite message")).toBeInTheDocument();
@@ -115,15 +119,15 @@ describe("QuickCopyPage filters", () => {
     expect(labels).toEqual(["Warm", "Cold", "No category"]);
   });
 
-  it("returns to all scripts with the All chip", async () => {
+  it("returns to all scripts with the All categories option", async () => {
     const user = userEvent.setup();
     renderPage();
 
     await waitFor(() => expect(copyButtons()).toHaveLength(4));
-    await user.click(screen.getByRole("button", { name: "Cold" }));
+    await user.selectOptions(categorySelect(), "cat_cold");
     await waitFor(() => expect(copyButtons()).toHaveLength(1));
 
-    await user.click(screen.getByRole("button", { name: "All" }));
+    await user.selectOptions(categorySelect(), "");
     await waitFor(() => expect(copyButtons()).toHaveLength(4));
   });
 
@@ -168,22 +172,4 @@ describe("QuickCopyPage filters", () => {
     expect(await screen.findByText("Message copied to clipboard.")).toBeInTheDocument();
   });
 
-  it("scrolls category chips horizontally with the wheel", async () => {
-    renderPage();
-    const filters = await screen.findByRole("group", { name: "Filter scripts" });
-
-    Object.defineProperty(filters, "scrollWidth", { configurable: true, value: 600 });
-    Object.defineProperty(filters, "clientWidth", { configurable: true, value: 200 });
-    filters.scrollLeft = 0;
-
-    const event = new Event("wheel", { bubbles: true, cancelable: true }) as WheelEvent;
-    Object.defineProperty(event, "deltaY", { value: 100 });
-    Object.defineProperty(event, "deltaX", { value: 0 });
-    const preventDefault = vi.spyOn(event, "preventDefault");
-
-    filters.dispatchEvent(event);
-
-    expect(preventDefault).toHaveBeenCalled();
-    expect(filters.scrollLeft).toBe(100);
-  });
 });

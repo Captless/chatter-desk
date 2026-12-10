@@ -53,3 +53,11 @@ export async function setFanArchived(id: string, archived: boolean): Promise<voi
     });
   }, "Could not change the fan archive state.");
 }
+
+/** Removes the fan record only; usage events keep their text snapshot. */
+export async function deleteFan(id: string): Promise<void> {
+  await runStorage(async () => {
+    await requireFan(id);
+    await db.fans.delete(id);
+  }, "Could not delete the fan record.");
+}

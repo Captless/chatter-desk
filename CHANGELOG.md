@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.7.0 — 2026-12-11
+
+- Added a Delete fan button in the fan detail view with a confirmation dialog.
+  Deleting a fan removes only their record; usage history stays and shows as
+  "Unknown fan" in script history. Archived fans can be deleted too.
+
+## 1.6.0 — 2026-12-11
+
+- Quick Copy category filters are now a single dropdown using the same Select
+  control as Scripts. Removed the scrolling chip row, its wheel handling, and
+  its custom scrollbar. All filters (All categories, Favorites, categories,
+  No category) remain available.
+
 ## 1.5.0 — 2026-12-08
 
 - Mobile (≤640px): all action buttons collapse to icons only with 44px touch

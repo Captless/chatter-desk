@@ -36,9 +36,8 @@ The `/quick` page is the clipboard-style workflow. Keep the installed app
 snapped beside Infloww, then:
 
 - Type to filter scripts (search covers text, tags, and category).
-- Tap a filter chip to show Favorites, a category, or uncategorized scripts;
-  swipe the chip row sideways on touch screens, or scroll with the mouse wheel
-  over it on desktop. A thin scrollbar shows how many categories remain.
+- Choose a filter from the Category dropdown to show Favorites, a category, or
+  uncategorized scripts.
 - Scripts are grouped under small category headings; each row shows tags and
   favorite state without numbering.
 - Press <kbd>Enter</kbd> to copy the first result.
@@ -127,7 +126,8 @@ backup from Settings before clearing data or switching origins.
 ## Scope
 
 - Scripts with categories, tags, favorites, and archive.
-- Fan directory with aliases and optional notes.
+- Fan directory with aliases, optional notes, and a Delete action that keeps
+  recorded usage history.
 - Usage records that preserve the exact text used, with two-way history.
 - Lightweight sales flows that reference scripts rather than copy their text.
 - Installable PWA with offline support and a Quick Copy page.

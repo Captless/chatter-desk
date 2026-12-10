@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { db } from "../../../lib/db/database";
-import { createFan, setFanArchived, updateFan } from "./fans-service";
+import { createFan, deleteFan, setFanArchived, updateFan } from "./fans-service";
 
 beforeEach(async () => {
   await Promise.all([db.fans.clear(), db.usageEvents.clear()]);
@@ -43,5 +43,29 @@ describe("fans service", () => {
     await expect(
       updateFan("fan_missing", { displayName: "Ghost", note: null }),
     ).rejects.toThrow("no longer exists");
+  });
+
+  it("deletes the fan but keeps its usage records", async () => {
+    const fan = await createFan({ displayName: "NightOwl", note: null });
+    await db.usageEvents.add({
+      id: "evt_fan",
+      fanId: fan.id,
+      scriptId: null,
+      categoryId: null,
+      categoryName: null,
+      usageType: "original",
+      textSnapshot: "Sent text",
+      usedAt: "2026-01-01T12:00:00.000Z",
+      note: null,
+    });
+
+    await deleteFan(fan.id);
+
+    expect(await db.fans.get(fan.id)).toBeUndefined();
+    expect(await db.usageEvents.get("evt_fan")).toBeTruthy();
+  });
+
+  it("rejects deleting a missing fan", async () => {
+    await expect(deleteFan("fan_missing")).rejects.toThrow("no longer exists");
   });
 });

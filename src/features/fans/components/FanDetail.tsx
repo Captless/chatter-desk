@@ -7,6 +7,7 @@ import {
   Pencil,
   SearchX,
   Send,
+  Trash2,
   UserRound,
 } from "lucide-react";
 import { formatDateTime } from "../../../lib/dates";
@@ -19,7 +20,7 @@ import { IconButton } from "../../../components/ui/IconButton";
 import { EmptyState } from "../../../components/ui/EmptyState";
 import { SearchField } from "../../../components/ui/SearchField";
 import { useToast } from "../../../components/ui/toast-context";
-import { setFanArchived } from "../services/fans-service";
+import { deleteFan, setFanArchived } from "../services/fans-service";
 import { useFanHistory } from "../../usage/hooks/useUsageHistory";
 import { RecordUsageDialog } from "../../usage/components/RecordUsageDialog";
 import { UsageHistoryList } from "../../usage/components/UsageHistoryList";
@@ -39,6 +40,8 @@ export function FanDetail({ fanId, onClearSelection }: FanDetailProps) {
   const [historyQuery, setHistoryQuery] = useState("");
   const [archiveConfirmOpen, setArchiveConfirmOpen] = useState(false);
   const [archiveBusy, setArchiveBusy] = useState(false);
+  const [deleteConfirmOpen, setDeleteConfirmOpen] = useState(false);
+  const [deleteBusy, setDeleteBusy] = useState(false);
 
   const filteredRows = useMemo(() => {
     if (!historyQuery.trim()) return rows;
@@ -113,6 +116,21 @@ export function FanDetail({ fanId, onClearSelection }: FanDetailProps) {
     }
   }
 
+  async function confirmDelete() {
+    if (!fan) return;
+    setDeleteBusy(true);
+    try {
+      await deleteFan(fan.id);
+      toast.notify("Fan deleted. Their usage records are kept.", "success");
+      setDeleteConfirmOpen(false);
+      onClearSelection();
+    } catch (error) {
+      toast.notify(userMessage(error, "Could not delete the fan."), "error");
+      setDeleteConfirmOpen(false);
+      setDeleteBusy(false);
+    }
+  }
+
   return (
     <div className={styles.detail}>
       <div className={styles.topRow}>
@@ -149,6 +167,13 @@ export function FanDetail({ fanId, onClearSelection }: FanDetailProps) {
               <Archive size={16} aria-hidden />
             </IconButton>
           )}
+          <IconButton
+            label="Delete fan"
+            variant="danger"
+            onClick={() => setDeleteConfirmOpen(true)}
+          >
+            <Trash2 size={16} aria-hidden />
+          </IconButton>
         </div>
       </div>
 
@@ -208,6 +233,17 @@ export function FanDetail({ fanId, onClearSelection }: FanDetailProps) {
         onConfirm={() => void confirmArchive()}
         onCancel={() => setArchiveConfirmOpen(false)}
         busy={archiveBusy}
+        destructive
+      />
+
+      <ConfirmDialog
+        open={deleteConfirmOpen}
+        title="Delete this fan?"
+        description="This permanently removes the fan. Usage records stay, but their name shows as Unknown fan in script history."
+        confirmLabel="Delete fan"
+        onConfirm={() => void confirmDelete()}
+        onCancel={() => setDeleteConfirmOpen(false)}
+        busy={deleteBusy}
         destructive
       />
     </div>

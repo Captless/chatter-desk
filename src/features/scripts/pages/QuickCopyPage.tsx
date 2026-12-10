@@ -5,6 +5,7 @@ import { userMessage } from "../../../lib/errors";
 import { deriveLabel } from "../../../lib/text";
 import { Badge } from "../../../components/ui/Badge";
 import { SearchField } from "../../../components/ui/SearchField";
+import { Select } from "../../../components/ui/Select";
 import { useToast } from "../../../components/ui/toast-context";
 import { cx } from "../../../lib/cx";
 import { groupScriptItems } from "../library";
@@ -18,10 +19,19 @@ function isCategoryFilter(filter: QuickFilter): filter is `category:${string}` {
   return filter.startsWith("category:");
 }
 
+function filterFromValue(value: string): QuickFilter {
+  if (value === "favorites" || value === "none") return value;
+  return value ? (`category:${value}` as QuickFilter) : "all";
+}
+
+function filterValue(filter: QuickFilter): string {
+  if (filter === "all") return "";
+  return isCategoryFilter(filter) ? filter.slice("category:".length) : filter;
+}
+
 export function QuickCopyPage() {
   const toast = useToast();
   const inputRef = useRef<HTMLInputElement>(null);
-  const filtersRef = useRef<HTMLDivElement>(null);
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<QuickFilter>("all");
   const [copiedId, setCopiedId] = useState<string | null>(null);
@@ -80,24 +90,6 @@ export function QuickCopyPage() {
     return () => window.clearTimeout(timer);
   }, [copiedId]);
 
-  useEffect(() => {
-    const row = filtersRef.current;
-    if (!row) return;
-
-    function onWheel(event: WheelEvent) {
-      if (!row || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
-      const max = row.scrollWidth - row.clientWidth;
-      if (max <= 0) return;
-      if (event.deltaY < 0 && row.scrollLeft <= 0) return;
-      if (event.deltaY > 0 && row.scrollLeft >= max) return;
-      event.preventDefault();
-      row.scrollLeft += event.deltaY;
-    }
-
-    row.addEventListener("wheel", onWheel, { passive: false });
-    return () => row.removeEventListener("wheel", onWheel);
-  }, []);
-
   const listLabel = useMemo(() => {
     if (library.isLoading) return "Loading…";
     const count = items.length;
@@ -128,53 +120,22 @@ export function QuickCopyPage() {
             autoFocus
             className={styles.search}
           />
-        </div>
-        <div
-          ref={filtersRef}
-          className={styles.filters}
-          role="group"
-          aria-label="Filter scripts"
-        >
-          <button
-            type="button"
-            className={cx(styles.filter, filter === "all" && styles.filterActive)}
-            aria-pressed={filter === "all"}
-            onClick={() => setFilter("all")}
+          <Select
+            className={styles.categoryFilter}
+            aria-label="Filter by category"
+            value={filterValue(filter)}
+            onChange={(event) => setFilter(filterFromValue(event.target.value))}
           >
-            All
-          </button>
-          <button
-            type="button"
-            className={cx(styles.filter, favoritesOnly && styles.filterActive)}
-            aria-pressed={favoritesOnly}
-            onClick={() => setFilter("favorites")}
-          >
-            <Star size={13} fill={favoritesOnly ? "currentColor" : "none"} aria-hidden />
-            Favorites
-          </button>
-          {(categories ?? []).map((category) => {
-            const value = `category:${category.id}` as QuickFilter;
-            return (
-              <button
-                key={category.id}
-                type="button"
-                className={cx(styles.filter, filter === value && styles.filterActive)}
-                aria-pressed={filter === value}
-                onClick={() => setFilter(value)}
-              >
+            <option value="">All categories</option>
+            <option value="favorites">Favorites</option>
+            {(categories ?? []).map((category) => (
+              <option key={category.id} value={category.id}>
                 {category.name}
                 {category.status === "archived" ? " (archived)" : ""}
-              </button>
-            );
-          })}
-          <button
-            type="button"
-            className={cx(styles.filter, uncategorizedOnly && styles.filterActive)}
-            aria-pressed={uncategorizedOnly}
-            onClick={() => setFilter("none")}
-          >
-            No category
-          </button>
+              </option>
+            ))}
+            <option value="none">No category</option>
+          </Select>
         </div>
       </header>
 

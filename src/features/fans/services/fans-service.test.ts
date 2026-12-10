@@ -3,7 +3,7 @@ import { db } from "../../../lib/db/database";
 import { createFan, deleteFan, setFanArchived, updateFan } from "./fans-service";
 
 beforeEach(async () => {
-  await Promise.all([db.fans.clear(), db.usageEvents.clear()]);
+  await Promise.all([db.fans.clear(), db.usageEvents.clear(), db.scriptFanUses.clear()]);
 });
 
 describe("fans service", () => {
@@ -67,5 +67,21 @@ describe("fans service", () => {
 
   it("rejects deleting a missing fan", async () => {
     await expect(deleteFan("fan_missing")).rejects.toThrow("no longer exists");
+  });
+
+  it("deletes one-use markers with the fan", async () => {
+    const fan = await createFan({ displayName: "NightOwl", note: null });
+    const timestamp = "2026-01-01T12:00:00.000Z";
+    await db.scriptFanUses.add({
+      id: `${fan.id}::scr_1`,
+      fanId: fan.id,
+      scriptId: "scr_1",
+      firstUsedAt: timestamp,
+      lastUsedAt: timestamp,
+    });
+
+    await deleteFan(fan.id);
+
+    expect(await db.scriptFanUses.count()).toBe(0);
   });
 });

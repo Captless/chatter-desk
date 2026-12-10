@@ -1,9 +1,11 @@
 import { useEffect, useId, useMemo, useRef, useState, type FormEvent } from "react";
 import { Check, Plus, X } from "lucide-react";
 import type { Fan, Script } from "../../../lib/db/schema";
+import { formatDate, formatDateTime } from "../../../lib/dates";
 import { containsSearch, normalizeForSearch } from "../../../lib/text";
 import { cx } from "../../../lib/cx";
 import { userMessage } from "../../../lib/errors";
+import { Badge } from "../../../components/ui/Badge";
 import { Button } from "../../../components/ui/Button";
 import { ConfirmDialog } from "../../../components/ui/ConfirmDialog";
 import { Dialog } from "../../../components/ui/Dialog";
@@ -14,10 +16,12 @@ import { useDiscardConfirm } from "../../../components/ui/useDiscardConfirm";
 import { useAllFans } from "../../fans/hooks/useFanData";
 import { useActiveScripts } from "../../scripts/hooks/useCategoryData";
 import { ScriptPicker } from "../../scripts/components/ScriptPicker";
+import { useRecordedScriptUses } from "../hooks/useUsageHistory";
 import { recordUsageForFans } from "../services/usage-service";
 import styles from "./RecordUsageDialog.module.css";
 
 type FanSelection = { kind: "existing"; fan: Fan } | { kind: "new"; name: string };
+type ExistingFanSelection = Extract<FanSelection, { kind: "existing" }>;
 
 type RecordUsagePreset = {
   script?: Script | null;
@@ -52,6 +56,52 @@ export function RecordUsageDialog({ preset, onClose }: RecordUsageDialogProps) {
     [allFans],
   );
   const activeScripts = useActiveScripts();
+  const recordedUses = useRecordedScriptUses();
+
+  const usedByFan = useMemo(() => {
+    const map = new Map<string, string>();
+    if (!script) return map;
+    for (const use of recordedUses) {
+      if (use.scriptId === script.id) map.set(use.fanId, use.lastUsedAt);
+    }
+    return map;
+  }, [recordedUses, script]);
+
+  const usedByScript = useMemo(() => {
+    const map = new Map<string, { fanName: string; usedAt: string }>();
+    if (fanSelections.length === 0) return map;
+    const fanById = new Map(
+      fanSelections
+        .filter((selection): selection is ExistingFanSelection => selection.kind === "existing")
+        .map((selection) => [selection.fan.id, selection.fan]),
+    );
+
+    for (const use of recordedUses) {
+      const fan = fanById.get(use.fanId);
+      if (!fan) continue;
+      const current = map.get(use.scriptId);
+      if (!current || use.lastUsedAt > current.usedAt) {
+        map.set(use.scriptId, { fanName: fan.displayName, usedAt: use.lastUsedAt });
+      }
+    }
+    return map;
+  }, [recordedUses, fanSelections]);
+
+  const skipped = fanSelections
+    .filter((selection): selection is ExistingFanSelection => selection.kind === "existing")
+    .flatMap((selection) => {
+      const usedAt = usedByFan.get(selection.fan.id);
+      return usedAt ? [{ fan: selection.fan, usedAt }] : [];
+    });
+  const allSelectedUsed =
+    Boolean(script) &&
+    fanSelections.length > 0 &&
+    fanSelections.every(
+      (selection) => selection.kind === "existing" && usedByFan.has(selection.fan.id),
+    );
+  const skippedText = skipped
+    .map(({ fan, usedAt }) => `${fan.displayName} (${formatDate(usedAt)})`)
+    .join(", ");
 
   const initialScriptId = preset?.script?.id ?? null;
   const initialFanKey = preset?.fan ? `existing:${preset.fan.id}` : "";
@@ -88,7 +138,7 @@ export function RecordUsageDialog({ preset, onClose }: RecordUsageDialogProps) {
 
     setSaving(true);
     try {
-      const results = await recordUsageForFans({
+      const { recorded, skipped: skippedFans } = await recordUsageForFans({
         fans: fanSelections.map((selection) =>
           selection.kind === "existing"
             ? { kind: "existing", fanId: selection.fan.id }
@@ -99,11 +149,16 @@ export function RecordUsageDialog({ preset, onClose }: RecordUsageDialogProps) {
         text: "",
         note: null,
       });
-      const firstResult = results[0];
+      const firstResult = recorded[0];
+      const skippedLabel = skippedFans
+        .map(({ fan, usedAt }) => `${fan.displayName} (${formatDate(usedAt)})`)
+        .join(", ");
       toast.notify(
-        results.length === 1 && firstResult
-          ? `Usage recorded for ${firstResult.fan.displayName}.`
-          : `Usage recorded for ${results.length} fans.`,
+        skippedFans.length > 0
+          ? `Usage recorded for ${recorded.length} fans. Skipped ${skippedLabel} (already used).`
+          : recorded.length === 1 && firstResult
+            ? `Usage recorded for ${firstResult.fan.displayName}.`
+            : `Usage recorded for ${recorded.length} fans.`,
         "success",
       );
       onClose();
@@ -128,7 +183,13 @@ export function RecordUsageDialog({ preset, onClose }: RecordUsageDialogProps) {
               <X size={14} aria-hidden />
               Cancel
             </Button>
-            <Button type="submit" form={formId} variant="primary" loading={saving}>
+            <Button
+              type="submit"
+              form={formId}
+              variant="primary"
+              loading={saving}
+              disabled={saving || allSelectedUsed}
+            >
               <Check size={15} aria-hidden />
               Record as used
             </Button>
@@ -143,6 +204,7 @@ export function RecordUsageDialog({ preset, onClose }: RecordUsageDialogProps) {
             <FanPicker
               fans={activeFans}
               selections={fanSelections}
+              usedByFan={usedByFan}
               onSelectionsChange={(selections) => {
                 setFanSelections(selections);
                 if (fanError) setFanError(null);
@@ -164,8 +226,16 @@ export function RecordUsageDialog({ preset, onClose }: RecordUsageDialogProps) {
               selected={script}
               onSelect={chooseScript}
               label="Find the script used"
+              usedByScript={usedByScript}
             />
           </section>
+
+          {skipped.length > 0 && (
+            <p className={styles.conflict} role="status">
+              {allSelectedUsed ? "Already recorded" : "Already recorded and will be skipped"}:{" "}
+              {skippedText}.
+            </p>
+          )}
 
           {formError && (
             <p className={styles.formError} role="alert">
@@ -191,10 +261,12 @@ export function RecordUsageDialog({ preset, onClose }: RecordUsageDialogProps) {
 function FanPicker({
   fans,
   selections,
+  usedByFan,
   onSelectionsChange,
 }: {
   fans: Fan[];
   selections: FanSelection[];
+  usedByFan: Map<string, string>;
   onSelectionsChange: (selections: FanSelection[]) => void;
 }) {
   const [query, setQuery] = useState("");
@@ -244,6 +316,8 @@ function FanPicker({
           {selections.map((selection, index) => {
             const name =
               selection.kind === "existing" ? selection.fan.displayName : selection.name;
+            const usedAt =
+              selection.kind === "existing" ? usedByFan.get(selection.fan.id) : undefined;
 
             return (
               <li
@@ -251,6 +325,11 @@ function FanPicker({
                 className={styles.selectedItem}
               >
                 <span className={styles.selectedName}>{name}</span>
+                {usedAt && (
+                  <Badge variant="warning" title={`Last recorded ${formatDateTime(usedAt)}`}>
+                    Used {formatDate(usedAt)}
+                  </Badge>
+                )}
                 {selection.kind === "new" && <span className={styles.newBadge}>New</span>}
                 <IconButton
                   label={`Remove ${name}`}
@@ -276,18 +355,28 @@ function FanPicker({
       />
       {matches.length > 0 && (
         <ul className={cx(styles.results, styles.scrollableResults)}>
-          {matches.map((fan) => (
-            <li key={fan.id}>
-              <button
-                type="button"
-                className={styles.resultButton}
-                onClick={() => addSelection({ kind: "existing", fan })}
-              >
-                <span>{fan.displayName}</span>
-                <span className={styles.resultHint}>Add</span>
-              </button>
-            </li>
-          ))}
+          {matches.map((fan) => {
+            const usedAt = usedByFan.get(fan.id);
+            return (
+              <li key={fan.id}>
+                <button
+                  type="button"
+                  className={styles.resultButton}
+                  disabled={Boolean(usedAt)}
+                  onClick={() => addSelection({ kind: "existing", fan })}
+                >
+                  <span>{fan.displayName}</span>
+                  {usedAt ? (
+                    <Badge variant="warning" title={`Last recorded ${formatDateTime(usedAt)}`}>
+                      Used {formatDate(usedAt)}
+                    </Badge>
+                  ) : (
+                    <span className={styles.resultHint}>Add</span>
+                  )}
+                </button>
+              </li>
+            );
+          })}
         </ul>
       )}
       {query.trim() && !exactExists && !selectedNames.has(needle) && (

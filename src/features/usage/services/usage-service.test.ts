@@ -8,11 +8,12 @@ import {
   setScriptArchived,
   updateScript,
 } from "../../scripts/services/scripts-service";
-import { deleteUsageEvent, recordUsage } from "./usage-service";
+import { deleteUsageEvent, recordUsage, recordUsageForFans } from "./usage-service";
 
 beforeEach(async () => {
   await Promise.all([
     db.usageEvents.clear(),
+    db.scriptFanUses.clear(),
     db.scripts.clear(),
     db.fans.clear(),
     db.categories.clear(),
@@ -127,17 +128,74 @@ describe("usage service", () => {
   });
 
   it("deletes one event without touching the fan, script, or other records", async () => {
-    const script = await seedScript("Base text.");
+    const firstScript = await seedScript("Base text.");
+    const secondScript = await seedScript("Other text.");
     const fan = await createFan({ displayName: "NightOwl", note: null });
-    const first = await recordUsage(usageInput(fan.id, script.id));
-    const second = await recordUsage(usageInput(fan.id, script.id));
+    const first = await recordUsage(usageInput(fan.id, firstScript.id));
+    const second = await recordUsage(usageInput(fan.id, secondScript.id));
 
     await deleteUsageEvent(first.event.id);
 
     expect(await db.usageEvents.get(first.event.id)).toBeUndefined();
     expect(await db.usageEvents.get(second.event.id)).toBeTruthy();
     expect(await db.fans.get(fan.id)).toBeTruthy();
-    expect(await db.scripts.get(script.id)).toBeTruthy();
+    expect(await db.scripts.get(firstScript.id)).toBeTruthy();
+  });
+
+  it("blocks a second record for the same pair even after the first is deleted", async () => {
+    const script = await seedScript("One-time text.");
+    const fan = await createFan({ displayName: "NightOwl", note: null });
+    const first = await recordUsage(usageInput(fan.id, script.id));
+
+    await deleteUsageEvent(first.event.id);
+
+    await expect(recordUsage(usageInput(fan.id, script.id))).rejects.toThrow(
+      "Already recorded for NightOwl",
+    );
+    expect(await db.usageEvents.count()).toBe(0);
+    expect(await db.scriptFanUses.count()).toBe(1);
+  });
+
+  it("skips used fans and records the rest", async () => {
+    const script = await seedScript("Group text.");
+    const used = await createFan({ displayName: "NightOwl", note: null });
+    const fresh = await createFan({ displayName: "MoonFox", note: null });
+    const first = await recordUsage(usageInput(used.id, script.id));
+
+    const result = await recordUsageForFans({
+      fans: [
+        { kind: "existing", fanId: used.id },
+        { kind: "existing", fanId: fresh.id },
+      ],
+      usageType: "original",
+      scriptId: script.id,
+      text: "",
+      note: null,
+    });
+
+    expect(result.recorded).toHaveLength(1);
+    expect(result.recorded[0]?.fan.id).toBe(fresh.id);
+    expect(result.skipped[0]?.fan.displayName).toBe("NightOwl");
+    expect(result.skipped[0]?.usedAt).toBe(first.event.usedAt);
+    expect(await db.usageEvents.count()).toBe(2);
+    expect(await db.scriptFanUses.count()).toBe(2);
+  });
+
+  it("rejects recording when every selected fan is already used", async () => {
+    const script = await seedScript("Solo text.");
+    const fan = await createFan({ displayName: "NightOwl", note: null });
+    await recordUsage(usageInput(fan.id, script.id));
+
+    await expect(
+      recordUsageForFans({
+        fans: [{ kind: "existing", fanId: fan.id }],
+        usageType: "original",
+        scriptId: script.id,
+        text: "",
+        note: null,
+      }),
+    ).rejects.toThrow("Already recorded for NightOwl");
+    expect(await db.usageEvents.count()).toBe(1);
   });
 
   it("rejects deleting an event that no longer exists", async () => {

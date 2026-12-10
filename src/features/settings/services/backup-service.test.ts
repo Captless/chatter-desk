@@ -68,6 +68,13 @@ async function seed() {
     scriptId: "scr_1",
     instruction: "Wait",
   });
+  await db.scriptFanUses.add({
+    id: "fan_1::scr_1",
+    fanId: "fan_1",
+    scriptId: "scr_1",
+    firstUsedAt: timestamp,
+    lastUsedAt: timestamp,
+  });
   await db.emojiPins.add({ id: "emo_1", emoji: "🔥", sortOrder: 0, createdAt: timestamp });
 }
 
@@ -84,6 +91,7 @@ describe("backup service", () => {
       categories: 1,
       fans: 1,
       usageEvents: 1,
+      scriptFanUses: 1,
       flows: 1,
       flowSteps: 1,
       emojiPins: 1,
@@ -95,6 +103,7 @@ describe("backup service", () => {
       categories: 0,
       fans: 0,
       usageEvents: 0,
+      scriptFanUses: 0,
       flows: 0,
       flowSteps: 0,
       emojiPins: 0,
@@ -109,6 +118,7 @@ describe("backup service", () => {
       categories: 1,
       fans: 1,
       usageEvents: 1,
+      scriptFanUses: 1,
       flows: 1,
       flowSteps: 1,
       emojiPins: 1,
@@ -123,6 +133,25 @@ describe("backup service", () => {
     expect(() => parseBackup(JSON.stringify({ format: "other", version: 1, data: {} }))).toThrow(
       /not a supported/i,
     );
+  });
+
+  it("accepts version-one backups without the one-use table", () => {
+    const data = Object.fromEntries(
+      BACKUP_TABLES.filter((table) => table !== "scriptFanUses").map((table) => [
+        table,
+        [] as Array<Record<string, unknown>>,
+      ]),
+    );
+    const file = {
+      format: "chatter-desk-backup",
+      version: 1,
+      exportedAt: timestamp,
+      data,
+    };
+
+    const parsed = parseBackup(JSON.stringify(file));
+    expect(parsed.version).toBe(2);
+    expect(parsed.data.scriptFanUses).toEqual([]);
   });
 
   it("rejects incomplete table data", () => {

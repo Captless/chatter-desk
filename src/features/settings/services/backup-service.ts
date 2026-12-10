@@ -4,13 +4,14 @@ import { nowIso } from "../../../lib/dates";
 import { runStorage } from "../../../lib/storage";
 
 export const BACKUP_FORMAT = "chatter-desk-backup";
-export const BACKUP_VERSION = 1;
+export const BACKUP_VERSION = 2;
 
 export const BACKUP_TABLES = [
   "scripts",
   "categories",
   "fans",
   "usageEvents",
+  "scriptFanUses",
   "flows",
   "flowSteps",
   "emojiPins",
@@ -66,18 +67,22 @@ export function parseBackup(text: string): BackupFile {
     throw new AppError("That file is not valid JSON.");
   }
 
+  const version = isRecord(value) ? value.version : null;
   if (
     !isRecord(value) ||
     value.format !== BACKUP_FORMAT ||
-    value.version !== BACKUP_VERSION ||
+    (version !== 1 && version !== BACKUP_VERSION) ||
     !isRecord(value.data) ||
     typeof value.exportedAt !== "string"
   ) {
     throw new AppError("That is not a supported Chatter Desk backup file.");
   }
 
+  const data = { ...(value.data as Record<string, unknown>) };
+  if (version === 1 && !("scriptFanUses" in data)) data.scriptFanUses = [];
+
   for (const table of BACKUP_TABLES) {
-    const rows = value.data[table];
+    const rows = data[table];
     if (
       !Array.isArray(rows) ||
       !rows.every((row) => isRecord(row) && typeof row.id === "string" && row.id.length > 0)
@@ -90,7 +95,7 @@ export function parseBackup(text: string): BackupFile {
     format: BACKUP_FORMAT,
     version: BACKUP_VERSION,
     exportedAt: value.exportedAt,
-    data: value.data as BackupData,
+    data: data as BackupData,
   };
 }
 

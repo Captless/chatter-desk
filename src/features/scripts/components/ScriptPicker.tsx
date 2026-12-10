@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { Pencil } from "lucide-react";
 import type { Script } from "../../../lib/db/schema";
+import { formatDate, formatDateTime } from "../../../lib/dates";
 import { containsSearch, deriveLabel, normalizeForSearch } from "../../../lib/text";
 import { Badge } from "../../../components/ui/Badge";
 import { Button } from "../../../components/ui/Button";
@@ -14,9 +15,16 @@ type ScriptPickerProps = {
   selected: Script | null;
   onSelect: (script: Script | null) => void;
   label: string;
+  usedByScript?: Map<string, { fanName: string; usedAt: string }>;
 };
 
-export function ScriptPicker({ scripts, selected, onSelect, label }: ScriptPickerProps) {
+export function ScriptPicker({
+  scripts,
+  selected,
+  onSelect,
+  label,
+  usedByScript,
+}: ScriptPickerProps) {
   const [query, setQuery] = useState("");
   const [categoryFilter, setCategoryFilter] = useState("");
   const categories = useCategories();
@@ -27,9 +35,17 @@ export function ScriptPicker({ scripts, selected, onSelect, label }: ScriptPicke
   );
 
   if (selected) {
+    const used = usedByScript?.get(selected.id);
     return (
       <div className={styles.selected}>
-        <span className={styles.selectedName}>{selected.text || "No text."}</span>
+        <div className={styles.selectedText}>
+          <span className={styles.selectedName}>{selected.text || "No text."}</span>
+          {used && (
+            <Badge variant="warning" title={`Last recorded ${formatDateTime(used.usedAt)}`}>
+              Used with {used.fanName} · {formatDate(used.usedAt)}
+            </Badge>
+          )}
+        </div>
         <Button
           size="sm"
           variant="ghost"
@@ -104,24 +120,37 @@ export function ScriptPicker({ scripts, selected, onSelect, label }: ScriptPicke
       )}
       {matches.length > 0 && (
         <ul className={styles.results}>
-          {matches.map((script) => (
-            <li key={script.id}>
-              <button
-                type="button"
-                className={styles.resultButton}
-                onClick={() => onSelect(script)}
-              >
-                <span className={styles.resultText}>
-                  {deriveLabel(script.text, 100)}
-                </span>
-                <Badge variant="outline">
-                  {script.categoryId
-                    ? (categoryById.get(script.categoryId)?.name ?? "No category")
-                    : "No category"}
-                </Badge>
-              </button>
-            </li>
-          ))}
+          {matches.map((script) => {
+            const used = usedByScript?.get(script.id);
+            return (
+              <li key={script.id}>
+                <button
+                  type="button"
+                  className={styles.resultButton}
+                  disabled={Boolean(used)}
+                  onClick={() => onSelect(script)}
+                >
+                  <span className={styles.resultText}>
+                    {deriveLabel(script.text, 100)}
+                  </span>
+                  {used ? (
+                    <Badge
+                      variant="warning"
+                      title={`Last recorded ${formatDateTime(used.usedAt)}`}
+                    >
+                      Used with {used.fanName} · {formatDate(used.usedAt)}
+                    </Badge>
+                  ) : (
+                    <Badge variant="outline">
+                      {script.categoryId
+                        ? (categoryById.get(script.categoryId)?.name ?? "No category")
+                        : "No category"}
+                    </Badge>
+                  )}
+                </button>
+              </li>
+            );
+          })}
         </ul>
       )}
       {scripts.length === 0 && (

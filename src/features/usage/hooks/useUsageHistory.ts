@@ -1,7 +1,7 @@
 import { useLiveQuery } from "dexie-react-hooks";
 import { Dexie } from "dexie";
 import { db } from "../../../lib/db/database";
-import type { Fan, Script, UsageEvent } from "../../../lib/db/schema";
+import type { Fan, Script, ScriptFanUse, UsageEvent } from "../../../lib/db/schema";
 
 export type UsageHistoryRow = {
   event: UsageEvent;
@@ -11,6 +11,12 @@ export type UsageHistoryRow = {
 
 function unique(values: Array<string | null>): string[] {
   return [...new Set(values.filter((value): value is string => Boolean(value)))];
+}
+
+/** Permanent one-use markers for fan/script pairs. */
+export function useRecordedScriptUses(): ScriptFanUse[] {
+  const rows = useLiveQuery(() => db.scriptFanUses.toArray(), []);
+  return rows ?? [];
 }
 
 /** All events recorded against one script, newest first. */

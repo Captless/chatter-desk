@@ -62,10 +62,15 @@ a plain comma-separated input that is always visible; subcategories are gone.
 To record a use, choose one or more fans and the script you sent. The dialog
 shows the chosen script's full text (long messages expand) with a **Change**
 button; there is no separate Message box, edited-text option, custom message,
-or record note.
+or record note. A script can be recorded only once per fan: already-used fans
+and scripts are disabled and show the last-used date, and deleting a usage
+record does not re-enable the pair. With multiple fans, used fans are skipped
+and the rest are recorded.
 
 Scripts and sales flow steps now show one plain script text, a simple optional
 instruction, and a short `Copy` action. Flow steps do not open the script editor.
+The Scripts list and single-script detail view use compact spacing; full script
+text stays visible.
 The sidebar order is Quick Copy, Scripts, Flows, Fans, Settings. Use the theme
 button in the sidebar to switch between light and dark mode; the preference is
 saved in this browser.
@@ -82,7 +87,7 @@ searchable picker with category filters and labels.
 
 Open `/settings` from the sidebar to export or import data:
 
-- **Export backup** downloads one versioned JSON file with all seven local tables.
+- **Export backup** downloads one versioned JSON file with all eight local tables.
 - **Import data** validates the file, then asks for confirmation before replacing
   the current library in one transaction. An invalid file changes nothing.
 - Browsers cannot silently write files to disk, so exports are manual downloads.
@@ -128,7 +133,8 @@ backup from Settings before clearing data or switching origins.
 - Scripts with categories, tags, favorites, and archive.
 - Fan directory with aliases, optional notes, and a Delete action that keeps
   recorded usage history.
-- Usage records that preserve the exact text used, with two-way history.
+- Usage records that preserve the exact text used, with two-way history and a
+  permanent one-use-per-fan rule.
 - Lightweight sales flows that reference scripts rather than copy their text.
 - Installable PWA with offline support and a Quick Copy page.
 - Local JSON export/import from Settings.

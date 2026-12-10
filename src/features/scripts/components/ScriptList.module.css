@@ -1,11 +1,11 @@
 .groups {
   display: grid;
-  gap: 18px;
+  gap: 12px;
 }
 
 .group {
   display: grid;
-  gap: 8px;
+  gap: 6px;
 }
 
 .groupTitle {
@@ -30,7 +30,7 @@
 
 .cards {
   display: grid;
-  gap: 10px;
+  gap: 8px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -42,13 +42,13 @@
 
 .skeletons {
   display: grid;
-  gap: 10px;
+  gap: 8px;
 }
 
 .skeletonRow {
   display: grid;
-  gap: 8px;
-  padding: 14px 16px;
+  gap: 6px;
+  padding: 10px 12px;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   background: var(--color-surface-raised);

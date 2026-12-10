@@ -15,6 +15,7 @@ beforeEach(async () => {
     db.scripts.clear(),
     db.categories.clear(),
     db.usageEvents.clear(),
+    db.scriptFanUses.clear(),
     db.fans.clear(),
     db.flows.clear(),
     db.flowSteps.clear(),
@@ -110,10 +111,19 @@ describe("scripts service", () => {
       categoryId: null,
       tags: [],
     });
+    const timestamp = "2026-01-01T12:00:00.000Z";
+    await db.scriptFanUses.add({
+      id: `fan_1::${script.id}`,
+      fanId: "fan_1",
+      scriptId: script.id,
+      firstUsedAt: timestamp,
+      lastUsedAt: timestamp,
+    });
 
     await deleteScript(script.id);
 
     expect(await db.scripts.get(script.id)).toBeUndefined();
+    expect(await db.scriptFanUses.count()).toBe(0);
     await expect(deleteScript(script.id)).rejects.toThrow("no longer exists");
   });
 

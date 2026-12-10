@@ -9,7 +9,7 @@ const timestamp = "2026-01-01T12:00:00.000Z";
 
 describe("FanDetail delete", () => {
   beforeEach(async () => {
-    await Promise.all([db.fans.clear(), db.usageEvents.clear()]);
+    await Promise.all([db.fans.clear(), db.usageEvents.clear(), db.scriptFanUses.clear()]);
     await db.fans.add({
       id: "fan_test",
       displayName: "NightOwl",

@@ -56,8 +56,13 @@ export async function setFanArchived(id: string, archived: boolean): Promise<voi
 
 /** Removes the fan record only; usage events keep their text snapshot. */
 export async function deleteFan(id: string): Promise<void> {
-  await runStorage(async () => {
-    await requireFan(id);
-    await db.fans.delete(id);
-  }, "Could not delete the fan record.");
+  await runStorage(
+    () =>
+      db.transaction("rw", db.fans, db.scriptFanUses, async () => {
+        await requireFan(id);
+        await db.scriptFanUses.where("fanId").equals(id).delete();
+        await db.fans.delete(id);
+      }),
+    "Could not delete the fan record.",
+  );
 }

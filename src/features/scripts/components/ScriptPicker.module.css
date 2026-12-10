@@ -34,9 +34,21 @@
   cursor: pointer;
 }
 
-.resultButton:hover {
+.resultButton:hover:not(:disabled) {
   background: var(--color-bg-subtle);
   color: var(--color-text);
+}
+
+.resultButton:disabled {
+  color: var(--color-text-subtle);
+  cursor: not-allowed;
+}
+
+.badges {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
 }
 
 .resultText {
@@ -55,6 +67,12 @@
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   background: var(--color-surface-sunken);
+}
+
+.selectedText {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
 }
 
 .selectedName {

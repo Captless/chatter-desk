@@ -103,3 +103,20 @@ export const SCHEMA_V7 = {
   flowSteps: "id, flowId, order, [flowId+order]",
   emojiPins: "id, sortOrder",
 } as const;
+
+/**
+ * A script can be recorded once per fan. The marker table outlives the usage
+ * event so deleting history never makes the pair recordable again.
+ */
+export const SCHEMA_V8 = {
+  scripts:
+    "id, categoryId, status, isFavorite, createdAt, updatedAt, [categoryId+sortOrder]",
+  variations: null,
+  categories: "id, status, sortOrder, name",
+  fans: "id, displayName, status, updatedAt",
+  usageEvents: "id, fanId, scriptId, usedAt, usageType, [scriptId+usedAt], [fanId+usedAt]",
+  scriptFanUses: "id, fanId, scriptId, [fanId+scriptId], firstUsedAt, lastUsedAt",
+  flows: "id, status, updatedAt",
+  flowSteps: "id, flowId, order, [flowId+order]",
+  emojiPins: "id, sortOrder",
+} as const;

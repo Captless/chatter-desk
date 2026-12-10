@@ -79,6 +79,11 @@
   color: var(--color-text-muted);
 }
 
+.conflict {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
 .selected {
   display: flex;
   align-items: flex-start;

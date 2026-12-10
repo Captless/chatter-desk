@@ -117,10 +117,15 @@ export async function setScriptArchived(id: string, archived: boolean): Promise<
  * state, so deleting never silently rewrites history or guides.
  */
 export async function deleteScript(id: string): Promise<void> {
-  await runStorage(async () => {
-    await requireScript(id);
-    await db.scripts.delete(id);
-  }, "Could not delete the script. Browser storage may be unavailable.");
+  await runStorage(
+    () =>
+      db.transaction("rw", db.scripts, db.scriptFanUses, async () => {
+        await requireScript(id);
+        await db.scriptFanUses.where("scriptId").equals(id).delete();
+        await db.scripts.delete(id);
+      }),
+    "Could not delete the script. Browser storage may be unavailable.",
+  );
 }
 
 export async function reorderScripts(

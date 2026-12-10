@@ -13,6 +13,7 @@ import { recordUsage } from "./services/usage-service";
 beforeEach(async () => {
   await Promise.all([
     db.usageEvents.clear(),
+    db.scriptFanUses.clear(),
     db.scripts.clear(),
     db.fans.clear(),
     db.categories.clear(),

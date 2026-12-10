@@ -44,6 +44,15 @@ export type UsageEvent = {
   note: string | null;
 };
 
+/** Permanent one-use-per-pair marker; survives deletion of the usage event. */
+export type ScriptFanUse = {
+  id: string;
+  fanId: string;
+  scriptId: string;
+  firstUsedAt: string;
+  lastUsedAt: string;
+};
+
 export type SalesFlow = {
   id: string;
   name: string;

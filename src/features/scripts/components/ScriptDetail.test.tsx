@@ -12,6 +12,7 @@ import { ScriptDetail } from "./ScriptDetail";
 beforeEach(async () => {
   await Promise.all([
     db.usageEvents.clear(),
+    db.scriptFanUses.clear(),
     db.scripts.clear(),
     db.categories.clear(),
     db.fans.clear(),

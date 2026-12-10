@@ -1,7 +1,7 @@
 .overview {
   display: grid;
   align-content: start;
-  gap: 12px;
+  gap: 8px;
 }
 
 .head {
@@ -19,7 +19,7 @@
 }
 
 .hint {
-  margin-top: -4px;
+  margin-top: -2px;
   padding: 0 2px;
   color: var(--color-text-muted);
   font-size: var(--text-xs);
@@ -27,7 +27,7 @@
 
 .cards {
   display: grid;
-  gap: 10px;
+  gap: 8px;
   margin: 0;
   padding: 0;
   list-style: none;

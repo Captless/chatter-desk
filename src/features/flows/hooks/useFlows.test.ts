@@ -16,6 +16,7 @@ beforeEach(async () => {
     db.flowSteps.clear(),
     db.flows.clear(),
     db.usageEvents.clear(),
+    db.scriptFanUses.clear(),
     db.scripts.clear(),
     db.fans.clear(),
   ]);

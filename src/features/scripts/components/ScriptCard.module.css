@@ -1,7 +1,7 @@
 .card {
   display: grid;
-  gap: 8px;
-  padding: 14px 16px;
+  gap: 6px;
+  padding: 10px 12px;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   background: var(--color-surface-raised);
@@ -65,7 +65,7 @@
   display: grid;
   flex: 1;
   min-width: 0;
-  gap: 7px;
+  gap: 5px;
 }
 
 .header {
@@ -100,21 +100,21 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 5px;
+  gap: 4px;
 }
 
 .meta {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 5px;
+  gap: 4px;
 }
 
 .actions {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 7px 16px;
+  gap: 6px 10px;
   margin-left: auto;
 }
 
@@ -129,7 +129,7 @@
 
 @media (max-width: 560px) {
   .card {
-    padding: 13px 14px;
+    padding: 11px 12px;
   }
 
   .header {

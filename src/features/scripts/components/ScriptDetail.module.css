@@ -1,9 +1,9 @@
 .detail {
-  padding: 20px 22px 36px;
+  padding: 16px 18px 24px;
 }
 
 .backRow {
-  margin: -4px 0 14px -8px;
+  margin: -2px 0 10px -6px;
 }
 
 .topRow {
@@ -30,7 +30,7 @@
 }
 
 .textCard {
-  margin-top: 18px;
+  margin-top: 12px;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   background: var(--color-surface-raised);
@@ -46,7 +46,7 @@
 }
 
 .scriptText {
-  padding: 14px 14px 16px;
+  padding: 10px 12px 12px;
   font-size: 14px;
   line-height: var(--leading-relaxed);
   white-space: pre-wrap;
@@ -57,12 +57,12 @@
   display: flex;
   flex-wrap: wrap;
   gap: 5px;
-  margin-top: 10px;
+  margin-top: 8px;
 }
 
 .section {
-  margin-top: 26px;
-  padding-top: 18px;
+  margin-top: 18px;
+  padding-top: 14px;
   border-top: 1px solid var(--color-border);
 }
 
@@ -71,7 +71,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .sectionTitle {
@@ -84,7 +84,7 @@
 
 .historySearch {
   max-width: 320px;
-  margin-bottom: 12px;
+  margin-bottom: 8px;
 }
 
 .historyFans {
@@ -152,7 +152,7 @@
 }
 
 .skeletonCard {
-  height: 130px;
+  height: 110px;
   border-radius: var(--radius-md);
   background: var(--color-bg-subtle);
   margin: 6px 0;

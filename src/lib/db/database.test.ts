@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { Dexie } from "dexie";
 import { ChatterDeskDatabase } from "./database";
-import { SCHEMA_V1 } from "./migrations";
+import { SCHEMA_V1, SCHEMA_V7 } from "./migrations";
 import { createId } from "../ids";
 import type { Category, Fan, SalesFlow, SalesFlowStep, Script, UsageEvent } from "./schema";
 
@@ -205,5 +205,70 @@ describe("ChatterDeskDatabase", () => {
     const byId = new Map(scripts.map((candidate) => [candidate.id, candidate]));
     expect(byId.get(olderScript.id)?.sortOrder).toBe(0);
     expect(byId.get(script.id)?.sortOrder).toBe(1);
+  });
+
+  it("backfills one-use markers when upgrading to version eight", async () => {
+    const name = `chatter-desk-test-${crypto.randomUUID()}`;
+    const legacy = new Dexie(name);
+    legacy.version(7).stores(SCHEMA_V7);
+    await legacy.open();
+
+    const earlier = "2026-01-01T10:00:00.000Z";
+    const later = "2026-01-02T10:00:00.000Z";
+    await legacy.table("scripts").add({
+      id: "scr_1",
+      text: "Opening message",
+      categoryId: null,
+      tags: [],
+      isFavorite: false,
+      status: "active",
+      sortOrder: 0,
+      createdAt: earlier,
+      updatedAt: earlier,
+    });
+    await legacy.table("fans").add({
+      id: "fan_1",
+      displayName: "NightOwl",
+      note: null,
+      status: "active",
+      createdAt: earlier,
+      updatedAt: earlier,
+    });
+    await legacy.table("usageEvents").bulkAdd([
+      {
+        id: "use_1",
+        fanId: "fan_1",
+        scriptId: "scr_1",
+        categoryId: null,
+        categoryName: null,
+        usageType: "original",
+        textSnapshot: "Opening message",
+        usedAt: earlier,
+        note: null,
+      },
+      {
+        id: "use_2",
+        fanId: "fan_1",
+        scriptId: "scr_1",
+        categoryId: null,
+        categoryName: null,
+        usageType: "original",
+        textSnapshot: "Opening message",
+        usedAt: later,
+        note: null,
+      },
+    ]);
+    legacy.close();
+
+    database = new ChatterDeskDatabase(name);
+    await database.open();
+
+    expect(await database.scriptFanUses.count()).toBe(1);
+    expect(await database.scriptFanUses.get("fan_1::scr_1")).toMatchObject({
+      fanId: "fan_1",
+      scriptId: "scr_1",
+      firstUsedAt: earlier,
+      lastUsedAt: later,
+    });
   });
 });

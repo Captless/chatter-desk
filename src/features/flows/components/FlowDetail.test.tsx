@@ -16,6 +16,7 @@ describe("FlowDetail step card", () => {
       db.categories.clear(),
       db.fans.clear(),
       db.usageEvents.clear(),
+      db.scriptFanUses.clear(),
     ]);
 
     await db.scripts.add({

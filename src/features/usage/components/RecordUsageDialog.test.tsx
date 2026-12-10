@@ -5,11 +5,13 @@ import { db } from "../../../lib/db/database";
 import { ToastProvider } from "../../../components/ui/ToastProvider";
 import { createFan } from "../../fans/services/fans-service";
 import { createCategory, createScript } from "../../scripts/services/scripts-service";
+import { deleteUsageEvent, recordUsage } from "../services/usage-service";
 import { RecordUsageDialog } from "./RecordUsageDialog";
 
 beforeEach(async () => {
   await Promise.all([
     db.usageEvents.clear(),
+    db.scriptFanUses.clear(),
     db.fans.clear(),
     db.categories.clear(),
     db.scripts.clear(),
@@ -233,5 +235,72 @@ describe("RecordUsageDialog", () => {
 
     expect(onClose).toHaveBeenCalled();
     expect(await db.usageEvents.count()).toBe(0);
+  });
+
+  it("shows the used badge and blocks a preset fan/script pair", async () => {
+    const fan = await seedFan("NightOwl");
+    const script = await seedScript("Already sent.");
+    await recordUsage({
+      fan: { kind: "existing", fanId: fan.id },
+      usageType: "original",
+      scriptId: script.id,
+      text: "",
+      note: null,
+    });
+
+    render(
+      <ToastProvider>
+        <RecordUsageDialog preset={{ script, fan }} onClose={() => {}} />
+      </ToastProvider>,
+    );
+
+    expect(await screen.findByText(/Used with NightOwl/)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Record as used" })).toBeDisabled();
+  });
+
+  it("disables an already-used script in the picker", async () => {
+    const fan = await seedFan("NightOwl");
+    const used = await seedScript("Used script text.");
+    await seedScript("Fresh script text.");
+    await recordUsage({
+      fan: { kind: "existing", fanId: fan.id },
+      usageType: "original",
+      scriptId: used.id,
+      text: "",
+      note: null,
+    });
+
+    render(
+      <ToastProvider>
+        <RecordUsageDialog preset={{ fan }} onClose={() => {}} />
+      </ToastProvider>,
+    );
+
+    const usedButton = (await screen.findByText("Used script text.")).closest("button");
+    expect(usedButton).not.toBeNull();
+    await waitFor(() => expect(usedButton).toBeDisabled());
+    expect(await screen.findByText(/Used with NightOwl/)).toBeInTheDocument();
+  });
+
+  it("keeps the used badge after the usage record is deleted", async () => {
+    const fan = await seedFan("NightOwl");
+    const script = await seedScript("Permanent block.");
+    const recorded = await recordUsage({
+      fan: { kind: "existing", fanId: fan.id },
+      usageType: "original",
+      scriptId: script.id,
+      text: "",
+      note: null,
+    });
+    await deleteUsageEvent(recorded.event.id);
+
+    render(
+      <ToastProvider>
+        <RecordUsageDialog preset={{ script, fan }} onClose={() => {}} />
+      </ToastProvider>,
+    );
+
+    expect(await screen.findByText(/Used with NightOwl/)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Record as used" })).toBeDisabled();
   });
 });

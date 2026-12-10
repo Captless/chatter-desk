@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.0.0 — 2026-12-11
+
+- A script can now be recorded only once per fan. Already-used fans and
+  scripts are disabled in usage recording and show a badge with the last-used
+  date. The block is permanent: deleting a usage record does not re-enable the
+  pair. With multiple fans, already-used fans are skipped and the rest are
+  recorded. Existing pairs were backfilled during the database upgrade.
+- Tightened spacing in the Scripts list and single-script detail view. Long
+  script text stays fully visible.
+
 ## 1.7.0 — 2026-12-11
 
 - Added a Delete fan button in the fan detail view with a confirmation dialog.

@@ -6,6 +6,7 @@ import type {
   SalesFlow,
   SalesFlowStep,
   Script,
+  ScriptFanUse,
   UsageEvent,
 } from "./schema";
 import {
@@ -17,6 +18,7 @@ import {
   SCHEMA_V5,
   SCHEMA_V6,
   SCHEMA_V7,
+  SCHEMA_V8,
 } from "./migrations";
 
 export class ChatterDeskDatabase extends Dexie {
@@ -24,6 +26,7 @@ export class ChatterDeskDatabase extends Dexie {
   categories!: Table<Category, string>;
   fans!: Table<Fan, string>;
   usageEvents!: Table<UsageEvent, string>;
+  scriptFanUses!: Table<ScriptFanUse, string>;
   flows!: Table<SalesFlow, string>;
   flowSteps!: Table<SalesFlowStep, string>;
   emojiPins!: Table<EmojiPin, string>;
@@ -142,6 +145,37 @@ export class ChatterDeskDatabase extends Dexie {
           .modify((script) => {
             delete script.subcategory;
           });
+      });
+
+    this.version(8)
+      .stores(SCHEMA_V8)
+      .upgrade(async (transaction) => {
+        const events = await transaction.table<UsageEvent, string>("usageEvents").toArray();
+        const pairs = new Map<string, ScriptFanUse>();
+
+        for (const event of events) {
+          if (!event.scriptId) continue;
+          const id = `${event.fanId}::${event.scriptId}`;
+          const existing = pairs.get(id);
+          if (existing) {
+            if (event.usedAt < existing.firstUsedAt) existing.firstUsedAt = event.usedAt;
+            if (event.usedAt > existing.lastUsedAt) existing.lastUsedAt = event.usedAt;
+            continue;
+          }
+          pairs.set(id, {
+            id,
+            fanId: event.fanId,
+            scriptId: event.scriptId,
+            firstUsedAt: event.usedAt,
+            lastUsedAt: event.usedAt,
+          });
+        }
+
+        if (pairs.size > 0) {
+          await transaction
+            .table<ScriptFanUse, string>("scriptFanUses")
+            .bulkPut([...pairs.values()]);
+        }
       });
   }
 }

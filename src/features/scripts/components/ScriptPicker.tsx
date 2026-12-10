@@ -123,7 +123,7 @@ export function ScriptPicker({
           {matches.map((script) => {
             const used = usedByScript?.get(script.id);
             return (
-              <li key={script.id}>
+              <li key={script.id} title={script.text}>
                 <button
                   type="button"
                   className={styles.resultButton}

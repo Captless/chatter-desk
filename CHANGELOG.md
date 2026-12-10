@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.1.0 — 2026-12-11
+
+- Hovering a script in the Record usage picker now shows the full text in a
+  tooltip, so truncated entries can be identified before selecting one.
+
 ## 2.0.0 — 2026-12-11
 
 - A script can now be recorded only once per fan. Already-used fans and

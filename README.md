@@ -65,7 +65,8 @@ button; there is no separate Message box, edited-text option, custom message,
 or record note. A script can be recorded only once per fan: already-used fans
 and scripts are disabled and show the last-used date, and deleting a usage
 record does not re-enable the pair. With multiple fans, used fans are skipped
-and the rest are recorded.
+and the rest are recorded. Hover a script result to see its full text before
+choosing it.
 
 Scripts and sales flow steps now show one plain script text, a simple optional
 instruction, and a short `Copy` action. Flow steps do not open the script editor.

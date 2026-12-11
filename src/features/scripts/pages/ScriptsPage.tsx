@@ -188,16 +188,10 @@ export function ScriptsPage() {
         title="Scripts"
         description="Find a message, copy it, and record what you sent."
         actions={
-          <>
-            <Button onClick={() => setCategoryManagerOpen(true)}>
-              <Tag size={14} aria-hidden />
-              Categories
-            </Button>
-            <Button variant="primary" onClick={openCreate}>
-              <Plus size={14} aria-hidden />
-              Add script
-            </Button>
-          </>
+          <Button onClick={() => setCategoryManagerOpen(true)}>
+            <Tag size={14} aria-hidden />
+            Categories
+          </Button>
         }
       />
 
@@ -225,6 +219,10 @@ export function ScriptsPage() {
           ))}
         </Select>
         <ArchiveToggle active={showArchived} onClick={() => updateFilter("archived", showArchived ? null : "1")} />
+        <Button variant="primary" onClick={openCreate}>
+          <Plus size={14} aria-hidden />
+          Add script
+        </Button>
         {hasFilters && (
           <Button variant="ghost" onClick={clearFilters}>
             <X size={14} aria-hidden />
@@ -257,7 +255,7 @@ export function ScriptsPage() {
               {favoritesOnly && <Badge variant="accent">Favorites</Badge>}
               {showArchived && <Badge variant="outline">Archive view</Badge>}
             </div>
-          )}\n          <Button variant="primary" onClick={openCreate}>\n            <Plus size={14} aria-hidden />\n            Add script\n          </Button>\n          
+          )}
           <ScriptList
             items={library.items}
             isLoading={library.isLoading}
@@ -275,7 +273,10 @@ export function ScriptsPage() {
           onClose={() => setEditorTarget(null)}
           onSaved={(result) => {
             setHighlightId(result.scriptId);
-            navigate(afterCreatePath("scripts"), { replace: true });
+            navigate(
+              { pathname: afterCreatePath("scripts"), search: location.search },
+              { replace: true },
+            );
           }}
         />
       )}

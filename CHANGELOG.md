@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.6.1 — 2026-12-11
+- Fixed the Add script button rendering stray `\n` text by moving it into the
+  sticky search toolbar, where it stays reachable while scrolling.
+- Adding a script while a category filter is active now keeps that filter
+  selected after the script is saved.
+
 ## 2.6.0 — 2026-12-11
 - Added a persistent "Add script" button to the Scripts list view (when no specific filters are applied), improving discoverability and ease of script creation.
 

@@ -3,6 +3,7 @@ import { db } from "../../../lib/db/database";
 import {
   createCategory,
   createScript,
+  deleteCategory,
   deleteScript,
   reorderScripts,
   setCategoryArchived,
@@ -218,5 +219,35 @@ describe("scripts service", () => {
         tags: [],
       }),
     ).rejects.toThrow("no longer exists");
+  });
+
+  it("deletes a category, keeps its scripts, and preserves usage snapshots", async () => {
+    const category = await createCategory({ name: "Warm up" });
+    const script = await createScript({
+      text: "Hello",
+      categoryId: category.id,
+      tags: [],
+    });
+    await db.usageEvents.add({
+      id: "use_cat",
+      fanId: "fan_1",
+      scriptId: script.id,
+      categoryId: category.id,
+      categoryName: category.name,
+      usageType: "original",
+      textSnapshot: "Hello",
+      usedAt: "2026-01-01T12:00:00.000Z",
+      note: null,
+    });
+
+    await deleteCategory(category.id);
+
+    expect(await db.categories.get(category.id)).toBeUndefined();
+    expect(await db.scripts.get(script.id)).toMatchObject({ categoryId: null });
+    expect(await db.usageEvents.get("use_cat")).toMatchObject({
+      categoryId: category.id,
+      categoryName: "Warm up",
+    });
+    await expect(deleteCategory(category.id)).rejects.toThrow("no longer exists");
   });
 });

@@ -218,3 +218,41 @@ export async function setCategoryArchived(id: string, archived: boolean): Promis
     });
   }, "Could not change the category archive state.");
 }
+
+/**
+ * Permanently removes a category. Its scripts survive as uncategorized and
+ * usage events keep their category-name snapshot, so history is unchanged.
+ */
+export async function deleteCategory(id: string): Promise<void> {
+  await runStorage(
+    () =>
+      db.transaction("rw", db.categories, db.scripts, async () => {
+        const category = await db.categories.get(id);
+        if (!category) throw new AppError("That category no longer exists.");
+
+        const affected = await db.scripts.where("categoryId").equals(id).toArray();
+        if (affected.length > 0) {
+          const uncategorized = await db.scripts
+            .filter((script) => script.categoryId === null)
+            .toArray();
+          let order =
+            uncategorized.reduce(
+              (highest, script) => Math.max(highest, script.sortOrder ?? -1),
+              -1,
+            ) + 1;
+          const timestamp = nowIso();
+          await db.scripts.bulkPut(
+            affected.map((script) => ({
+              ...script,
+              categoryId: null,
+              sortOrder: order++,
+              updatedAt: timestamp,
+            })),
+          );
+        }
+
+        await db.categories.delete(id);
+      }),
+    "Could not delete the category. Browser storage may be unavailable.",
+  );
+}

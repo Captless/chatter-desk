@@ -1,10 +1,11 @@
 import { useRef, useState, type FormEvent } from "react";
-import { Archive, ArchiveRestore, Check, Pencil, Plus, X } from "lucide-react";
+import { Archive, ArchiveRestore, Check, Pencil, Plus, Trash2, X } from "lucide-react";
 import type { Category } from "../../../lib/db/schema";
 import { userMessage } from "../../../lib/errors";
 import { pluralize } from "../../../lib/text";
 import { Badge } from "../../../components/ui/Badge";
 import { Button } from "../../../components/ui/Button";
+import { ConfirmDialog } from "../../../components/ui/ConfirmDialog";
 import { Dialog } from "../../../components/ui/Dialog";
 import { IconButton } from "../../../components/ui/IconButton";
 import { Input } from "../../../components/ui/Input";
@@ -13,6 +14,7 @@ import { useCategoryUsage } from "../hooks/useCategoryData";
 import { categoryInputSchema } from "../schemas";
 import {
   createCategory,
+  deleteCategory,
   renameCategory,
   setCategoryArchived,
 } from "../services/scripts-service";
@@ -36,6 +38,8 @@ export function CategoryManagerDialog({ onClose }: CategoryManagerDialogProps) {
   const [editName, setEditName] = useState("");
   const [busyId, setBusyId] = useState<string | null>(null);
   const [manageError, setManageError] = useState<string | null>(null);
+  const [deleteTarget, setDeleteTarget] = useState<Category | null>(null);
+  const [deleting, setDeleting] = useState(false);
 
   async function handleAdd(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -104,12 +108,27 @@ export function CategoryManagerDialog({ onClose }: CategoryManagerDialogProps) {
     }
   }
 
+  async function confirmDelete() {
+    if (!deleteTarget) return;
+    setDeleting(true);
+    try {
+      await deleteCategory(deleteTarget.id);
+      toast.notify(`"${deleteTarget.name}" deleted. Its scripts moved to No category.`, "success");
+      setDeleteTarget(null);
+    } catch (error) {
+      setManageError(userMessage(error, "Could not delete the category."));
+      setDeleteTarget(null);
+    } finally {
+      setDeleting(false);
+    }
+  }
+
   return (
     <Dialog
       open
       onClose={onClose}
       title="Categories"
-      description="Archiving hides a category from new scripts. Existing scripts keep it."
+      description="Archiving hides a category from new scripts. Deleting removes it and moves its scripts to No category."
       width="md"
       initialFocusRef={nameRef}
       footer={
@@ -231,6 +250,15 @@ export function CategoryManagerDialog({ onClose }: CategoryManagerDialogProps) {
                           <Archive size={14} aria-hidden />
                         )}
                       </IconButton>
+                      <IconButton
+                        label={`Delete ${category.name}`}
+                        size="sm"
+                        variant="danger"
+                        disabled={busyId === category.id}
+                        onClick={() => setDeleteTarget(category)}
+                      >
+                        <Trash2 size={14} aria-hidden />
+                      </IconButton>
                     </div>
                   )}
                 </li>
@@ -239,6 +267,17 @@ export function CategoryManagerDialog({ onClose }: CategoryManagerDialogProps) {
           </ul>
         )}
       </div>
+
+      <ConfirmDialog
+        open={deleteTarget !== null}
+        title="Delete this category?"
+        description="This permanently removes the category. Its scripts stay and move to No category; recorded history keeps the category name."
+        confirmLabel="Delete category"
+        onConfirm={() => void confirmDelete()}
+        onCancel={() => setDeleteTarget(null)}
+        busy={deleting}
+        destructive
+      />
     </Dialog>
   );
 }

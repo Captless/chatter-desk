@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.3.0 — 2026-12-11
+
+- Category manager now has a Delete action beside Archive. Deleting a category
+  permanently removes it; its scripts move to No category and recorded history
+  keeps the category name.
+
 ## 2.2.0 — 2026-12-11
 
 - Category headings now stay visible while scrolling the Quick Copy and

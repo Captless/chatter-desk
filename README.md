@@ -59,6 +59,8 @@ the Navigation API cannot be fully controlled from a web app.
 The script editor has a **New category** action beside the Category picker.
 It creates and selects the category without leaving the script form. Tags use
 a plain comma-separated input that is always visible; subcategories are gone.
+Categories can be renamed, archived, or deleted. Deleting a category moves its
+scripts to No category and keeps their usage history.
 
 To record a use, choose one or more fans and the script you sent. The dialog
 shows the chosen script's full text (long messages expand) with a **Change**

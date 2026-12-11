@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.4.0 — 2026-12-11
+
+- Added a shared back-to-top button for long lists. It appears at the bottom
+  right once a scrollable list is scrolled down, and works in both the script
+  list and the main page scroll (Quick Copy and other pages).
+
 ## 2.3.0 — 2026-12-11
 
 - Category manager now has a Delete action beside Archive. Deleting a category

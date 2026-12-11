@@ -75,7 +75,9 @@ Scripts and sales flow steps now show one plain script text, a simple optional
 instruction, and a short `Copy` action. Flow steps do not open the script editor.
 The Scripts list and single-script detail view use compact spacing; full script
 text stays visible. Category headings in the Scripts list stay pinned while its
-list scrolls.
+list scrolls. Long lists show a back-to-top button at the bottom right once
+scrolled down; the same control appears on other scrolling pages such as Quick
+Copy.
 The sidebar order is Quick Copy, Scripts, Flows, Fans, Settings. Use the theme
 button in the sidebar to switch between light and dark mode; the preference is
 saved in this browser.

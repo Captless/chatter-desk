@@ -1,5 +1,6 @@
-import type { ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
 import { cx } from "../../lib/cx";
+import { ScrollTopButton } from "../ui/ScrollTopButton";
 import styles from "./SplitWorkspace.module.css";
 
 type SplitWorkspaceProps = {
@@ -19,11 +20,15 @@ export function SplitWorkspace({
   detail,
   className,
 }: SplitWorkspaceProps) {
+  const listBodyRef = useRef<HTMLDivElement>(null);
   return (
     <div className={cx(styles.workspace, className)}>
       <section className={styles.listPane} aria-label="List">
         <div className={styles.listHead}>{listHeader}</div>
-        <div className={styles.listBody}>{list}</div>
+        <div className={styles.listBody} ref={listBodyRef}>
+          {list}
+        </div>
+        <ScrollTopButton targetRef={listBodyRef} />
       </section>
       <section className={styles.detailPane} aria-label="Details">
         {detail}

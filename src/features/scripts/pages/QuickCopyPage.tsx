@@ -1,4 +1,12 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type KeyboardEvent,
+} from "react";
 import { Check, Copy, Star } from "lucide-react";
 import { COPY_SUCCESS_MESSAGE, copyText } from "../../../lib/clipboard";
 import { userMessage } from "../../../lib/errors";
@@ -32,9 +40,30 @@ function filterValue(filter: QuickFilter): string {
 export function QuickCopyPage() {
   const toast = useToast();
   const inputRef = useRef<HTMLInputElement>(null);
+  const pageRef = useRef<HTMLDivElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<QuickFilter>("all");
   const [copiedId, setCopiedId] = useState<string | null>(null);
+
+  // Keeps category headings directly below the sticky search bar even when
+  // the controls wrap on narrow screens.
+  useLayoutEffect(() => {
+    const page = pageRef.current;
+    const header = headerRef.current;
+    if (!page || !header) return;
+
+    const sync = () => {
+      const height = header.getBoundingClientRect().height;
+      if (height > 0) page.style.setProperty("--sticky-header-height", `${height}px`);
+    };
+    sync();
+
+    if (typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(sync);
+    observer.observe(header);
+    return () => observer.disconnect();
+  }, []);
 
   const categories = useCategories();
   const categoryId = isCategoryFilter(filter) ? filter.slice("category:".length) : null;
@@ -104,8 +133,8 @@ export function QuickCopyPage() {
   }
 
   return (
-    <div className={styles.page}>
-      <header className={styles.header}>
+    <div className={styles.page} ref={pageRef}>
+      <header className={styles.header} ref={headerRef}>
         <div className={styles.headerTop}>
           <h1 className={styles.title}>Quick Copy</h1>
         </div>

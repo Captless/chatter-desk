@@ -38,8 +38,9 @@ snapped beside Infloww, then:
 - Type to filter scripts (search covers text, tags, and category).
 - Choose a filter from the Category dropdown to show Favorites, a category, or
   uncategorized scripts.
-- Scripts are grouped under small category headings; each row shows tags and
-  favorite state without numbering.
+- Scripts are grouped under small category headings that stay visible while
+  scrolling, just below the sticky search bar. Each row shows tags and favorite
+  state without numbering.
 - Press <kbd>Enter</kbd> to copy the first result.
 - Click any row to copy that message. Rows show the full script text. Copying
   always confirms with the same "Message copied to clipboard." toast in every
@@ -71,7 +72,8 @@ choosing it.
 Scripts and sales flow steps now show one plain script text, a simple optional
 instruction, and a short `Copy` action. Flow steps do not open the script editor.
 The Scripts list and single-script detail view use compact spacing; full script
-text stays visible.
+text stays visible. Category headings in the Scripts list stay pinned while its
+list scrolls.
 The sidebar order is Quick Copy, Scripts, Flows, Fans, Settings. Use the theme
 button in the sidebar to switch between light and dark mode; the preference is
 saved in this browser.

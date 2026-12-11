@@ -9,10 +9,15 @@
 }
 
 .groupTitle {
+  position: sticky;
+  top: 0;
+  z-index: 1;
   display: flex;
   align-items: center;
   gap: 8px;
   margin: 0;
+  padding: 4px 0;
+  background: var(--color-surface);
   color: var(--color-text-subtle);
   font-size: var(--text-xs);
   font-weight: var(--weight-semibold);

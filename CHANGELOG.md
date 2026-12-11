@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.2.0 — 2026-12-11
+
+- Category headings now stay visible while scrolling the Quick Copy and
+  Scripts lists. In Quick Copy they sit directly below the sticky search bar,
+  including when its controls wrap on narrow screens.
+
 ## 2.1.0 — 2026-12-11
 
 - Hovering a script in the Record usage picker now shows the full text in a

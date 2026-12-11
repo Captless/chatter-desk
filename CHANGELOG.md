@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.7.0 — 2026-12-11
+- Moved the pinned Add script button to the far right of the Scripts toolbar.
+- Removed the X Clear button from the Scripts and Fans toolbars; use the
+  category dropdown or the search field's own clear control instead.
+- Adding a script inside a category filter now reuses the existing highlight
+  and scroll-into-view behavior in that category view, and keeps the filter.
+
 ## 2.6.1 — 2026-12-11
 - Fixed the Add script button rendering stray `\n` text by moving it into the
   sticky search toolbar, where it stays reachable while scrolling.

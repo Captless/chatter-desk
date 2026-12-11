@@ -36,6 +36,10 @@
   color: var(--color-text);
 }
 
+.createButton {
+  margin-left: auto;
+}
+
 .listView {
   display: grid;
   gap: 8px;

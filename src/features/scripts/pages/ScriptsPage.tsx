@@ -67,7 +67,6 @@ export function ScriptsPage() {
   const categoryId = categoryFilter && categoryFilter.length > 0 ? categoryFilter : null;
   const showArchived = searchParams.get("archived") === "1";
   const favoritesOnly = searchParams.get("favorites") === "1";
-  const hasFilters = Boolean(query || categoryId || showArchived || favoritesOnly);
 
   const library = useScriptLibrary(query, categoryId, favoritesOnly, showArchived);
   const categories = useCategories() ?? [];
@@ -133,7 +132,7 @@ export function ScriptsPage() {
         compact
         icon={SearchX}
         title="No archived scripts match"
-        description="Try different words, another category, or clear the filters."
+        description="Try different words, another category, or use the category dropdown."
         action={
           <Button size="sm" onClick={clearFilters}>
             <X size={14} aria-hidden />
@@ -172,7 +171,7 @@ export function ScriptsPage() {
         compact
         icon={SearchX}
         title="No matching scripts"
-        description="Try different words, another category, or clear the filters."
+        description="Try different words, another category, or use the category dropdown."
         action={
           <Button size="sm" onClick={clearFilters}>
             <X size={14} aria-hidden />
@@ -219,16 +218,10 @@ export function ScriptsPage() {
           ))}
         </Select>
         <ArchiveToggle active={showArchived} onClick={() => updateFilter("archived", showArchived ? null : "1")} />
-        <Button variant="primary" onClick={openCreate}>
+        <Button className={styles.createButton} variant="primary" onClick={openCreate}>
           <Plus size={14} aria-hidden />
           Add script
         </Button>
-        {hasFilters && (
-          <Button variant="ghost" onClick={clearFilters}>
-            <X size={14} aria-hidden />
-            Clear
-          </Button>
-        )}
       </div>
 
       {scriptId ? (
@@ -247,6 +240,7 @@ export function ScriptsPage() {
           isLoading={library.isLoading}
           query={query}
           showArchived={showArchived}
+          highlightId={highlightId}
         />
       ) : (
         <div className={styles.listView}>

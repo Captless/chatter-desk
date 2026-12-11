@@ -116,12 +116,6 @@ export function FansPage() {
           value={query}
           onValueChange={(value) => updateFilter("q", value)}
         />
-        {query && (
-          <Button variant="ghost" onClick={() => updateFilter("q", null)}>
-            <X size={14} aria-hidden />
-            Clear
-          </Button>
-        )}
         <ArchiveToggle active={showArchived} onClick={() => updateFilter("archived", showArchived ? null : "1")} />
       </div>
 

@@ -17,6 +17,7 @@ type CategoryOverviewProps = {
   isLoading: boolean;
   query: string;
   showArchived: boolean;
+  highlightId?: string | null;
 };
 
 type DropTarget = {
@@ -31,6 +32,7 @@ export function CategoryOverview({
   isLoading,
   query,
   showArchived,
+  highlightId = null,
 }: CategoryOverviewProps) {
   const toast = useToast();
   const [editingOrder, setEditingOrder] = useState(false);
@@ -177,6 +179,7 @@ export function CategoryOverview({
               category={item.category}
               editingOrder={orderEditing}
               draggable={orderEditing && !savingOrder}
+              highlighted={highlightId === item.script.id}
               isDragging={item.script.id === draggedId}
               dropEdge={
                 dropTarget?.id === item.script.id

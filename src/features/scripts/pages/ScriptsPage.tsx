@@ -257,7 +257,7 @@ export function ScriptsPage() {
               {favoritesOnly && <Badge variant="accent">Favorites</Badge>}
               {showArchived && <Badge variant="outline">Archive view</Badge>}
             </div>
-          )}
+          )}\n          <Button variant="primary" onClick={openCreate}>\n            <Plus size={14} aria-hidden />\n            Add script\n          </Button>\n          
           <ScriptList
             items={library.items}
             isLoading={library.isLoading}

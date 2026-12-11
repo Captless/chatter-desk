@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.5.2 — 2026-12-11
+
+- Removed the raised background highlight from Scripts category headings, so
+  they match the flat headings in Quick Copy while staying opaque when pinned.
+
 ## 2.5.1 — 2026-12-11
 
 - Fixed Scripts category headings so they stay directly below the sticky search

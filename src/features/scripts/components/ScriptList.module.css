@@ -17,7 +17,7 @@
   gap: 8px;
   margin: 0;
   padding: 4px 0;
-  background: var(--color-surface);
+  background: var(--color-bg);
   color: var(--color-text-subtle);
   font-size: var(--text-xs);
   font-weight: var(--weight-semibold);

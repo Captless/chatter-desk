@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.5.0 — 2026-12-11
+
+- The Scripts search/filter toolbar now stays pinned at the top while the page
+  scrolls, like Quick Copy. The page title and the Categories/Add script actions
+  scroll away normally.
+
 ## 2.4.0 — 2026-12-11
 
 - Added a shared back-to-top button for long lists. It appears at the bottom

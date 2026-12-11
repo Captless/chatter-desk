@@ -56,6 +56,9 @@ On fine-pointer devices, horizontal overscroll is contained for mouse and
 trackpad gestures; touch devices keep native scroll behavior. Browsers without
 the Navigation API cannot be fully controlled from a web app.
 
+In Scripts, the search and filter toolbar stays pinned while the page scrolls;
+the page title and action buttons scroll away.
+
 The script editor has a **New category** action beside the Category picker.
 It creates and selects the category without leaving the script form. Tags use
 a plain comma-separated input that is always visible; subcategories are gone.

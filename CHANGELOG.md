@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.5.1 — 2026-12-11
+
+- Fixed Scripts category headings so they stay directly below the sticky search
+  bar while scrolling, including when the toolbar controls wrap on narrow
+  screens.
+
 ## 2.5.0 — 2026-12-11
 
 - The Scripts search/filter toolbar now stays pinned at the top while the page

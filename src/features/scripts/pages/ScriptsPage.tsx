@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useLocation, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { Archive, ArrowLeft, FileText, Plus, SearchX, Star, Tag, X } from "lucide-react";
 import type { Script } from "../../../lib/db/schema";
@@ -35,6 +35,27 @@ export function ScriptsPage() {
   const [editorTarget, setEditorTarget] = useState<EditorTarget | null>(null);
   const [categoryManagerOpen, setCategoryManagerOpen] = useState(false);
   const [highlightId, setHighlightId] = useState<string | null>(null);
+  const pageRef = useRef<HTMLDivElement>(null);
+  const toolbarRef = useRef<HTMLDivElement>(null);
+
+  // Keeps category headings directly below the sticky toolbar even when
+  // the controls wrap on narrow screens.
+  useLayoutEffect(() => {
+    const page = pageRef.current;
+    const toolbar = toolbarRef.current;
+    if (!page || !toolbar) return;
+
+    const sync = () => {
+      const height = toolbar.getBoundingClientRect().height;
+      if (height > 0) page.style.setProperty("--sticky-header-height", `${height}px`);
+    };
+    sync();
+
+    if (typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(sync);
+    observer.observe(toolbar);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     if (!highlightId) return;
@@ -167,7 +188,7 @@ export function ScriptsPage() {
     : pluralize(library.items.length, "script");
 
   return (
-    <div className={styles.page}>
+    <div className={styles.page} ref={pageRef}>
       <PageHeader
         title="Scripts"
         description="Find a message, copy it, and record what you sent."
@@ -185,7 +206,7 @@ export function ScriptsPage() {
         }
       />
 
-      <div className={styles.toolbar}>
+      <div className={styles.toolbar} ref={toolbarRef}>
         <SearchField
           className={styles.search}
           label="Search scripts"

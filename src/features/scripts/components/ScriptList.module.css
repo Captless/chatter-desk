@@ -10,7 +10,7 @@
 
 .groupTitle {
   position: sticky;
-  top: 0;
+  top: var(--sticky-header-height, 0px);
   z-index: 1;
   display: flex;
   align-items: center;

@@ -66,14 +66,6 @@
   flex-shrink: 0;
 }
 
-.count {
-  color: var(--color-text-subtle);
-  font-size: var(--text-xs);
-  font-weight: var(--weight-semibold);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-
 .status {
   padding: 24px 8px;
   color: var(--color-text-muted);

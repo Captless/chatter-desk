@@ -2,7 +2,6 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useLocation, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { Archive, ArrowLeft, FileText, Plus, SearchX, Star, Tag, X } from "lucide-react";
 import type { Script } from "../../../lib/db/schema";
-import { pluralize } from "../../../lib/text";
 import { Badge } from "../../../components/ui/Badge";
 import { Button } from "../../../components/ui/Button";
 import { ArchiveToggle } from "../../../components/ui/ArchiveControls";
@@ -183,10 +182,6 @@ export function ScriptsPage() {
       />
     );
 
-  const listLabel = hasFilters
-    ? pluralize(library.items.length, "match", "matches")
-    : pluralize(library.items.length, "script");
-
   return (
     <div className={styles.page} ref={pageRef}>
       <PageHeader
@@ -257,11 +252,12 @@ export function ScriptsPage() {
         />
       ) : (
         <div className={styles.listView}>
-          <div className={styles.listHeader}>
-            <span>{library.isLoading ? "Loading…" : listLabel}</span>
-            {favoritesOnly && <Badge variant="accent">Favorites</Badge>}
-            {showArchived && <Badge variant="outline">Archive view</Badge>}
-          </div>
+          {(favoritesOnly || showArchived) && (
+            <div className={styles.listHeader}>
+              {favoritesOnly && <Badge variant="accent">Favorites</Badge>}
+              {showArchived && <Badge variant="outline">Archive view</Badge>}
+            </div>
+          )}
           <ScriptList
             items={library.items}
             isLoading={library.isLoading}

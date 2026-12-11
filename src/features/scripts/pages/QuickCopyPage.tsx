@@ -119,12 +119,6 @@ export function QuickCopyPage() {
     return () => window.clearTimeout(timer);
   }, [copiedId]);
 
-  const listLabel = useMemo(() => {
-    if (library.isLoading) return "Loading…";
-    const count = items.length;
-    return count === 1 ? "1 script" : `${count} scripts`;
-  }, [library.isLoading, items.length]);
-
   function onSearchKeyDown(event: KeyboardEvent<HTMLInputElement>) {
     if (event.key === "Enter" && firstScript) {
       event.preventDefault();
@@ -167,8 +161,6 @@ export function QuickCopyPage() {
           </Select>
         </div>
       </header>
-
-      <div className={styles.count}>{listLabel}</div>
 
       {library.isLoading ? (
         <p className={styles.status}>Loading scripts…</p>

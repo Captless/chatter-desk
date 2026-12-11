@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.5.4 — 2026-12-11
+
+- Removed the total script count label from Quick Copy, matching Scripts.
+
+## 2.5.3 — 2026-12-11
+
+- Removed the total script count label from the Scripts list. The Favorites and
+  Archive view badges remain when those filters are active.
+
 ## 2.5.2 — 2026-12-11
 
 - Removed the raised background highlight from Scripts category headings, so

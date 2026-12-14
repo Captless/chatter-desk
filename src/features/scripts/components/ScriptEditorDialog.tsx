@@ -8,6 +8,7 @@ import { ConfirmDialog } from "../../../components/ui/ConfirmDialog";
 import { Dialog } from "../../../components/ui/Dialog";
 import { Field } from "../../../components/ui/Field";
 import fieldStyles from "../../../components/ui/Field.module.css";
+import { FormError } from "../../../components/ui/FormError";
 import { Input } from "../../../components/ui/Input";
 import { Select } from "../../../components/ui/Select";
 import { Textarea } from "../../../components/ui/Textarea";
@@ -323,11 +324,7 @@ export function ScriptEditorDialog({
             </div>
           )}
 
-          {categoryError && (
-            <p className={styles.formError} role="alert">
-              {categoryError}
-            </p>
-          )}
+          {categoryError && <FormError>{categoryError}</FormError>}
 
           <Field
             label="Tags"
@@ -340,11 +337,7 @@ export function ScriptEditorDialog({
             />
           </Field>
 
-          {formError && (
-            <p className={styles.formError} role="alert">
-              {formError}
-            </p>
-          )}
+          {formError && <FormError>{formError}</FormError>}
         </form>
       </Dialog>
 

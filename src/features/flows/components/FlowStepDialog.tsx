@@ -6,6 +6,7 @@ import { Button } from "../../../components/ui/Button";
 import { ConfirmDialog } from "../../../components/ui/ConfirmDialog";
 import { Dialog } from "../../../components/ui/Dialog";
 import { Field } from "../../../components/ui/Field";
+import { FormError } from "../../../components/ui/FormError";
 import { Input } from "../../../components/ui/Input";
 import { useToast } from "../../../components/ui/toast-context";
 import { useDiscardConfirm } from "../../../components/ui/useDiscardConfirm";
@@ -123,11 +124,7 @@ export function FlowStepDialog({ flowId, row, onClose }: FlowStepDialogProps) {
             />
           </Field>
 
-          {formError && (
-            <p className={styles.formError} role="alert">
-              {formError}
-            </p>
-          )}
+          {formError && <FormError>{formError}</FormError>}
         </form>
       </Dialog>
 

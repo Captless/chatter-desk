@@ -3,18 +3,6 @@
   gap: var(--space-4);
 }
 
-.twoColumn {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--space-3);
-}
-
-@media (max-width: 520px) {
-  .twoColumn {
-    grid-template-columns: 1fr;
-  }
-}
-
 .textBox {
   display: grid;
   border: 1px solid var(--color-border-strong);
@@ -27,7 +15,7 @@
 
 .textBox:focus-within {
   border-color: var(--color-focus);
-  box-shadow: 0 0 0 3px var(--color-accent-soft);
+  box-shadow: var(--ring-accent);
 }
 
 .textBoxInvalid {
@@ -36,7 +24,7 @@
 
 .textBoxInvalid:focus-within {
   border-color: var(--color-danger);
-  box-shadow: 0 0 0 3px var(--color-danger-soft);
+  box-shadow: var(--ring-danger);
 }
 
 .textBoxArea {
@@ -66,63 +54,10 @@
   color: var(--color-text);
 }
 
-.moreOptions {
-  display: grid;
-  gap: var(--space-3);
-  padding-top: 2px;
-}
-
 .newCategoryRow {
   display: flex;
   align-items: center;
   gap: 6px;
-}
-
-.checkRow {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  font-size: var(--text-sm);
-  color: var(--color-text-muted);
-  cursor: pointer;
-}
-
-.checkRow input {
-  width: 15px;
-  height: 15px;
-  margin: 2px 0 0;
-  accent-color: var(--color-accent);
-  cursor: pointer;
-}
-
-.preview {
-  display: grid;
-  gap: 3px;
-  font-family: var(--font-script);
-  padding: 8px 10px;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
-  background: var(--color-surface-sunken);
-  font-size: var(--text-sm);
-  line-height: var(--leading-normal);
-  color: var(--color-text-muted);
-}
-
-.previewLabel {
-  font-size: 10.5px;
-  font-weight: var(--weight-semibold);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--color-text-subtle);
-}
-
-.formError {
-  padding: 8px 10px;
-  border: 1px solid var(--color-danger);
-  border-radius: var(--radius-sm);
-  background: var(--color-danger-soft);
-  color: var(--color-danger);
-  font-size: var(--text-sm);
 }
 
 .footerNote {

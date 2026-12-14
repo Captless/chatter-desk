@@ -6,6 +6,7 @@ import { Button } from "../../../components/ui/Button";
 import { ConfirmDialog } from "../../../components/ui/ConfirmDialog";
 import { Dialog } from "../../../components/ui/Dialog";
 import { Field } from "../../../components/ui/Field";
+import { FormError } from "../../../components/ui/FormError";
 import { Input } from "../../../components/ui/Input";
 import { Textarea } from "../../../components/ui/Textarea";
 import { useToast } from "../../../components/ui/toast-context";
@@ -123,11 +124,7 @@ export function FlowEditorDialog({ flow, onClose, onSaved }: FlowEditorDialogPro
             />
           </Field>
 
-          {formError && (
-            <p className={styles.formError} role="alert">
-              {formError}
-            </p>
-          )}
+          {formError && <FormError>{formError}</FormError>}
         </form>
       </Dialog>
 

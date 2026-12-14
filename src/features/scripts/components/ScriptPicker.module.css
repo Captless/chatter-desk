@@ -44,13 +44,6 @@
   cursor: not-allowed;
 }
 
-.badges {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  flex-shrink: 0;
-}
-
 .resultText {
   min-width: 0;
   overflow: hidden;

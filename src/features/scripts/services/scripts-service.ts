@@ -45,10 +45,6 @@ async function nextScriptSortOrder(categoryId: string | null): Promise<number> {
   );
 }
 
-export function validateScriptInput(input: ScriptInput): ScriptInput {
-  return parseOrThrow(scriptInputSchema, input);
-}
-
 export async function createScript(input: ScriptInput): Promise<Script> {
   const parsed = parseOrThrow(scriptInputSchema, input);
 

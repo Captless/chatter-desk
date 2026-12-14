@@ -1,4 +1,4 @@
-import { Archive, ArchiveRestore } from "lucide-react";
+import { Archive } from "lucide-react";
 import { Button } from "./Button";
 import { cx } from "../../lib/cx";
 import styles from "./ArchiveControls.module.css";
@@ -24,25 +24,6 @@ export function ArchiveToggle({
     >
       <Archive size={14} aria-hidden />
       {label}
-    </Button>
-  );
-}
-
-type ArchiveActionProps = {
-  archived: boolean;
-  onClick: () => void;
-  name: string;
-};
-
-export function ArchiveAction({
-  archived,
-  onClick,
-  name,
-}: ArchiveActionProps) {
-  return (
-    <Button size="sm" variant="ghost" aria-label={`${archived ? "Restore" : "Archive"} ${name}`} onClick={onClick} className={styles.action}>
-      {archived ? <ArchiveRestore size={14} aria-hidden /> : <Archive size={14} aria-hidden />}
-      {archived ? "Restore" : "Archive"}
     </Button>
   );
 }

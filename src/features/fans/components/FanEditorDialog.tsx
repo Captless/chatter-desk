@@ -7,6 +7,7 @@ import { Button } from "../../../components/ui/Button";
 import { ConfirmDialog } from "../../../components/ui/ConfirmDialog";
 import { Dialog } from "../../../components/ui/Dialog";
 import { Field } from "../../../components/ui/Field";
+import { FormError } from "../../../components/ui/FormError";
 import { Input } from "../../../components/ui/Input";
 import { Textarea } from "../../../components/ui/Textarea";
 import { useToast } from "../../../components/ui/toast-context";
@@ -140,11 +141,7 @@ export function FanEditorDialog({ fan, onClose, onSaved }: FanEditorDialogProps)
             />
           </Field>
 
-          {formError && (
-            <p className={formStyles.formError} role="alert">
-              {formError}
-            </p>
-          )}
+          {formError && <FormError>{formError}</FormError>}
         </form>
       </Dialog>
 

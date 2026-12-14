@@ -1,6 +1,10 @@
 # Chatter Desk --- Complete Implementation Plan
 
-**Document status:** Authoritative greenfield build specification\
+> **Status:** Superseded. This is the original greenfield build plan. Current
+> behavior is documented in [README.md](../README.md) and
+> [CHANGELOG.md](../CHANGELOG.md).
+
+**Document status:** Historical greenfield build specification\
 **Initial target:** Desktop-first local web application\
 **Implementation approach:** Build in verified phases; do not generate
 the whole application in one uncontrolled pass.

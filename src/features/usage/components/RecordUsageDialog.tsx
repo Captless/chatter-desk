@@ -9,6 +9,7 @@ import { Badge } from "../../../components/ui/Badge";
 import { Button } from "../../../components/ui/Button";
 import { ConfirmDialog } from "../../../components/ui/ConfirmDialog";
 import { Dialog } from "../../../components/ui/Dialog";
+import { FormError } from "../../../components/ui/FormError";
 import { IconButton } from "../../../components/ui/IconButton";
 import { SearchField } from "../../../components/ui/SearchField";
 import { useToast } from "../../../components/ui/toast-context";
@@ -237,11 +238,7 @@ export function RecordUsageDialog({ preset, onClose }: RecordUsageDialogProps) {
             </p>
           )}
 
-          {formError && (
-            <p className={styles.formError} role="alert">
-              {formError}
-            </p>
-          )}
+          {formError && <FormError>{formError}</FormError>}
         </form>
       </Dialog>
 

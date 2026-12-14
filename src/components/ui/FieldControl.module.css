@@ -21,7 +21,7 @@
 .control:focus {
   outline: none;
   border-color: var(--color-focus);
-  box-shadow: 0 0 0 3px var(--color-accent-soft);
+  box-shadow: var(--ring-accent);
 }
 
 .control:disabled {
@@ -36,7 +36,7 @@
 
 .invalid:focus {
   border-color: var(--color-danger);
-  box-shadow: 0 0 0 3px var(--color-danger-soft);
+  box-shadow: var(--ring-danger);
 }
 
 .input {

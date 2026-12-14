@@ -26,16 +26,6 @@
   width: 180px;
 }
 
-.toggle {
-  flex-shrink: 0;
-}
-
-.toggleActive {
-  border-color: var(--color-border-strong);
-  background: var(--color-surface-sunken);
-  color: var(--color-text);
-}
-
 .createButton {
   margin-left: auto;
 }

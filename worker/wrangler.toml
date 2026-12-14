@@ -1,0 +1,15 @@
+name = "chatter-transfer"
+main = "src/index.ts"
+compatibility_date = "2026-12-14"
+
+[vars]
+# Comma-separated browser origins allowed to call the transfer API.
+ALLOWED_ORIGINS = "http://localhost:5173"
+
+[[durable_objects.bindings]]
+name = "TRANSFER_ROOM"
+class_name = "TransferRoom"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["TransferRoom"]

@@ -143,6 +143,7 @@
 
 .text {
   display: block;
+  font-family: var(--font-script);
   color: var(--color-text);
   font-size: var(--text-md);
   font-weight: var(--weight-medium);

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.7.1 — 2026-12-11
+- Script text now uses Arial in every place it appears: script cards, detail,
+  Quick Copy rows, editor preview, history, picker, and usage records.
+
 ## 2.7.0 — 2026-12-11
 - Moved the pinned Add script button to the far right of the Scripts toolbar.
 - Removed the X Clear button from the Scripts and Fans toolbars; use the

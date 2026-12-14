@@ -47,6 +47,7 @@
 
 .scriptText {
   padding: 10px 12px 12px;
+  font-family: var(--font-script);
   font-size: 14px;
   line-height: var(--leading-relaxed);
   white-space: pre-wrap;

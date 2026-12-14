@@ -1,9 +1,3 @@
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
 .codeRow {
   display: flex;
   align-items: center;
@@ -37,10 +31,6 @@
 }
 
 @media (max-width: 640px) {
-  .actions button {
-    flex: 1 1 100%;
-  }
-
   .code {
     width: 100%;
     text-align: center;

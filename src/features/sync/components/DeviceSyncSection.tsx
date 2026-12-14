@@ -12,8 +12,8 @@ import { Button } from "../../../components/ui/Button";
 import { ConfirmDialog } from "../../../components/ui/ConfirmDialog";
 import { FormError } from "../../../components/ui/FormError";
 import { useToast } from "../../../components/ui/toast-context";
+import { SettingsSection } from "../../settings/components/SettingsSection";
 import { downloadBackup, exportBackup } from "../../settings/services/backup-service";
-import pageStyles from "../../settings/pages/SettingsPage.module.css";
 import {
   disconnectSync,
   getSyncSession,
@@ -28,7 +28,7 @@ import styles from "./DeviceSync.module.css";
 import { SyncReceiveDialog } from "./SyncReceiveDialog";
 import { SyncSendDialog } from "./SyncSendDialog";
 
-export function DeviceSyncCard() {
+export function DeviceSyncSection() {
   const toast = useToast();
   const session = useLiveQuery(() => getSyncSession(), []);
   const configured = isSyncConfigured();
@@ -92,74 +92,68 @@ export function DeviceSyncCard() {
     }
   }
 
+  const actions = enabled ? (
+    <>
+      <Button
+        variant="primary"
+        onClick={() => void handleSyncNow()}
+        loading={busy}
+        disabled={!configured}
+      >
+        <RefreshCw size={14} aria-hidden />
+        Sync now
+      </Button>
+      <Button onClick={() => setSendOpen(true)} disabled={!configured}>
+        <Smartphone size={14} aria-hidden />
+        Add device
+      </Button>
+      <Button onClick={() => setDisconnectOpen(true)} disabled={busy}>
+        <Link2Off size={14} aria-hidden />
+        Disconnect
+      </Button>
+    </>
+  ) : (
+    <>
+      <Button
+        variant="primary"
+        onClick={() => setSendOpen(true)}
+        disabled={!configured}
+      >
+        <Smartphone size={14} aria-hidden />
+        Create sync code
+      </Button>
+      <Button onClick={() => setReceiveOpen(true)} disabled={!configured}>
+        <ArrowDownToLine size={14} aria-hidden />
+        Enter code
+      </Button>
+    </>
+  );
+
   return (
     <>
-      <section className={pageStyles.card} aria-labelledby="sync-heading">
-        <div className={pageStyles.cardIcon} aria-hidden>
-          <RefreshCw size={18} />
-        </div>
-        <div className={pageStyles.cardBody}>
-          <h2 id="sync-heading" className={pageStyles.cardTitle}>
-            Device sync
-          </h2>
-          <p className={pageStyles.cardText}>
-            {enabled
-              ? "Auto sync is on. Changes move both ways while the app is open."
-              : "Pair two devices once and keep their libraries in step automatically."}
+      <SettingsSection
+        title="Device sync"
+        description={
+          enabled
+            ? "Auto sync is on. Changes move both ways while the app is open."
+            : "Pair two devices once and keep their libraries in step automatically."
+        }
+        actions={actions}
+      >
+        {enabled && (
+          <p className={styles.meta}>
+            {session?.lastSyncAt
+              ? `Last synced ${formatDateTime(session.lastSyncAt)}.`
+              : "Waiting for the first sync…"}
           </p>
-          {enabled && (
-            <p className={styles.meta}>
-              {session?.lastSyncAt
-                ? `Last synced ${formatDateTime(session.lastSyncAt)}.`
-                : "Waiting for the first sync…"}
-            </p>
-          )}
-          <div className={styles.actions}>
-            {enabled ? (
-              <>
-                <Button
-                  variant="primary"
-                  onClick={() => void handleSyncNow()}
-                  loading={busy}
-                  disabled={!configured}
-                >
-                  <RefreshCw size={14} aria-hidden />
-                  Sync now
-                </Button>
-                <Button onClick={() => setSendOpen(true)} disabled={!configured}>
-                  <Smartphone size={14} aria-hidden />
-                  Add device
-                </Button>
-                <Button onClick={() => setDisconnectOpen(true)} disabled={busy}>
-                  <Link2Off size={14} aria-hidden />
-                  Disconnect
-                </Button>
-              </>
-            ) : (
-              <>
-                <Button
-                  variant="primary"
-                  onClick={() => setSendOpen(true)}
-                  disabled={!configured}
-                >
-                  <Smartphone size={14} aria-hidden />
-                  Create sync code
-                </Button>
-                <Button onClick={() => setReceiveOpen(true)} disabled={!configured}>
-                  <ArrowDownToLine size={14} aria-hidden />
-                  Enter code
-                </Button>
-              </>
-            )}
-          </div>
-          {!configured && (
-            <p className={styles.meta}>
-              Sync service is not configured for this deployment.
-            </p>
-          )}
-          {error && <FormError>{error}</FormError>}
-        </div>
-      </section>
+        )}
+        {!configured && (
+          <p className={styles.meta}>
+            Sync service is not configured for this deployment.
+          </p>
+        )}
+        {error && <FormError>{error}</FormError>}
+      </SettingsSection>
 
       <SyncSendDialog open={sendOpen} onClose={() => setSendOpen(false)} />
 

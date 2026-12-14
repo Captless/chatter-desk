@@ -7,7 +7,8 @@ import { Button } from "../../../components/ui/Button";
 import { ConfirmDialog } from "../../../components/ui/ConfirmDialog";
 import { PageHeader } from "../../../components/layout/PageHeader";
 import { useToast } from "../../../components/ui/toast-context";
-import { DeviceSyncCard } from "../../sync/components/DeviceSyncCard";
+import { DeviceSyncSection } from "../../sync/components/DeviceSyncSection";
+import { SettingsSection } from "../components/SettingsSection";
 import {
   BACKUP_TABLES,
   backupRowCount,
@@ -80,7 +81,7 @@ export function SettingsPage() {
     <div className={styles.page}>
       <PageHeader
         title="Settings"
-        description="Keep a copy of your local library, or sync it across your devices."
+        description="Back up, restore, and sync this library."
       />
 
       {error && (
@@ -89,78 +90,74 @@ export function SettingsPage() {
         </p>
       )}
 
-      <section className={styles.card} aria-labelledby="export-heading">
-        <div className={styles.cardIcon} aria-hidden>
-          <Download size={18} />
-        </div>
-        <div className={styles.cardBody}>
-          <h2 id="export-heading" className={styles.cardTitle}>
-            Export data
-          </h2>
-          <p className={styles.cardText}>
-            Download one JSON file with all scripts, categories, fans, usage history, flows,
-            and pinned emoji. Store it somewhere safe.
-          </p>
-          <Button variant="primary" onClick={() => void handleExport()} loading={busy === "export"}>
-            <Download size={14} aria-hidden />
-            Export backup
-          </Button>
-        </div>
-      </section>
+      <section className={styles.panel} aria-labelledby="library-heading">
+        <header className={styles.panelHead}>
+          <div className={styles.panelIcon} aria-hidden>
+            <HardDrive size={18} />
+          </div>
+          <div className={styles.panelHeading}>
+            <h2 id="library-heading" className={styles.panelTitle}>
+              Library data
+            </h2>
+            <p className={styles.panelText}>
+              One place for backups, device sync, and this browser’s copy.
+            </p>
+          </div>
+        </header>
 
-      <section className={styles.card} aria-labelledby="import-heading">
-        <div className={styles.cardIcon} aria-hidden>
-          <Upload size={18} />
-        </div>
-        <div className={styles.cardBody}>
-          <h2 id="import-heading" className={styles.cardTitle}>
-            Import data
-          </h2>
-          <p className={styles.cardText}>
-            Restore a backup from this app. This replaces everything currently in the
-            library, so export first if you want to keep the current version.
-          </p>
+        <SettingsSection
+          title="Backup & restore"
+          description="Keep a copy of everything, or restore one from this app."
+          actions={
+            <>
+              <Button
+                variant="primary"
+                onClick={() => void handleExport()}
+                loading={busy === "export"}
+              >
+                <Download size={14} aria-hidden />
+                Export backup
+              </Button>
+              <Button
+                onClick={() => fileRef.current?.click()}
+                disabled={busy !== null}
+              >
+                <Upload size={14} aria-hidden />
+                Import backup…
+              </Button>
+            </>
+          }
+        >
           <input
             ref={fileRef}
-            className={styles.fileInput}
             type="file"
             accept="application/json,.json"
             aria-label="Choose a backup file"
             onChange={(event) => void handleFile(event)}
             disabled={busy !== null}
+            hidden
           />
           {pending && (
-            <p className={styles.pending}>
-              Ready to restore {backupRowCount(pending).toLocaleString()} records exported{" "}
-              {new Date(pending.exportedAt).toLocaleString()}.
+            <p className={styles.pending} aria-live="polite">
+              Ready to restore {backupRowCount(pending).toLocaleString()} records
+              exported {new Date(pending.exportedAt).toLocaleString()}.
             </p>
           )}
-        </div>
-      </section>
+        </SettingsSection>
 
-      <DeviceSyncCard />
+        <DeviceSyncSection />
 
-      <section className={styles.card} aria-labelledby="storage-heading">
-        <div className={styles.cardIcon} aria-hidden>
-          <HardDrive size={18} />
-        </div>
-        <div className={styles.cardBody}>
-          <h2 id="storage-heading" className={styles.cardTitle}>
-            Local storage
-          </h2>
-          <p className={styles.cardText}>
-            Data lives in this browser. Device sync encrypts changes through your sync
-            room while the app is open. Clearing site data or changing browser profiles
-            starts an empty library. Browsers cannot silently save files, so exports are
-            manual downloads.
-          </p>
+        <SettingsSection
+          title="This device"
+          description="Data lives in this browser. Device sync encrypts changes through your sync room while the app is open. Clearing site data or changing browser profiles starts an empty library."
+        >
           <p className={styles.count}>
             {currentTotal === null
               ? "Counting local records…"
               : `${currentTotal.toLocaleString()} records saved in this browser.`}
           </p>
           <p className={styles.version}>Version {packageJson.version}</p>
-        </div>
+        </SettingsSection>
       </section>
 
       <ConfirmDialog

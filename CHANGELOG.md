@@ -6,8 +6,8 @@
   is open.
 - Added sync-room Durable Objects, an encrypted operation log, per-record
   last-write-wins merging, tombstones, and a pending-change outbox.
-- Settings now shows sync status, manual sync, add-device, and disconnect
-  controls.
+- Settings now groups backups, device sync, and local storage into one Library
+  data panel, with sync status, manual sync, add-device, and disconnect controls.
 
 ## 2.8.0 — 2026-12-14
 - Added Device transfer in Settings: create a one-time 8-character code to

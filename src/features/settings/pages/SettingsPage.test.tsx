@@ -13,5 +13,13 @@ describe("SettingsPage", () => {
     );
 
     expect(screen.getByText(`Version ${packageJson.version}`)).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "Library data" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "Backup & restore" }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Device sync" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "This device" })).toBeInTheDocument();
   });
 });

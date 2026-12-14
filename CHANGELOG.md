@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.8.0 — 2026-12-14
+- Added Device transfer in Settings: create a one-time 8-character code to
+  move the whole library to another device, which replaces its local data
+  after confirmation and downloads a safety backup first.
+- Added an optional Cloudflare Worker in `worker/` for encrypted transfer
+  storage with 10-minute expiry, one-time retrieval, attempt limits, and
+  origin allowlisting.
+- The web app still works without the Worker; transfer controls stay disabled
+  until `VITE_TRANSFER_URL` is configured.
+
 ## 2.7.2 — 2026-12-14
 - Internal cleanup: removed unused code and CSS, consolidated shared form
   error styling and focus-ring tokens, and de-duplicated this changelog.

@@ -7,7 +7,7 @@ import { Button } from "../../../components/ui/Button";
 import { ConfirmDialog } from "../../../components/ui/ConfirmDialog";
 import { PageHeader } from "../../../components/layout/PageHeader";
 import { useToast } from "../../../components/ui/toast-context";
-import { DeviceTransferCard } from "../components/DeviceTransferCard";
+import { DeviceSyncCard } from "../../sync/components/DeviceSyncCard";
 import {
   BACKUP_TABLES,
   backupRowCount,
@@ -80,7 +80,7 @@ export function SettingsPage() {
     <div className={styles.page}>
       <PageHeader
         title="Settings"
-        description="Keep a copy of your local library, or move it to another device."
+        description="Keep a copy of your local library, or sync it across your devices."
       />
 
       {error && (
@@ -138,7 +138,7 @@ export function SettingsPage() {
         </div>
       </section>
 
-      <DeviceTransferCard currentTotal={currentTotal} />
+      <DeviceSyncCard />
 
       <section className={styles.card} aria-labelledby="storage-heading">
         <div className={styles.cardIcon} aria-hidden>
@@ -149,10 +149,10 @@ export function SettingsPage() {
             Local storage
           </h2>
           <p className={styles.cardText}>
-            Data lives in this browser. Device transfer briefly uploads an encrypted
-            copy until the code is used or expires. Clearing site data, changing browser
-            profiles, or moving to another device starts an empty library. Browsers
-            cannot silently save files, so exports are manual downloads.
+            Data lives in this browser. Device sync encrypts changes through your sync
+            room while the app is open. Clearing site data or changing browser profiles
+            starts an empty library. Browsers cannot silently save files, so exports are
+            manual downloads.
           </p>
           <p className={styles.count}>
             {currentTotal === null

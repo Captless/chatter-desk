@@ -6,24 +6,18 @@ import { FormError } from "../../../components/ui/FormError";
 import { useToast } from "../../../components/ui/toast-context";
 import { copyText } from "../../../lib/clipboard";
 import { userMessage } from "../../../lib/errors";
-import { exportBackup } from "../services/backup-service";
-import { formatTransferCode } from "../services/transfer-crypto";
-import { createTransfer, deleteTransfer } from "../services/transfer-service";
-import styles from "./DeviceTransfer.module.css";
+import { formatSyncCode } from "../services/sync-crypto";
+import { createPairingCode } from "../services/sync-pairing";
+import styles from "./DeviceSync.module.css";
 
-type TransferSendDialogProps = {
+type SyncSendDialogProps = {
   open: boolean;
   onClose: () => void;
-  currentTotal: number | null;
 };
 
 type Phase = "idle" | "creating" | "code";
 
-export function TransferSendDialog({
-  open,
-  onClose,
-  currentTotal,
-}: TransferSendDialogProps) {
+export function SyncSendDialog({ open, onClose }: SyncSendDialogProps) {
   const toast = useToast();
   const [phase, setPhase] = useState<Phase>("idle");
   const [code, setCode] = useState<string | null>(null);
@@ -42,31 +36,7 @@ export function TransferSendDialog({
     : 0;
   const expired = expiresAt !== null && remainingMs === 0;
 
-  async function handleCreate() {
-    setError(null);
-    setPhase("creating");
-    try {
-      const backup = await exportBackup();
-      const transfer = await createTransfer(backup);
-      setCode(transfer.code);
-      setExpiresAt(transfer.expiresAt);
-      setNow(Date.now());
-      setPhase("code");
-    } catch (caught) {
-      setError(userMessage(caught, "Could not create a transfer code."));
-      setPhase("idle");
-    }
-  }
-
-  async function handleClose() {
-    if (phase === "creating") return;
-    if (code) {
-      try {
-        await deleteTransfer(code);
-      } catch {
-        // The code expires on its own if deletion fails.
-      }
-    }
+  function handleClose() {
     setPhase("idle");
     setCode(null);
     setExpiresAt(null);
@@ -74,11 +44,26 @@ export function TransferSendDialog({
     onClose();
   }
 
+  async function handleCreate() {
+    setError(null);
+    setPhase("creating");
+    try {
+      const pairing = await createPairingCode();
+      setCode(pairing.code);
+      setExpiresAt(pairing.expiresAt);
+      setNow(Date.now());
+      setPhase("code");
+    } catch (caught) {
+      setError(userMessage(caught, "Could not create a sync code."));
+      setPhase("idle");
+    }
+  }
+
   async function handleCopy() {
     if (!code) return;
     try {
-      await copyText(formatTransferCode(code));
-      toast.notify("Transfer code copied.", "success");
+      await copyText(formatSyncCode(code));
+      toast.notify("Sync code copied.", "success");
     } catch {
       toast.notify("Could not copy the code.", "error");
     }
@@ -87,21 +72,21 @@ export function TransferSendDialog({
   return (
     <Dialog
       open={open}
-      onClose={() => void handleClose()}
-      title={phase === "code" ? "Transfer code" : "Send this library"}
+      onClose={handleClose}
+      title={phase === "code" ? "Sync code" : "Pair this device"}
       description={
         phase === "code"
-          ? "Enter this code on the other device, then confirm the replacement there."
-          : "Create a one-time code that moves this library to another device."
+          ? "Enter this code on the other device. Both devices stay in sync after pairing."
+          : "Create a one-time code to add another device to this sync room."
       }
       width="sm"
       dismissible={phase !== "creating"}
       footer={
         phase === "code" ? (
           <>
-            <Button onClick={() => void handleClose()}>
+            <Button onClick={handleClose}>
               <X size={14} aria-hidden />
-              Cancel transfer
+              Done
             </Button>
             <Button variant="primary" onClick={() => void handleCopy()} disabled={expired}>
               <Copy size={14} aria-hidden />
@@ -110,7 +95,7 @@ export function TransferSendDialog({
           </>
         ) : (
           <>
-            <Button onClick={() => void handleClose()} disabled={phase === "creating"}>
+            <Button onClick={handleClose} disabled={phase === "creating"}>
               <X size={14} aria-hidden />
               Cancel
             </Button>
@@ -128,15 +113,14 @@ export function TransferSendDialog({
     >
       {phase === "idle" && (
         <p className={styles.summary}>
-          {currentTotal === null
-            ? "Your whole local library will be encrypted and uploaded."
-            : `${currentTotal.toLocaleString()} local records will be encrypted and uploaded.`}
+          The other device gets a copy of this library first, then changes flow both
+          ways automatically while the app is open.
         </p>
       )}
 
       {phase === "creating" && (
         <p className={styles.summary} role="status">
-          Encrypting and uploading your library…
+          Preparing the sync room…
         </p>
       )}
 
@@ -144,7 +128,7 @@ export function TransferSendDialog({
         <>
           <div className={styles.codeRow}>
             <p className={styles.code} aria-live="polite">
-              {formatTransferCode(code)}
+              {formatSyncCode(code)}
             </p>
           </div>
           <p className={styles.meta} aria-live="polite">
@@ -153,8 +137,8 @@ export function TransferSendDialog({
               : `Expires in ${formatRemaining(remainingMs)}.`}
           </p>
           <p className={styles.warning}>
-            Anyone with this code can download this library. It works once and is
-            deleted after the other device receives it.
+            Anyone with this code can join this sync room. Share it only with your
+            own device.
           </p>
         </>
       )}

@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.9.0 — 2026-12-14
+- Replaced the one-time device transfer with automatic two-way device sync.
+  Pairing still copies the library once; after that, changes sync while the app
+  is open.
+- Added sync-room Durable Objects, an encrypted operation log, per-record
+  last-write-wins merging, tombstones, and a pending-change outbox.
+- Settings now shows sync status, manual sync, add-device, and disconnect
+  controls.
+
 ## 2.8.0 — 2026-12-14
 - Added Device transfer in Settings: create a one-time 8-character code to
   move the whole library to another device, which replaces its local data

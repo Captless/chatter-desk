@@ -120,3 +120,11 @@ export const SCHEMA_V8 = {
   flowSteps: "id, flowId, order, [flowId+order]",
   emojiPins: "id, sortOrder",
 } as const;
+
+/** Device pairing state, the change shadow, and the pending operation outbox. */
+export const SCHEMA_V9 = {
+  ...SCHEMA_V8,
+  syncState: "id",
+  syncShadow: "id, table, deleted",
+  syncOps: "id, pending, createdAt",
+} as const;

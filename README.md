@@ -28,9 +28,9 @@ npm run typecheck  # TypeScript project build check
 npm run lint       # ESLint
 npm run format     # Prettier
 npm run icons      # Regenerate PWA icons from the palette
-npm run worker:dev       # Run the transfer Worker locally
-npm run worker:typecheck # Typecheck the transfer Worker
-npm run worker:deploy    # Deploy the transfer Worker
+npm run worker:dev       # Run the sync Worker locally
+npm run worker:typecheck # Typecheck the sync Worker
+npm run worker:deploy    # Deploy the sync Worker
 ```
 
 ## Quick Copy
@@ -105,25 +105,27 @@ Open `/settings` from the sidebar to export or import data:
 - **Export backup** downloads one versioned JSON file with all eight local tables.
 - **Import data** validates the file, then asks for confirmation before replacing
   the current library in one transaction. An invalid file changes nothing.
-- **Device transfer** creates a one-time 8-character code on one device and
-  applies that encrypted library on another. The receiving device confirms the
-  replacement and downloads a safety backup first.
+- **Device sync** pairs two devices with a one-time 8-character code. The joining
+  device confirms the replacement and downloads a safety backup first, then both
+  devices sync changes automatically while the app is open.
 - Browsers cannot silently write files to disk, so exports are manual downloads.
 
-## Device transfer (optional Worker)
+## Device sync (optional Worker)
 
-The transfer controls need a small Cloudflare Worker; the rest of the app keeps
+The sync controls need a small Cloudflare Worker; the rest of the app keeps
 working without it.
 
-1. Set `VITE_TRANSFER_URL` to the Worker URL (for example
+1. Set `VITE_SYNC_URL` to the Worker URL (for example
    `http://localhost:8787` in development).
 2. In `worker/wrangler.toml`, set `ALLOWED_ORIGINS` to the comma-separated
    origins that may call the Worker. Include the Pages URL in production.
 3. Deploy with `npm run worker:deploy`.
-4. Add the same `VITE_TRANSFER_URL` to the Cloudflare Pages build environment.
+4. Add the same `VITE_SYNC_URL` to the Cloudflare Pages build environment.
 
-The Worker stores only encrypted snapshots. Codes expire after 10 minutes, are
-single-use, and allow at most 5 retrieval attempts.
+The Worker stores encrypted operations only. Pairing codes expire after 10
+minutes, are single-use, and allow at most 5 retrieval attempts. A device
+snapshot is copied during pairing; later changes flow both ways through the
+sync room.
 
 ## Install
 
@@ -145,8 +147,8 @@ Use the React (Vite) framework preset:
 - `public/_redirects` rewrites all routes to `index.html` for the client router.
 - `*.pages.dev` provides HTTPS, so PWA installation works immediately.
 
-The transfer Worker is deployed separately with `npm run worker:deploy`; the
-Pages build still only produces the static app in `dist`.
+The sync Worker is deployed separately with `npm run worker:deploy`; the Pages
+build still only produces the static app in `dist`.
 
 If a build fails with "unable to submit build job", recheck the pinned Node
 version and read the full build log before retrying.
@@ -173,6 +175,7 @@ backup from Settings before clearing data or switching origins.
   permanent one-use-per-fan rule.
 - Lightweight sales flows that reference scripts rather than copy their text.
 - Installable PWA with offline support and a Quick Copy page.
+- Optional encrypted device sync through a Cloudflare Worker.
 - Local JSON export/import from Settings.
 
 Deliberately excluded: messaging automation, integrations, AI generation,
@@ -194,7 +197,7 @@ public/
 scripts/
   generate-icons.mjs
 worker/
-  src/          transfer API and Durable Object
+  src/          sync API and Durable Objects
   wrangler.toml
 ```
 

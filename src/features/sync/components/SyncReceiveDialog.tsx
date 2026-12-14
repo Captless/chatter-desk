@@ -5,20 +5,20 @@ import { Dialog } from "../../../components/ui/Dialog";
 import { Field } from "../../../components/ui/Field";
 import { Input } from "../../../components/ui/Input";
 import { userMessage } from "../../../lib/errors";
-import { normalizeTransferCode } from "../services/transfer-crypto";
-import { fetchTransfer, type ReceivedTransfer } from "../services/transfer-service";
+import { normalizeSyncCode } from "../services/sync-crypto";
+import { receivePairing, type ReceivedPairing } from "../services/sync-pairing";
 
-type TransferReceiveDialogProps = {
+type SyncReceiveDialogProps = {
   open: boolean;
   onClose: () => void;
-  onReady: (transfer: ReceivedTransfer & { code: string }) => void;
+  onReady: (pairing: ReceivedPairing) => void;
 };
 
-export function TransferReceiveDialog({
+export function SyncReceiveDialog({
   open,
   onClose,
   onReady,
-}: TransferReceiveDialogProps) {
+}: SyncReceiveDialogProps) {
   const formId = useId();
   const [codeInput, setCodeInput] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -35,19 +35,19 @@ export function TransferReceiveDialog({
     event.preventDefault();
     setError(null);
 
-    const code = normalizeTransferCode(codeInput);
+    const code = normalizeSyncCode(codeInput);
     if (!code) {
-      setError("Enter the 8-character transfer code.");
+      setError("Enter the 8-character sync code.");
       return;
     }
 
     setBusy(true);
     try {
-      const transfer = await fetchTransfer(code);
-      onReady({ ...transfer, code });
+      const pairing = await receivePairing(code);
+      onReady(pairing);
       handleClose();
     } catch (caught) {
-      setError(userMessage(caught, "Could not fetch that transfer."));
+      setError(userMessage(caught, "Could not join that sync room."));
     } finally {
       setBusy(false);
     }
@@ -57,8 +57,8 @@ export function TransferReceiveDialog({
     <Dialog
       open={open}
       onClose={handleClose}
-      title="Receive this library"
-      description="Enter the code from the other device. Your current data will be replaced after you confirm."
+      title="Join a sync room"
+      description="Enter the code from the other device. This device’s data will be replaced after you confirm."
       width="sm"
       dismissible={!busy}
       footer={
@@ -67,12 +67,7 @@ export function TransferReceiveDialog({
             <X size={14} aria-hidden />
             Cancel
           </Button>
-          <Button
-            type="submit"
-            form={formId}
-            variant="primary"
-            loading={busy}
-          >
+          <Button type="submit" form={formId} variant="primary" loading={busy}>
             <ArrowRight size={14} aria-hidden />
             Continue
           </Button>
@@ -81,7 +76,7 @@ export function TransferReceiveDialog({
     >
       <form id={formId} onSubmit={(event) => void handleSubmit(event)} noValidate>
         <Field
-          label="Transfer code"
+          label="Sync code"
           hint="8 characters, for example ABCD-EFGH."
           error={error ?? undefined}
           required

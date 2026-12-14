@@ -9,6 +9,11 @@ import type {
   ScriptFanUse,
   UsageEvent,
 } from "./schema";
+import type {
+  SyncOpRecord,
+  SyncSession,
+  SyncShadowRecord,
+} from "../../features/sync/services/sync-types";
 import {
   DB_NAME,
   SCHEMA_V1,
@@ -19,6 +24,7 @@ import {
   SCHEMA_V6,
   SCHEMA_V7,
   SCHEMA_V8,
+  SCHEMA_V9,
 } from "./migrations";
 
 export class ChatterDeskDatabase extends Dexie {
@@ -30,6 +36,9 @@ export class ChatterDeskDatabase extends Dexie {
   flows!: Table<SalesFlow, string>;
   flowSteps!: Table<SalesFlowStep, string>;
   emojiPins!: Table<EmojiPin, string>;
+  syncState!: Table<SyncSession, string>;
+  syncShadow!: Table<SyncShadowRecord, string>;
+  syncOps!: Table<SyncOpRecord, string>;
 
   constructor(name = DB_NAME) {
     super(name);
@@ -177,6 +186,8 @@ export class ChatterDeskDatabase extends Dexie {
             .bulkPut([...pairs.values()]);
         }
       });
+
+    this.version(9).stores(SCHEMA_V9);
   }
 }
 

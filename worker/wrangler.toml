@@ -1,14 +1,19 @@
-name = "chatter-transfer"
+name = "chatter-sync"
 main = "src/index.ts"
 compatibility_date = "2026-12-14"
 
 [vars]
-# Comma-separated browser origins allowed to call the transfer API.
-ALLOWED_ORIGINS = "https://chatter-desk.pages.dev,https://feat-device-transfer.chatter-desk.pages.dev,http://localhost:5173"
+# Comma-separated browser origins allowed to call the sync API.
+ALLOWED_ORIGINS = "https://chatter-desk.pages.dev,https://feat-auto-sync.chatter-desk.pages.dev,http://localhost:5173"
+
 [[durable_objects.bindings]]
-name = "TRANSFER_ROOM"
-class_name = "TransferRoom"
+name = "PAIRING_ROOM"
+class_name = "PairingRoom"
+
+[[durable_objects.bindings]]
+name = "SYNC_ROOM"
+class_name = "SyncRoom"
 
 [[migrations]]
 tag = "v1"
-new_sqlite_classes = ["TransferRoom"]
+new_sqlite_classes = ["PairingRoom", "SyncRoom"]

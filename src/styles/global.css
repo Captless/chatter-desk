@@ -12,12 +12,10 @@ body,
   height: 100%;
 }
 
-@media (pointer: fine) {
-  html,
-  body,
-  #root {
-    overscroll-behavior-x: none;
-  }
+html,
+body,
+#root {
+  overscroll-behavior-x: none;
 }
 
 button,

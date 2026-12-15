@@ -54,10 +54,10 @@ snapped beside Infloww, then:
 The app cannot register a global hotkey or float on top of other windows —
 that is a browser limitation. Snap the two windows side by side instead.
 
-Mobile edge-swipe back is blocked where the browser exposes the Navigation API.
-On fine-pointer devices, horizontal overscroll is contained for mouse and
-trackpad gestures; touch devices keep native scroll behavior. Browsers without
-the Navigation API cannot be fully controlled from a web app.
+Mobile edge-swipe back is blocked where the browser exposes the Navigation API,
+with a history guard as a fallback. Horizontal overscroll is contained on the
+page; inner lists keep their own scrolling. OS-level gestures on browsers
+without the Navigation API cannot be fully disabled from a web app.
 
 In Scripts, the search and filter toolbar stays pinned while the page scrolls;
 category headings pin directly below it. The **Add script** button sits at the

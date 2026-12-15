@@ -1,40 +1,22 @@
 import { describe, expect, it } from "vitest";
-import { shouldBlockSwipeBack } from "./blockSwipeBack";
+import { isSwipeGuardState, shouldBlockSwipeBack } from "./blockSwipeBack";
 
 describe("shouldBlockSwipeBack", () => {
-  it("blocks cancelable same-document history traversals", () => {
-    expect(
-      shouldBlockSwipeBack({
-        navigationType: "traverse",
-        canIntercept: true,
-        cancelable: true,
-      }),
-    ).toBe(true);
+  it("blocks history traversals", () => {
+    expect(shouldBlockSwipeBack({ navigationType: "traverse" })).toBe(true);
   });
 
   it("leaves normal navigations alone", () => {
-    expect(
-      shouldBlockSwipeBack({ navigationType: "push", canIntercept: true, cancelable: true }),
-    ).toBe(false);
+    expect(shouldBlockSwipeBack({ navigationType: "push" })).toBe(false);
   });
 
-  it("leaves traversals the page cannot intercept alone", () => {
-    expect(
-      shouldBlockSwipeBack({
-        navigationType: "traverse",
-        canIntercept: false,
-        cancelable: true,
-      }),
-    ).toBe(false);
+  it("blocks every traversal, even when interception is uncertain", () => {
+    expect(shouldBlockSwipeBack({ navigationType: "traverse" })).toBe(true);
   });
 
-  it("leaves non-cancelable traversals alone", () => {
-    expect(
-      shouldBlockSwipeBack({
-        navigationType: "traverse",
-        canIntercept: true,
-        cancelable: false,
-      }),
-    ).toBe(false);
+  it("recognizes its own history guard state", () => {
+    expect(isSwipeGuardState({ __chatterSwipeGuard: true })).toBe(true);
+    expect(isSwipeGuardState({})).toBe(false);
+    expect(isSwipeGuardState(null)).toBe(false);
   });
 });

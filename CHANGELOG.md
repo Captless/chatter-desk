@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.9.3 — 2026-12-15
+- Hardened mobile back/swipe blocking: every history traversal is cancelled
+  when the Navigation API is available, a history guard is kept as fallback,
+  and horizontal overscroll is contained on touch devices too.
+
 ## 2.9.2 — 2026-12-15
 - Tightened Quick Copy further: smaller row padding, closer category headings,
   tighter script-to-label spacing, and compact tag badges.

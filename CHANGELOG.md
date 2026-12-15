@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.9.1 — 2026-12-15
+- Tightened Quick Copy rows and group spacing so more scripts fit on screen,
+  and removed the per-row shadow.
+
 ## 2.9.0 — 2026-12-14
 - Replaced the one-time device transfer with automatic two-way device sync.
   Pairing still copies the library once; after that, changes sync while the app

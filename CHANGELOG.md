@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.9.2 — 2026-12-15
+- Tightened Quick Copy further: smaller row padding, closer category headings,
+  tighter script-to-label spacing, and compact tag badges.
+
 ## 2.9.1 — 2026-12-15
 - Tightened Quick Copy rows and group spacing so more scripts fit on screen,
   and removed the per-row shadow.

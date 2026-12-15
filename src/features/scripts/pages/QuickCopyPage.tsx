@@ -191,10 +191,15 @@ export function QuickCopyPage() {
                         <span className={styles.text}>{script.text}</span>
                         <span className={styles.labels}>
                                 {script.tags.slice(0, 3).map((tag) => (
-                            <Badge key={tag}>{tag}</Badge>
+                            <Badge key={tag} size="sm">
+                            {tag}
+                          </Badge>
                           ))}
                           {script.tags.length > 3 && (
-                            <Badge title={script.tags.slice(3).join(", ")}>
+                            <Badge
+                              size="sm"
+                              title={script.tags.slice(3).join(", ")}
+                            >
                               +{script.tags.length - 3}
                             </Badge>
                           )}

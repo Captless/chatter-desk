@@ -11,6 +11,12 @@
   white-space: nowrap;
 }
 
+.sm {
+  gap: 3px;
+  padding: 0 5px;
+  line-height: 1.35;
+}
+
 .neutral {
   background: var(--color-bg-subtle);
   color: var(--color-text-muted);
